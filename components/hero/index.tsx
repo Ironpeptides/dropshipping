@@ -42,27 +42,26 @@ const Hero = () => {
                 */}
                 <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 <p className="text-[11px] md:text-xs font-semibold tracking-widest text-emerald-400 uppercase">
-                  99.6% Purity Verified · ISO Certified Laboratory
+                  Expert-Verified, Every Piece
                 </p>
               </div>
 
               {/* Headline — the element we want painted ASAP */}
               <div className="space-y-4">
                 <h1 className="text-white text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-tight leading-[1.08]">
-                  Research-Grade<br />Peptides{" "}
+                  Timeless Pieces.<br />Authenticated.{" "}
                   {/*
                     font-serif triggers a web-font load. Ensure your @font-face
                     uses `font-display: swap` and the woff2 is preloaded in <head>
                     so this span never causes an invisible-text flash.
                   */}
                   <span className="text-emerald-500 italic font-serif">
-                    At an<br className="hidden sm:block" /> Affordable Price
+                    Delivered.<br className="hidden sm:block" /> Curated Luxury
                   </span>
                 </h1>
 
                 <p className="text-gray-400 text-base md:text-lg max-w-lg leading-relaxed">
-                  Premium-grade research peptides engineered for precision.
-                  Ultra-high purity compounds delivered with full analytical documentation.
+                  Hand-selected watches, bags and footwear — each verified by our in-house specialists and shipped with full provenance.
                 </p>
               </div>
 
@@ -103,8 +102,8 @@ const Hero = () => {
                 </div>
                 <div className="hidden sm:block w-px h-4 bg-white/10" />
                 <p className="text-gray-500 text-sm">
-                  Trusted by{" "}
-                  <span className="text-gray-300 font-medium">2,500+ University & Private Labs</span>
+                  Volume{" "}
+                  <span className="text-gray-300 font-medium">$3M+ worth of goods sold worldwide</span>
                 </p>
               </div>
             </div>
@@ -168,8 +167,8 @@ const Hero = () => {
                     List webm first (smaller, faster to decode).
                     Add mp4 as fallback for Safari which may not support webm.
                   */}
-                  <source src="/videos/haeloPeptides.webm" type="video/webm" />
-                  <source src="/videos/haeloPeptides.mp4"  type="video/mp4"  />
+                  <source src="https://p80b48km45.ufs.sh/f/UijpyGZ3s2Dq7jcCPvYdlGyNVq2eSo1E3aUKJrXWT8ADbZiB" type="video/webm" />
+                  <source src="https://p80b48km45.ufs.sh/f/UijpyGZ3s2Dq7jcCPvYdlGyNVq2eSo1E3aUKJrXWT8ADbZiB"  type="video/mp4"  />
                 </video>
 
                 {/* Gradient scrim */}
@@ -183,7 +182,7 @@ const Hero = () => {
 
                 {/* Top-right purity chip */}
                 <div className="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 backdrop-blur-sm">
-                  <span className="text-[10px] font-bold text-emerald-300 uppercase tracking-widest">99.6% Pure</span>
+                  <span className="text-[10px] font-bold text-emerald-300 uppercase tracking-widest">100% authenticity</span>
                 </div>
 
                 {/* Bottom data overlay */}
@@ -196,14 +195,14 @@ const Hero = () => {
                       </div>
                       <div className="text-right">
                         <p className="text-[10px] text-emerald-400 font-bold uppercase tracking-widest mb-0.5">Stability Verified</p>
-                        <p className="text-white text-sm font-semibold">T-Grade Certification</p>
+                        <p className="text-white text-sm font-semibold">Curated luxury, authenticated.</p>
                       </div>
                     </div>
                     {/* Purity bar — pure CSS, no JS */}
                     <div className="mt-3 h-1 rounded-full bg-white/10 overflow-hidden">
                       <div className="h-full w-[99.6%] rounded-full bg-gradient-to-r from-emerald-600 to-emerald-400" />
                     </div>
-                    <p className="text-[10px] text-gray-600 mt-1 text-right">Purity: 99.6%</p>
+                    <p className="text-[10px] text-gray-600 mt-1 text-right">Authenticity: 100% </p>
                   </div>
                 </div>
               </div>
@@ -224,7 +223,7 @@ const Hero = () => {
         style={{ contentVisibility: "auto", containIntrinsicSize: "0 40px" }}
       >
         <p className="text-[10px] md:text-[11px] text-gray-600 uppercase tracking-[0.18em]">
-          Restricted to Laboratory Research Use Only — Not for Therapeutic Administration
+          Every item authenticated in-house. Full provenance and warranty included.
         </p>
       </div>
 

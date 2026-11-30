@@ -10,8 +10,8 @@ const trustItems = [
   },
   {
     icon: ShieldCheck,
-    title: "99.6% PURITY, MADE IN USA",
-    subtitle: "Third-Party Lab Tested",
+    title: "100% aunthentic, MADE IN USA",
+    subtitle: "Third-Party verified",
   },
   {
     icon: Lock,

@@ -1,4 +1,4 @@
-import { adminPermissions, buyerPermissions } from "@/config/permissions";
+import { adminPermissions, buyerPermissions } from "../config/permissions";
 import { db } from "./db";
 import bcrypt from "bcryptjs";
 
@@ -13,7 +13,7 @@ const userPermissions = [
   "orders.create",
 ];
 
-async function cleanDatabase() {
+/* async function cleanDatabase() {
   console.log("Cleaning up existing data...");
   try {
     await db.$transaction(async (tx) => {
@@ -48,7 +48,7 @@ async function cleanDatabase() {
     console.error("Error during cleanup:", error);
     throw error;
   }
-}
+} */
 
 async function seedDatabase() {
   try {
@@ -157,7 +157,7 @@ async function seedDatabase() {
 async function main() {
   console.log("Starting database seed process...");
   try {
-    await cleanDatabase();
+    // await cleanDatabase();
     await seedDatabase();
     console.log("Database seeding completed successfully!");
   } catch (error) {
