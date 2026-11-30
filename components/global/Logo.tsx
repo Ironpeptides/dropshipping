@@ -26,12 +26,12 @@ export default function Logo({
       {variant === "light" ? (
         <>
           {LogoImage}
-          <span className="font-bold text-white">sashifits</span>
+          <span className="font-bold text-white">Sashifits</span>
         </>
       ) : (
         <>
           {LogoImage}
-          <span className="font-bold text-white">sashifits</span>
+          <span className="font-bold text-white">Sashifits</span>
         </>
       )}
     </Link>

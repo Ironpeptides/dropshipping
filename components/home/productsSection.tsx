@@ -25,7 +25,7 @@ export default function ProductsSection({ products, latestProducts }: {
       <section aria-label="Suggested Products" id="suggested-products">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-3">
-            <SectionTitle title="Suggested for Your Research" />
+            <SectionTitle title="Suggested for Your shopping" />
             <MadeInUSABadge />
           </div>
           <Link
