@@ -167,7 +167,7 @@ const Hero = () => {
                     List webm first (smaller, faster to decode).
                     Add mp4 as fallback for Safari which may not support webm.
                   */}
-                  <source src="https://p80b48km45.ufs.sh/f/UijpyGZ3s2Dq7jcCPvYdlGyNVq2eSo1E3aUKJrXWT8ADbZiB" type="video/webm" />
+                  {/* <source src="https://p80b48km45.ufs.sh/f/UijpyGZ3s2Dq7jcCPvYdlGyNVq2eSo1E3aUKJrXWT8ADbZiB" type="video/mp4" /> */}
                   <source src="https://p80b48km45.ufs.sh/f/UijpyGZ3s2Dq7jcCPvYdlGyNVq2eSo1E3aUKJrXWT8ADbZiB"  type="video/mp4"  />
                 </video>
 
