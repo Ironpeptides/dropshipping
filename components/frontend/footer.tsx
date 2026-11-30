@@ -48,11 +48,11 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto mb-16 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
           <div>
             <h2 className="text-2xl md:text-3xl font-semibold mb-3 bg-gradient-to-r from-emerald-400 to-green-500 bg-clip-text text-transparent">
-              Premium peptides for serious researchers
+              Premium products for serious buyers
             </h2>
             <p className="text-gray-400 max-w-xl text-sm leading-relaxed">
-              Sourced from ISO-certified laboratories. Every batch third-party
-              tested for purity, identity, and sterility — so your research
+              Sourced from luxury brands. Every batch third-party
+              tested for aunthenticity, identity, and originality — so your dressing code
               starts on solid ground.
             </p>
           </div>
@@ -78,7 +78,7 @@ export default function Footer() {
             <div className="lg:col-span-4">
               <Logo variant="dark" />
               <p className="text-gray-500 text-sm mt-4 mb-6 leading-relaxed max-w-xs">
-                Your trusted source for research-grade peptides.
+                Your trusted source for high-end products.
                 Rigorous QA. Transparent sourcing. Fast dispatch.
               </p>
 
@@ -95,7 +95,7 @@ export default function Footer() {
               </div>
 
               {/* Social links */}
-              <h3 className="text-sm font-semibold mb-3 text-gray-300">Follow Our Research</h3>
+              <h3 className="text-sm font-semibold mb-3 text-gray-300">Follow Sashifits</h3>
               <div className="flex gap-3">
   {[
     {
@@ -240,7 +240,7 @@ export default function Footer() {
           {/* ── Footer Bottom ── */}
           <div className="pt-6 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-3">
             <p className="text-gray-500 text-xs">
-              © {new Date().getFullYear()} Haelolabs. All rights reserved.
+              © {new Date().getFullYear()} sashifits. All rights reserved.
             </p>
             <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
               {complianceItems.map((item) => (

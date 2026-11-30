@@ -15,8 +15,8 @@ import {
   PeptideInfoLike,
 } from "@/lib/peptide-topics";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://haelolabs.com";
-const SITE_NAME = "Haelo Labs";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sashifits.com";
+const SITE_NAME = "Sashifits";
 
 export async function generateStaticParams() {
   return getAllPeptideTopicParams();
@@ -129,8 +129,8 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      site: "@haelolabs",
-      creator: "@haelolabs",
+      site: "@sashifits",
+      creator: "@sashifits",
     },
   };
 }

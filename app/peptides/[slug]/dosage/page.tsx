@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://haelolabs.com";
-const SITE_NAME = "Haelo Labs";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sashifits.com";
+const SITE_NAME = "Sashifits";
 
 // PRE-BUILD ALL DOSAGE PAGES AT DEPLOY TIME
 export async function generateStaticParams() {
@@ -67,8 +67,8 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${peptide.name} Dosage Guidelines | ${SITE_NAME}`,
       description,
-      site: "@haelolabs",
-      creator: "@haelolabs",
+      site: "@sashifits",
+      creator: "@sashifits",
     },
   };
 }

@@ -52,8 +52,8 @@ async function getOrCreateOrgForOAuthUser(email: string) {
 
   const org = await db.organisation.create({
     data: {
-      name: "Haelolabs",
-      slug: `haelolabs-${Date.now()}`,
+      name: "sashifits",
+      slug: `sashifits-${Date.now()}`,
     },
   });
 

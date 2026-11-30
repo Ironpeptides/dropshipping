@@ -6,7 +6,7 @@ const carouselItems = [
   {
     image: "/images/slide-1.jpg",
     title: "Simple Monthly deliveries,",
-    subtitle: "Join Haelolabs",
+    subtitle: "Join sashifits",
   },
   {
     image: "/images/slide-2.jpg",
@@ -15,7 +15,7 @@ const carouselItems = [
   },
   {
     image: "/images/slide-3.jpg",
-    title: "Haelolabs for research",
+    title: "sashifits for research",
     subtitle: "Order your batch today",
   },
 ];

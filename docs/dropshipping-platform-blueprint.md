@@ -1,6 +1,6 @@
 # Dropshipping Ecommerce Platform Blueprint
 
-**Purpose:** build a new, secure ecommerce company platform by reusing the useful storefront, dashboard, and editorial patterns in the Haelolabs project while replacing peptide-specific rules and strengthening authorization, inventory, supplier fulfillment, and maintainability.
+**Purpose:** build a new, secure ecommerce company platform by reusing the useful storefront, dashboard, and editorial patterns in the sashifits project while replacing peptide-specific rules and strengthening authorization, inventory, supplier fulfillment, and maintainability.
 
 **Prepared:** 30 November 2026  
 **Audience:** product owner, CTO, and engineers implementing the first production release
@@ -9,7 +9,7 @@
 
 ## 1. Recommendation and scope
 
-Start a **new application in a new repository** and selectively port components and workflows from Haelolabs. Do not make the new company a copy of the existing repository with a new logo. That repository has useful commerce screens, but it also contains inventory-SaaS and agency scaffolding, peptide-specific content and data, overlapping server actions and API routes, uneven server-side authorization, older authentication and database setup, and a service worker rule that can cache general API responses. A clean application lets the new company keep the familiar buyer, affiliate, admin, inventory, checkout, and blog functions without inheriting those risks.
+Start a **new application in a new repository** and selectively port components and workflows from sashifits. Do not make the new company a copy of the existing repository with a new logo. That repository has useful commerce screens, but it also contains inventory-SaaS and agency scaffolding, peptide-specific content and data, overlapping server actions and API routes, uneven server-side authorization, older authentication and database setup, and a service worker rule that can cache general API responses. A clean application lets the new company keep the familiar buyer, affiliate, admin, inventory, checkout, and blog functions without inheriting those risks.
 
 This blueprint assumes one operating company and one storefront at launch. The data and authorization model includes a `storeId`/scope boundary so more stores, supplier users, or portals can be added without making portal names the security model. Keep the initial release narrow: one locale, one currency, one shipping policy, one payment processor, and a supplier workflow that staff can operate manually. Add multiple currencies, suppliers, regions, and automation after the core order-to-delivery path is reliable.
 
@@ -24,7 +24,7 @@ This blueprint assumes one operating company and one storefront at launch. The d
 
 Portals are separate workspaces and navigation experiences. They are **not** a replacement for resource-level authorization. A user can have more than one role or portal assignment, and every server operation still checks the actor, permission, resource ownership, and store scope.
 
-## 2. What to reuse from Haelolabs
+## 2. What to reuse from sashifits
 
 Use the current project as a **reference implementation and component source**, not as the security or data-model authority for the new app.
 
@@ -57,7 +57,7 @@ Use the latest stable Next.js App Router scaffolding, a TypeScript-first codebas
 
 ### Step 1: create a clean project
 
-Open a terminal in the parent directory where the new company repo should live. Keep it separate from the Haelolabs folder.
+Open a terminal in the parent directory where the new company repo should live. Keep it separate from the sashifits folder.
 
 ```bash
 pnpm create next-app@latest new-store
@@ -82,7 +82,7 @@ pnpm exec prisma init --datasource-provider postgresql --output ../src/generated
 
 Prisma 7 uses an explicit generated-client output path and a PostgreSQL driver adapter. Follow the exact generated config filename and setup emitted by the installed Prisma 7 CLI; recent releases use `prisma.config.ts`/`prisma7.config.ts` naming variations. See the [Prisma 7 upgrade and setup documentation](https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7) and [Better Auth Prisma adapter setup](https://www.better-auth.com/docs/adapters/prisma). Keep `prisma`, `@prisma/client`, and `@prisma/adapter-pg` on matching major versions.
 
-Add focused dependencies only when a feature needs them. Examples: Stripe SDK and Elements for card checkout, an email provider, an object-storage uploader, rate limiting, and an editor. Do not install all the Haelolabs dependencies by copying `package.json`; the current app contains packages for maps, crypto, PWA, multiple payment gateways, animations, and inventory SaaS that the new store may never use.
+Add focused dependencies only when a feature needs them. Examples: Stripe SDK and Elements for card checkout, an email provider, an object-storage uploader, rate limiting, and an editor. Do not install all the sashifits dependencies by copying `package.json`; the current app contains packages for maps, crypto, PWA, multiple payment gateways, animations, and inventory SaaS that the new store may never use.
 
 ### Step 3: configure environment variables
 
@@ -120,7 +120,7 @@ pnpm exec prisma migrate dev --name init
 
 ### Step 5: add quality gates before business features
 
-Add scripts for `dev`, `build`, `start`, `lint`, `typecheck`, `test`, and `db:migrate`. Configure CI to install from the lockfile, generate Prisma Client, run lint/typecheck/tests, build, and validate migrations. The current Haelolabs `package.json` has a lint/build path but no test script, so build this baseline rather than assuming it exists.
+Add scripts for `dev`, `build`, `start`, `lint`, `typecheck`, `test`, and `db:migrate`. Configure CI to install from the lockfile, generate Prisma Client, run lint/typecheck/tests, build, and validate migrations. The current sashifits `package.json` has a lint/build path but no test script, so build this baseline rather than assuming it exists.
 
 ## 4. Target folder structure
 
@@ -381,7 +381,7 @@ For automated suppliers, use a worker/queue with retry backoff, maximum attempts
 
 ### Recommended application pattern
 
-Pick one internal data access pattern and use it consistently. For this new project, use a **server-only DAL** as the security boundary. Server Components call query functions; Server Actions handle first-party form mutations; Route Handlers are reserved for external webhooks or public/integration APIs. Both Server Actions and Route Handlers call the same validation, authorization, service, and DAL functions. This avoids the mixed API/server-action patterns currently present in Haelolabs. Next.js [data security guidance](https://nextjs.org/docs/app/guides/data-security) recommends a DAL for new projects, with authorization and minimal DTOs.
+Pick one internal data access pattern and use it consistently. For this new project, use a **server-only DAL** as the security boundary. Server Components call query functions; Server Actions handle first-party form mutations; Route Handlers are reserved for external webhooks or public/integration APIs. Both Server Actions and Route Handlers call the same validation, authorization, service, and DAL functions. This avoids the mixed API/server-action patterns currently present in sashifits. Next.js [data security guidance](https://nextjs.org/docs/app/guides/data-security) recommends a DAL for new projects, with authorization and minimal DTOs.
 
 Suggested layers:
 
@@ -423,7 +423,7 @@ UI -> schema validation -> domain service -> DAL/policy -> Prisma -> PostgreSQL
 
 The list below is ordered so security and domain contracts are built before copying complex pages. Target paths assume a `src/` directory.
 
-| Step | New file(s) | Build | Haelolabs reference |
+| Step | New file(s) | Build | sashifits reference |
 |---|---|---|---|
 | 1 | `src/server/env.ts`, `.env.example`, `src/server/prisma.ts`, `prisma/schema.prisma`, `prisma.config.ts` | Validate environment, Prisma 7 adapter singleton, base schema and migration setup | `prisma/db.ts` is the old singleton pattern; `prisma/schema.prisma` is a domain reference only. |
 | 2 | `src/server/auth.ts`, `src/app/api/auth/[...all]/route.ts`, `src/server/dal/session.ts` | Better Auth configuration, handler, server session requirement, email verification and MFA policy | `config/auth.ts`, `app/api/auth/[...nextauth]/route.ts`, `components/Forms/LoginForm.tsx`, `components/Forms/RegisterForm.tsx` |
