@@ -2,9 +2,9 @@
 import { FileWarning, RefreshCw, Package, Clock, AlertCircle } from "lucide-react";
 
 export const metadata = {
-  title: "Refund & Return Policy | sashifits",
+  title: "Refund & Return Policy | Sashifit",
   description:
-    "Returns, refunds, claims, and quality assurance for research peptide products at sashifits.",
+    "Returns, refunds, claims, and quality assurance for research peptide products at Sashifit.",
 };
 
 export default function RefundPolicyPage() {

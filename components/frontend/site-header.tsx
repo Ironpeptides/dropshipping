@@ -25,7 +25,7 @@ import { quickSearchProducts } from "@/actions/products";
 import { CryptoBuyModal } from "@/components/frontend/cryptoBuyModal";
 
 /* -------------------------------------------------------------------------- */
-/*  Design tokens (Sashifits dark luxury)                                      */
+/*  Design tokens (Sashifit dark luxury)                                      */
 /*  obsidian #09090B · onyx #141417 · hairline #2B2823 · ivory #FAF9F6         */
 /*  champagne #C8A45D · luminous gold #DFBE7A                                  */
 /* -------------------------------------------------------------------------- */
@@ -94,7 +94,7 @@ function Wordmark({ className = "" }: { className?: string }) {
   return (
     <Link
       href="/"
-      aria-label="Sashifits home"
+      aria-label="Sashifit home"
       className={`font-serif uppercase tracking-[0.18em] text-[#FAFAFA] text-xl lg:text-2xl leading-none ${className}`}
     >
       Sashi<span className="text-[#C8A45D]">fits</span>

@@ -1,5 +1,5 @@
 /**
- * Footer.tsx — Sashifits dark luxury footer
+ * Footer.tsx — Sashifit dark luxury footer
  *
  * Performance notes:
  *  - Server component: no "use client", no router hook, no hydration cost.
@@ -41,7 +41,7 @@ const contactItems = [
 ];
 
 // Hrefs unchanged. They still point at the old Haelo profiles — swap in
-// Sashifits accounts when they exist.
+// Sashifit accounts when they exist.
 const socialLinks = [
   { label: "Instagram", href: "https://www.instagram.com/haelopeptides?igsh=MWpnazdtOThpcnk2aw==" },
   { label: "TikTok", href: "https://www.tiktok.com/@haelopeptides?_r=1&_t=ZT-96FmAxrRBcL" },
@@ -97,7 +97,7 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-4">
             <Link
               href="/"
-              aria-label="Sashifits home"
+              aria-label="Sashifit home"
               className="font-serif text-2xl uppercase leading-none tracking-[0.18em] text-[#FAF9F6]"
             >
               Sashi<span className="text-[#C8A45D]">fits</span>
@@ -120,7 +120,7 @@ export default function Footer() {
               ))}
             </ul>
 
-            <h3 className={headingClass}>Follow Sashifits</h3>
+            <h3 className={headingClass}>Follow Sashifit</h3>
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {socialLinks.map(({ label, href }) => (
                 <li key={label}>
@@ -200,7 +200,7 @@ export default function Footer() {
           <p className="text-xs font-light leading-relaxed text-[#FAF9F6]/60">
             <span className="font-medium text-[#C8A45D]">Authenticity Guarantee.</span>{" "}
             Every item is authenticated in-house before dispatch and ships with
-            provenance documentation. Sashifits is an independent luxury
+            provenance documentation. Sashifit is an independent luxury
             reseller and is not affiliated with, or endorsed by, the brands and
             houses whose pieces we sell. All brand names and trademarks belong
             to their respective owners.
@@ -210,7 +210,7 @@ export default function Footer() {
         {/* ── Bottom bar ── */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-[#2B2823] pt-6 md:flex-row">
           <p className="text-xs text-[#FAF9F6]/40">
-            &copy; {new Date().getFullYear()} Sashifits. All rights reserved.
+            &copy; {new Date().getFullYear()} Sashifit. All rights reserved.
           </p>
           <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1">
             {complianceItems.map((item) => (

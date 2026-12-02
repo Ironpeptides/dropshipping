@@ -6,7 +6,7 @@ import { getAllPeptidesForSitemap } from "@/actions/peptideInfo";
 import { PEPTIDE_TOPICS, TOPIC_KEYS, sanitizeText } from "@/lib/peptide-topics";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://sashifits.com";
+  const baseUrl = "https://Sashifit.com";
 
   // ---------- static pages ----------
   const staticPages: MetadataRoute.Sitemap = [

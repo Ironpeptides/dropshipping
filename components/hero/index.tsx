@@ -1,5 +1,5 @@
 /**
- * Hero.tsx — Sashifits full-bleed cinematic hero (server component, zero client JS)
+ * Hero.tsx — Sashifit full-bleed cinematic hero (server component, zero client JS)
  *
  * LCP strategy:
  *  - <Image priority fetchPriority="high"> is the LCP element. Next.js emits a
@@ -36,7 +36,7 @@ const Hero = () => {
       {/* ── Background media (LCP) ── */}
       <Image
         src={HERO_POSTER}
-        alt="Sashifits luxury watch and designer collection showcase"
+        alt="Sashifit luxury watch and designer collection showcase"
         fill
         priority
         fetchPriority="high"

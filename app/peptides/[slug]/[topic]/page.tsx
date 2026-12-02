@@ -15,8 +15,8 @@ import {
   PeptideInfoLike,
 } from "@/lib/peptide-topics";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sashifits.com";
-const SITE_NAME = "Sashifits";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://Sashifit.com";
+const SITE_NAME = "Sashifit";
 
 export async function generateStaticParams() {
   return getAllPeptideTopicParams();
@@ -129,8 +129,8 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      site: "@sashifits",
-      creator: "@sashifits",
+      site: "@Sashifit",
+      creator: "@Sashifit",
     },
   };
 }

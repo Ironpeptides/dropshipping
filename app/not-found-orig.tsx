@@ -64,7 +64,7 @@ const NotFound = () => {
 
         <CardFooter className="justify-center pb-16 pt-12">
           <p className="text-sm text-gray-500">
-            © {new Date().getFullYear()} sashifits. All rights reserved.
+            © {new Date().getFullYear()} Sashifit. All rights reserved.
           </p>
         </CardFooter>
       </Card>

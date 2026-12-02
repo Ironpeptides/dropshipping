@@ -57,8 +57,8 @@ async function seedDatabase() {
     console.log("Creating organisation...");
     const org = await db.organisation.create({
       data: {
-        name: "sashifits",
-        slug: "sashifits",
+        name: "Sashifit",
+        slug: "Sashifit",
       },
     });
 

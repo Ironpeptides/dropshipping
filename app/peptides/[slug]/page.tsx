@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { makeMetaDescription } from "@/lib/peptide-topics";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sashifits.com";
-const SITE_NAME = "Sashifits";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://Sashifit.com";
+const SITE_NAME = "Sashifit";
 
 export interface FAQItem {
   question: string;
@@ -81,8 +81,8 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${peptide.name} Research | ${SITE_NAME}`,
       description,
-      site: "@sashifits",
-      creator: "@sashifits",
+      site: "@Sashifit",
+      creator: "@Sashifit",
     },
   };
 }

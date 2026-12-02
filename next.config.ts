@@ -149,7 +149,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "sashifits.com",
+        hostname: "Sashifit.com",
       },
       {
         protocol: "https",

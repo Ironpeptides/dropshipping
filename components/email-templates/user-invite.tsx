@@ -21,7 +21,7 @@ interface InvitationEmailProps {
   invitedBy?: string;
 }
 
-const ORG_NAME = "sashifits";
+const ORG_NAME = "Sashifit";
 const SUPPORT_EMAIL = "support@haelo.fit";
 const ORG_ADDRESS = "410 Terry Ave. North, Seattle, WA 98109";
 const LOGO_URL =
@@ -286,9 +286,9 @@ const styles: Record<string, React.CSSProperties> = {
 
 InvitationEmail.PreviewProps = {
   userFirstname: "Alan",
-  inviteLink: "https://https://sashifits.com/register?token=abc123",
+  inviteLink: "https://https://Sashifit.com/register?token=abc123",
   invitedBy: "John Doe",
-  orgName: "sashifits",
+  orgName: "Sashifit",
   roleName: "Secretary",
 } satisfies InvitationEmailProps;
 

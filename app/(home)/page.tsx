@@ -21,25 +21,25 @@ import type { Metadata } from "next";
 
 
 export const metadata: Metadata = {
-  title: "Sashifits | Premium Research Peptides & Lab-Grade Compounds",
+  title: "Sashifit | Premium Research Peptides & Lab-Grade Compounds",
   description: "Buy research-grade peptides with 99.6% purity. ISO-certified lab, third-party tested, USA-made. BPC-157, TB-500, NAD+, GHK-Cu & more. Strictly for laboratory research.",
   openGraph: {
-    title: "Sashifits | Premium Research Peptides",
+    title: "Sashifit | Premium Research Peptides",
     description: "Research-grade peptides with full analytical documentation. ISO-certified, third-party tested.",
-    url: "https://sashifits.com",
-    siteName: "Sashifits",
-    images: [{ url: "https://sashifits.com/og-image.jpg", width: 1200, height: 630 }],
+    url: "https://Sashifit.com",
+    siteName: "Sashifit",
+    images: [{ url: "https://Sashifit.com/og-image.jpg", width: 1200, height: 630 }],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sashifits | Premium Research Peptides",
+    title: "Sashifit | Premium Research Peptides",
     description: "Research-grade peptides with 99.6% purity. ISO-certified lab.",
-    images: ["https://sashifits.com/og-image.jpg"],
+    images: ["https://Sashifit.com/og-image.jpg"],
   },
   alternates: {
-    canonical: "https://sashifits.com",
+    canonical: "https://Sashifit.com",
   },
   robots: {
     index: true,
@@ -103,7 +103,7 @@ const reviews: Review[] = [
     name: "Ani",
     platform: "google",
     rating: 5,
-    text: "Absolutely love the quality and fast shipping! Highly recommended.sashifits to the world!",
+    text: "Absolutely love the quality and fast shipping! Highly recommended.Sashifit to the world!",
     avatarUrl: "https://lh6ptlb953.ufs.sh/f/otE6z0gvCqP3W23ZsXCa1dQmJEszHpX36hT2qUxDFiuAVrLG",
     date: "2 weeks ago",
   },

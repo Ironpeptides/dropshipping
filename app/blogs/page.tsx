@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Calendar, Clock, ChevronRight, BookOpen, Tag } from "lucide-react";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sashifits.com";
-const SITE_NAME = "sashifits";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://Sashifit.com";
+const SITE_NAME = "Sashifit";
 const PAGE_TITLE = "Blog — Insights, Guides & Updates";
 const PAGE_DESCRIPTION =
   "Explore our latest articles, research insights, and guides written by our team of experts.";
@@ -37,8 +37,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    site: "@sashifits",
-    creator: "@sashifits",
+    site: "@Sashifit",
+    creator: "@Sashifit",
   },
 };
 

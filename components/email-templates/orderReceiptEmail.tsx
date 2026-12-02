@@ -50,7 +50,7 @@ export const OrderReceiptEmail = ({
             </Row>
           </Section>
 
-          <Text style={styles.signoff}>Warm regards, <br /><strong>sashifits</strong></Text>
+          <Text style={styles.signoff}>Warm regards, <br /><strong>Sashifit</strong></Text>
         </Section>
       </Container>
     </Body>

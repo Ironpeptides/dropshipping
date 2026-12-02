@@ -2,7 +2,7 @@
 import { Scale, Truck, Package, AlertTriangle, Globe } from "lucide-react";
 
 export const metadata = {
-  title: "Shipping & Import Compliance | sashifits",
+  title: "Shipping & Import Compliance | Sashifit",
   description: "International shipping, customs documentation, and import compliance for research compounds.",
 };
 

@@ -26,16 +26,16 @@ export const ResetPasswordEmail = ({
   return (
     <Html>
       <Head />
-      <Preview>sashifits reset your password</Preview>
+      <Preview>Sashifit reset your password</Preview>
       <Body style={main}>
         <Container style={container}>
           <Heading style={textBlue} className="text-center ">
-            sashifits
+            Sashifit
           </Heading>
           <Section>
             <Text style={text}>Hi {userFirstname},</Text>
             <Text style={text}>
-              Someone recently requested a password change for your sashifits
+              Someone recently requested a password change for your Sashifit
               account. If this was you, you can set a new password by clicking
               the button below:
             </Text>
@@ -59,7 +59,7 @@ export const ResetPasswordEmail = ({
 
             <Hr className="my-[16px] border-t-2 border-gray-300" />
             <Text className="text-muted-foreground">
-              © {new Date().getFullYear()} sashifits. All rights reserved.
+              © {new Date().getFullYear()} Sashifit. All rights reserved.
             </Text>
           </Section>
         </Container>

@@ -34,7 +34,7 @@ export default function MapView() {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <Marker position={CENTER}>
-          <Popup>sashifits LLC – Main Distribution Center</Popup>
+          <Popup>Sashifit LLC – Main Distribution Center</Popup>
         </Marker>
       </MapContainer>
     </div>

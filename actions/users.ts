@@ -108,14 +108,14 @@ export async function createUser(data: UserProps, orgData: OrgData) {
 
       // Prepare Organisation Data
       const defaultOrgParams = {
-        name: "sashifits",
+        name: "Sashifit",
         timezone: "America/Mexico_City",
         currency: "MXN",
         country: "Mexico",
       };
 
       const baseOrgData = orgData || defaultOrgParams;
-      const orgName = baseOrgData.name?.trim() || "sashifits";
+      const orgName = baseOrgData.name?.trim() || "Sashifit";
       const requestedSlug = orgData?.slug?.trim();
 
       const existingOrganisation = requestedSlug
@@ -190,7 +190,7 @@ export async function createUser(data: UserProps, orgData: OrgData) {
     const verificationCode = transactionResult.user.token ?? "";
 
     const { data: emailData, error: emailError } = await resend.emails.send({
-      from: `sashifits <support@haelo.fit>`,
+      from: `Sashifit <support@haelo.fit>`,
       to: email,
       subject: "Verify your Account",
       react: VerifyEmail({ verificationCode }),
@@ -494,7 +494,7 @@ export async function sendResetLink(email: string) {
 
     const resetPasswordLink = `${baseUrl}/reset-password?token=${token}&&email=${email}`;
     const { data, error } = await resend.emails.send({
-      from: "sashifits <support@haelo.fit>",
+      from: "Sashifit <support@haelo.fit>",
       to: email,
       subject: "Reset Password Request",
       react: ResetPasswordEmail({ userFirstname, resetPasswordLink }),
@@ -776,9 +776,9 @@ export async function sendInvite(data: InviteData) {
       const inviteLink = `${baseUrl}/user-invite/${orgId}?roleId=${roleId}&&email=${email}&&orgName=${orgName}`
       
       const { data, error } = await resend.emails.send({
-      from:  `sashifits <support@haelo.fit>`, 
+      from:  `Sashifit <support@haelo.fit>`, 
       to: email,
-      subject: `Welcome to sashifits - ${roleName} Role Invitation`,
+      subject: `Welcome to Sashifit - ${roleName} Role Invitation`,
       react: InvitationEmail({ orgName,roleName,inviteLink, userFirstname, invitedBy }),
     });
 

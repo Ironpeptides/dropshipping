@@ -13,7 +13,7 @@ export default function Logo({
   const LogoImage = (
     <Image
       src="/images/haelo-peptides-logo.webp"
-      alt="sashifits Innovations Logo"
+      alt="Sashifit Innovations Logo"
       width={100} // Increased size for better clarity
       height={100}
       className="rounded-md object-contain"
@@ -26,12 +26,12 @@ export default function Logo({
       {variant === "light" ? (
         <>
           {LogoImage}
-          <span className="font-bold text-[#09090B]">Sashifits</span>
+          <span className="font-bold text-[#09090B]">Sashifit</span>
         </>
       ) : (
         <>
           {LogoImage}
-          <span className="font-bold text-[#09090B]">Sashifits</span>
+          <span className="font-bold text-[#09090B]">Sashifit</span>
         </>
       )}
     </Link>
