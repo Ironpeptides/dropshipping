@@ -19,7 +19,7 @@ const HERO_VIDEO_URL =
   "https://p80b48km45.ufs.sh/f/UijpyGZ3s2DqV1IJMPkJ18TO7t0kWzqXxRKUdNEQgchCo2yG";
 
 /** Poster doubles as the LCP image. Keep it a dark, high-res (≥1920px wide) webp. */
-const HERO_POSTER = "/images/hero-poster.webp";
+const HERO_POSTER = "/images/hero-poster.jpg";
 
 const trustPillars = [
   "100% In-House Authenticated",
