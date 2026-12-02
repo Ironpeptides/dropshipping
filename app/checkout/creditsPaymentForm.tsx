@@ -163,7 +163,7 @@ const CreditsPayment = ({
         <div className="bg-gradient-to-r from-blue-950/40 to-[#1a1a1a] px-6 py-5 border-b border-blue-900/30">
           <div className="flex items-center gap-3">
             <Coins className="w-6 h-6 text-blue-400" />
-            <h3 className="text-xl font-semibold text-white">Pay with Credits</h3>
+            <h3 className="text-xl font-semibold text-[#09090B]">Pay with Credits</h3>
           </div>
           <p className="text-gray-400 text-sm mt-2">
             Use your credits balance to complete this order instantly
@@ -191,7 +191,7 @@ const CreditsPayment = ({
           ) : (
             <div className="flex items-end gap-3">
               <div>
-                <p className="text-3xl font-bold text-white font-mono">
+                <p className="text-3xl font-bold text-[#09090B] font-mono">
                   {balance?.toLocaleString() ?? 0}
                 </p>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -203,9 +203,9 @@ const CreditsPayment = ({
               </div>
 
               {hasSufficientBalance ? (
-                <div className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/20">
-                  <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="text-xs text-emerald-400 font-medium">Sufficient</span>
+                <div className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C8A45D]/15 border border-[#C8A45D]/20">
+                  <CheckCircle className="w-3.5 h-3.5 text-[#DFBE7A]" />
+                  <span className="text-xs text-[#DFBE7A] font-medium">Sufficient</span>
                 </div>
               ) : (
                 <div className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/20">
@@ -223,12 +223,12 @@ const CreditsPayment = ({
         <div className="bg-gray-900/50 mx-6 mt-4 rounded-xl border border-gray-800 px-5 py-4 space-y-2">
           <div className="flex justify-between text-sm">
             <span className="text-gray-400">Subtotal</span>
-            <span className="text-white font-mono">{fmt(breakdown.rawSubtotal)}</span>
+            <span className="text-[#09090B] font-mono">{fmt(breakdown.rawSubtotal)}</span>
           </div>
           {breakdown.couponDiscount > 0 && (
             <div className="flex justify-between text-sm">
               <span className="text-gray-400">Coupon Discount</span>
-              <span className="text-emerald-400 font-mono">-{fmt(breakdown.couponDiscount)}</span>
+              <span className="text-[#DFBE7A] font-mono">-{fmt(breakdown.couponDiscount)}</span>
             </div>
           )}
           {breakdown.subDiscountAmt > 0 && (
@@ -236,12 +236,12 @@ const CreditsPayment = ({
               <span className="text-gray-400">
                 Subscriber Discount ({((pricingConfig?.subDiscount || 0) * 100).toFixed(0)}%)
               </span>
-              <span className="text-emerald-400 font-mono">-{fmt(breakdown.subDiscountAmt)}</span>
+              <span className="text-[#DFBE7A] font-mono">-{fmt(breakdown.subDiscountAmt)}</span>
             </div>
           )}
           <div className="flex justify-between text-sm">
             <span className="text-gray-400">Shipping</span>
-            <span className={`font-mono ${breakdown.shipping === 0 ? "text-emerald-400" : "text-white"}`}>
+            <span className={`font-mono ${breakdown.shipping === 0 ? "text-[#DFBE7A]" : "text-[#09090B]"}`}>
               {breakdown.shipping === 0 ? "FREE" : fmt(breakdown.shipping)}
             </span>
           </div>
@@ -249,12 +249,12 @@ const CreditsPayment = ({
             <span className="text-gray-400">
               Tax ({((pricingConfig?.salesTaxRate || 0) * 100).toFixed(1)}%)
             </span>
-            <span className="text-white font-mono">{fmt(breakdown.tax)}</span>
+            <span className="text-[#09090B] font-mono">{fmt(breakdown.tax)}</span>
           </div>
           <div className="border-t border-gray-700 pt-2 flex justify-between items-center">
             <span className="text-gray-300 font-medium">Total</span>
             <div className="text-right">
-              <p className="text-2xl font-bold text-white">{fmt(breakdown.grandTotal)}</p>
+              <p className="text-2xl font-bold text-[#09090B]">{fmt(breakdown.grandTotal)}</p>
               <p className="text-xs text-slate-500 font-mono">
                 = {creditsNeeded.toLocaleString()} credits
               </p>
@@ -277,7 +277,7 @@ const CreditsPayment = ({
           <button
             onClick={handlePlaceOrder}
             disabled={!hasSufficientBalance || placing || balanceLoading}
-            className="w-full group flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-4 rounded-xl transition-all duration-150"
+            className="w-full group flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-[#09090B] font-semibold py-4 rounded-xl transition-all duration-150"
           >
             {placing ? (
               <>

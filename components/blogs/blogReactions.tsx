@@ -124,8 +124,8 @@ export default function BlogReactions({ blogId, initialReactions }: Props) {
                 font-medium transition-all duration-200 select-none
                 ${
                   userReacted
-                    ? "bg-white/15 border-white/30 text-white scale-105"
-                    : "bg-white/5 border-white/10 text-gray-300 hover:bg-white/10 hover:border-white/20 hover:text-white"
+                    ? "bg-white/15 border-white/30 text-[#09090B] scale-105"
+                    : "bg-white/5 border-white/10 text-gray-300 hover:bg-white/10 hover:border-white/20 hover:text-[#09090B]"
                 }
                 ${isPending ? "cursor-not-allowed opacity-70" : "cursor-pointer active:scale-95"}
               `}
@@ -150,7 +150,7 @@ export default function BlogReactions({ blogId, initialReactions }: Props) {
               {count > 0 && (
                 <span
                   className={`tabular-nums transition-colors ${
-                    userReacted ? "text-white" : "text-gray-400 group-hover:text-gray-200"
+                    userReacted ? "text-[#09090B]" : "text-gray-400 group-hover:text-gray-200"
                   }`}
                 >
                   {count}

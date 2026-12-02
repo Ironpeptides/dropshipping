@@ -32,7 +32,7 @@ const CustomizationCard = ({ theme = "light" }) => {
                 <div className="flex items-center gap-2">
                   <h2
                     className={`text-3xl md:text-4xl font-extrabold ${
-                      isDark ? "text-white" : "text-slate-900"
+                      isDark ? "text-[#09090B]" : "text-slate-900"
                     }`}
                   >
                     Customization and Support?
@@ -68,7 +68,7 @@ const CustomizationCard = ({ theme = "light" }) => {
                     </span>
                     <span
                       className={`text-5xl font-black ${
-                        isDark ? "text-white" : "text-slate-900"
+                        isDark ? "text-[#09090B]" : "text-slate-900"
                       }`}
                     >
                       $3000
@@ -95,7 +95,7 @@ const CustomizationCard = ({ theme = "light" }) => {
                     isDark
                       ? "bg-blue-600 hover:bg-blue-700"
                       : "bg-blue-600 hover:bg-blue-700"
-                  } text-white`}
+                  } text-[#09090B]`}
               >
                 <a href="https://wa.me/message/5USU26346OWRF1">
                   Get In Touch
@@ -119,7 +119,7 @@ const CustomizationCard = ({ theme = "light" }) => {
                 <div>
                   <h3
                     className={`text-lg font-bold mb-1 ${
-                      isDark ? "text-white" : "text-slate-900"
+                      isDark ? "text-[#09090B]" : "text-slate-900"
                     }`}
                   >
                     Custom Feature Development
@@ -139,7 +139,7 @@ const CustomizationCard = ({ theme = "light" }) => {
                 <div>
                   <h3
                     className={`text-lg font-bold mb-1 ${
-                      isDark ? "text-white" : "text-slate-900"
+                      isDark ? "text-[#09090B]" : "text-slate-900"
                     }`}
                   >
                     Customized Landing Page
@@ -159,7 +159,7 @@ const CustomizationCard = ({ theme = "light" }) => {
                 <div>
                   <h3
                     className={`text-lg font-bold mb-1 ${
-                      isDark ? "text-white" : "text-slate-900"
+                      isDark ? "text-[#09090B]" : "text-slate-900"
                     }`}
                   >
                     Server Setup & Deployment
@@ -179,7 +179,7 @@ const CustomizationCard = ({ theme = "light" }) => {
                 <div>
                   <h3
                     className={`text-lg font-bold mb-1 ${
-                      isDark ? "text-white" : "text-slate-900"
+                      isDark ? "text-[#09090B]" : "text-slate-900"
                     }`}
                   >
                     Everything your team needs

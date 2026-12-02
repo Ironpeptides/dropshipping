@@ -15,7 +15,7 @@ export default function RefundPolicyPage() {
         <div className="border-b border-white/10 pb-6 mb-8">
           <div className="flex items-center gap-3 mb-4">
             <FileWarning className="h-8 w-8 text-gray-500" />
-            <h1 className="text-3xl font-bold text-white uppercase tracking-tight">
+            <h1 className="text-3xl font-bold text-[#09090B] uppercase tracking-tight">
               Refund & Return Policy
             </h1>
           </div>
@@ -36,7 +36,7 @@ export default function RefundPolicyPage() {
 
           {/* General Policy */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4">General Policy</h2>
+            <h2 className="text-xl font-bold text-[#09090B] mb-4">General Policy</h2>
             <p className="text-gray-300 leading-relaxed">
               Due to the sensitive, perishable, and research‑grade nature of our
               peptide compounds, all sales are considered final once an order has
@@ -49,14 +49,14 @@ export default function RefundPolicyPage() {
 
           {/* Eligible for Refund or Reship */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
               <RefreshCw className="h-5 w-5 text-gray-500" />
               Eligible for Refund or Reship
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-gray-300 border-collapse">
                 <thead>
-                  <tr className="border-b border-white/10 text-left text-white">
+                  <tr className="border-b border-white/10 text-left text-[#09090B]">
                     <th className="py-2 pr-4 font-medium">Situation</th>
                     <th className="py-2 pl-4 font-medium">Resolution</th>
                   </tr>
@@ -89,7 +89,7 @@ export default function RefundPolicyPage() {
 
           {/* Not Eligible */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4">Not Eligible for Refund</h2>
+            <h2 className="text-xl font-bold text-[#09090B] mb-4">Not Eligible for Refund</h2>
             <ul className="list-disc pl-6 text-gray-300 space-y-2">
               <li>Opened, reconstituted, or used products</li>
               <li>Buyer’s remorse or change of mind after shipment</li>
@@ -101,23 +101,23 @@ export default function RefundPolicyPage() {
 
           {/* How to File a Claim */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
               <Clock className="h-5 w-5 text-gray-500" />
               How to File a Claim
               <span className="text-gray-400 text-sm font-normal ml-2">(Damaged / Wrong / Lost)</span>
             </h2>
             <ol className="list-decimal pl-6 text-gray-300 space-y-2">
               <li>
-                <strong className="text-white">Document it</strong> — Take clear
+                <strong className="text-[#09090B]">Document it</strong> — Take clear
                 photos of the outer packaging, inner packaging, vials, and labels
                 upon receipt.
               </li>
               <li>
-                Contact us within <strong className="text-white">48 hours</strong>{" "}
+                Contact us within <strong className="text-[#09090B]">48 hours</strong>{" "}
                 of the carrier’s confirmed delivery timestamp at{" "}
                 <a
                   href="mailto:support@haelo.fit"
-                  className="text-gray-400 underline hover:text-white transition-colors"
+                  className="text-gray-400 underline hover:text-[#09090B] transition-colors"
                 >
                   support@haelo.fit
                 </a>
@@ -129,7 +129,7 @@ export default function RefundPolicyPage() {
               </li>
               <li>
                 Our team will review and respond within{" "}
-                <strong className="text-white">1–2 business days</strong>.
+                <strong className="text-[#09090B]">1–2 business days</strong>.
               </li>
               <li>
                 Approved claims will be resolved via full refund to the original
@@ -140,7 +140,7 @@ export default function RefundPolicyPage() {
 
           {/* Unopened / Unused Returns */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
               <Package className="h-5 w-5 text-gray-500" />
               Unopened / Unused Returns
               <span className="text-gray-400 text-sm font-normal ml-2">(Within 7 Days)</span>
@@ -153,7 +153,7 @@ export default function RefundPolicyPage() {
             <ul className="list-disc pl-6 text-gray-300 space-y-2 mt-3">
               <li>Customer is responsible for return shipping costs.</li>
               <li>
-                A <strong className="text-white">15% restocking fee</strong> applies
+                A <strong className="text-[#09090B]">15% restocking fee</strong> applies
                 to cover re‑inspection and documentation.
               </li>
               <li>
@@ -164,15 +164,15 @@ export default function RefundPolicyPage() {
 
           {/* Temperature-Sensitive Products */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
               <AlertCircle className="h-5 w-5 text-gray-500" />
               Temperature‑Sensitive Products
             </h2>
             <p className="text-gray-300 leading-relaxed">
               All peptides are shipped with appropriate cold‑chain packaging. We
               are not responsible for degradation caused by carrier delays beyond{" "}
-              <strong className="text-white">5 business days</strong> for domestic
-              orders or <strong className="text-white">15 days</strong> for
+              <strong className="text-[#09090B]">5 business days</strong> for domestic
+              orders or <strong className="text-[#09090B]">15 days</strong> for
               international orders. We strongly recommend selecting expedited
               shipping and shipping insurance at checkout.
             </p>
@@ -180,7 +180,7 @@ export default function RefundPolicyPage() {
 
           {/* Chargebacks */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4">Chargebacks</h2>
+            <h2 className="text-xl font-bold text-[#09090B] mb-4">Chargebacks</h2>
             <p className="text-gray-300 leading-relaxed">
               We take chargeback disputes seriously. If you have an issue with your
               order, please contact us first — we almost always make it right.
@@ -192,7 +192,7 @@ export default function RefundPolicyPage() {
 
           {/* Shipping Insurance */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4">Shipping Insurance</h2>
+            <h2 className="text-xl font-bold text-[#09090B] mb-4">Shipping Insurance</h2>
             <p className="text-gray-300 leading-relaxed">
               We offer optional shipping insurance at checkout (recommended for all
               orders over $100). Insured orders that are lost, stolen, or damaged

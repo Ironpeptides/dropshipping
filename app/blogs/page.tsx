@@ -92,7 +92,7 @@ export default async function BlogsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white">
+    <main className="min-h-screen bg-[#0a0a0a] text-[#09090B]">
       {/* JSON-LD structured data (SEO) */}
       <script
         type="application/ld+json"
@@ -130,13 +130,13 @@ export default async function BlogsPage() {
           {/* Category filter pills */}
           {categories.length > 0 && (
             <div className="flex flex-wrap gap-2 mt-8">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs border border-white/20 text-white bg-white/10 cursor-default">
+              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs border border-white/20 text-[#09090B] bg-white/10 cursor-default">
                 All
               </span>
               {categories.map((cat) => (
                 <span
                   key={cat.id}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs border border-white/10 text-gray-400 hover:border-white/25 hover:text-white transition-colors cursor-default"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs border border-white/10 text-gray-400 hover:border-white/25 hover:text-[#09090B] transition-colors cursor-default"
                 >
                   <Tag className="h-2.5 w-2.5" />
                   {cat.name}
@@ -213,7 +213,7 @@ export default async function BlogsPage() {
                     {readingTime(featured.content ?? null)} min read
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-2 text-sm text-white font-medium group-hover:gap-3 transition-all">
+                <span className="inline-flex items-center gap-2 text-sm text-[#09090B] font-medium group-hover:gap-3 transition-all">
                   Read article
                   <ChevronRight className="h-4 w-4" />
                 </span>
@@ -278,7 +278,7 @@ export default async function BlogsPage() {
                     {/* Card body */}
                     <div className="flex flex-col flex-1 p-5">
                       <h3
-                        className="text-white font-semibold text-base leading-snug mb-2 group-hover:text-gray-200 transition-colors line-clamp-2"
+                        className="text-[#09090B] font-semibold text-base leading-snug mb-2 group-hover:text-gray-200 transition-colors line-clamp-2"
                         style={{ fontFamily: "Georgia, serif" }}
                       >
                         {blog.title}
@@ -304,7 +304,7 @@ export default async function BlogsPage() {
                             {readingTime(blog.content ?? null)} min
                           </span>
                         </div>
-                        <ChevronRight className="h-3.5 w-3.5 text-gray-600 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+                        <ChevronRight className="h-3.5 w-3.5 text-gray-600 group-hover:text-[#09090B] group-hover:translate-x-0.5 transition-all" />
                       </div>
                     </div>
                   </article>
@@ -325,7 +325,7 @@ export default async function BlogsPage() {
           />
           <p className="text-xs uppercase tracking-[0.2em] text-gray-600 mb-3">Stay in the loop</p>
           <h3
-            className="text-2xl md:text-3xl font-bold text-white mb-3"
+            className="text-2xl md:text-3xl font-bold text-[#09090B] mb-3"
             style={{ fontFamily: "Georgia, serif" }}
           >
             Never miss an article

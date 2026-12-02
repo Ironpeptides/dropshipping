@@ -35,7 +35,7 @@ const AuthRequiredModal = () => {
         {/* Close */}
         <button
           onClick={close}
-          className="absolute right-4 top-4 p-1.5 rounded-full hover:bg-white/10 transition-colors text-gray-400 hover:text-white"
+          className="absolute right-4 top-4 p-1.5 rounded-full hover:bg-white/10 transition-colors text-gray-400 hover:text-[#09090B]"
         >
           <X size={16} />
         </button>
@@ -43,15 +43,15 @@ const AuthRequiredModal = () => {
         {/* Icon */}
         <div className="flex flex-col items-center pt-10 pb-6 px-6">
           <div className="flex items-center justify-center gap-3 mb-5">
-            <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-              <ShoppingBag size={22} className="text-emerald-400" />
+            <div className="w-12 h-12 rounded-full bg-[#C8A45D]/10 border border-[#C8A45D]/20 flex items-center justify-center">
+              <ShoppingBag size={22} className="text-[#DFBE7A]" />
             </div>
             <div className="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
               <Heart size={22} className="text-red-400" />
             </div>
           </div>
 
-          <h2 className="text-lg font-bold text-white text-center mb-2">
+          <h2 className="text-lg font-bold text-[#09090B] text-center mb-2">
             Sign in to continue
           </h2>
           <p className="text-sm text-gray-400 text-center leading-relaxed">
@@ -63,7 +63,7 @@ const AuthRequiredModal = () => {
         <div className="px-6 pb-6 space-y-3">
           <button
             onClick={() => goTo("/login")}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-semibold text-sm transition-all active:scale-[0.98] shadow-lg shadow-emerald-900/20"
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-[#C8A45D] to-emerald-700 hover:from-[#C8A45D] hover:to-[#C8A45D] text-[#09090B] font-semibold text-sm transition-all active:scale-[0.98] shadow-lg shadow-[#C8A45D]/20"
           >
             <LogIn size={16} />
             Sign In

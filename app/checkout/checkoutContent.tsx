@@ -119,10 +119,10 @@ const PAYMENT_METHODS: {
     label: "Cash App",
     sublabel: "Manual · Admin verified",
     icon: DollarSign,
-    accent: "border-emerald-500/50 bg-emerald-500/5",
-    ring: "ring-1 ring-emerald-500/20",
-    iconBg: "bg-emerald-500/20",
-    iconColor: "text-emerald-400",
+    accent: "border-[#C8A45D]/50 bg-[#C8A45D]/5",
+    ring: "ring-1 ring-[#C8A45D]/20",
+    iconBg: "bg-[#C8A45D]/20",
+    iconColor: "text-[#DFBE7A]",
   },
   {
     id: "payblis",
@@ -296,7 +296,7 @@ const CheckoutContent = () => {
       <div className="flex justify-center items-center min-h-[60vh] px-4">
         <div className="w-full max-w-md text-center bg-[#111] border border-white/10 rounded-2xl p-10">
           <XCircle className="text-red-400 w-16 h-16 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-white mb-2">Session Error</h2>
+          <h2 className="text-xl font-bold text-[#09090B] mb-2">Session Error</h2>
           <p className="text-sm text-gray-400 mb-6">{error}</p>
           <div className="flex gap-3 justify-center">
             {/* Retry without losing the session — avoids forcing back to cart */}
@@ -308,7 +308,7 @@ const CheckoutContent = () => {
             </button>
             <button
               onClick={() => router.push("/cart")}
-              className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-sm font-semibold transition-colors"
+              className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-[#09090B] rounded-xl text-sm font-semibold transition-colors"
             >
               Back to Cart
             </button>
@@ -413,7 +413,7 @@ const CheckoutContent = () => {
                   <p className={`text-sm font-semibold leading-tight ${isSelected ? "text-slate-100" : "text-slate-400"}`}>
                     {method.label}
                   </p>
-                  <p className={`text-[10px] mt-0.5 font-medium uppercase tracking-tight ${method.id === "manual_crypto" && isSelected ? "text-emerald-400" : "text-slate-500"}`}>
+                  <p className={`text-[10px] mt-0.5 font-medium uppercase tracking-tight ${method.id === "manual_crypto" && isSelected ? "text-[#DFBE7A]" : "text-slate-500"}`}>
                     {method.sublabel}
                   </p>
                 </div>
@@ -429,10 +429,10 @@ const CheckoutContent = () => {
 
       {/* Subscription Section */}
       {!isSubscriber ? (
-        <div className="max-w-2xl mx-auto mb-10 p-5 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.02] flex items-center justify-between gap-6">
+        <div className="max-w-2xl mx-auto mb-10 p-5 rounded-xl border border-[#C8A45D]/20 bg-[#C8A45D]/[0.02] flex items-center justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="p-2.5 bg-emerald-500/10 rounded-lg shrink-0">
-              <Zap size={18} className="text-emerald-500" />
+            <div className="p-2.5 bg-[#C8A45D]/10 rounded-lg shrink-0">
+              <Zap size={18} className="text-[#C8A45D]" />
             </div>
             <div>
               <p className="text-sm font-bold text-slate-100">Institutional Membership</p>
@@ -445,15 +445,15 @@ const CheckoutContent = () => {
           </div>
           <button
             onClick={handleSubscribe}
-            className="shrink-0 px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition-all active:scale-[0.98]"
+            className="shrink-0 px-6 py-2.5 bg-[#C8A45D] hover:bg-[#C8A45D] text-[#09090B] text-xs font-bold rounded-lg transition-all active:scale-[0.98]"
           >
             Subscribe
           </button>
         </div>
       ) : (
-        <div className="max-w-2xl mx-auto mb-10 p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5 flex items-center gap-3">
-          <Star size={14} className="text-emerald-500" />
-          <p className="text-xs text-emerald-400 font-semibold tracking-wide">
+        <div className="max-w-2xl mx-auto mb-10 p-4 rounded-xl border border-[#C8A45D]/30 bg-[#C8A45D]/5 flex items-center gap-3">
+          <Star size={14} className="text-[#C8A45D]" />
+          <p className="text-xs text-[#DFBE7A] font-semibold tracking-wide">
             ACTIVE MEMBER{" "}
             <span className="mx-2 text-emerald-800">|</span>{" "}
             <span className="text-emerald-200">
@@ -469,7 +469,7 @@ const CheckoutContent = () => {
   <button
     ref={proceedButtonRef}
     onClick={() => setShowPaymentModal(true)}
-    className="w-full py-4 px-6 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+    className="w-full py-4 px-6 bg-blue-600 hover:bg-blue-500 text-[#09090B] font-bold rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2"
   >
     Proceed with {PAYMENT_METHODS.find(m => m.id === paymentMethod)?.label}
     <ArrowRight size={18} />

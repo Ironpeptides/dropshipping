@@ -28,7 +28,7 @@ const PayramPayment = ({ pricingConfig, cartItems, isSubscriber }: PayramPayment
       <div className="bg-gradient-to-r from-blue-950/40 to-[#1a1a1a] px-6 py-5 border-b border-blue-900/30">
         <div className="flex items-center gap-3">
           <CreditCard className="w-6 h-6 text-blue-400" />
-          <h3 className="text-xl font-semibold text-white">Payram</h3>
+          <h3 className="text-xl font-semibold text-[#09090B]">Payram</h3>
         </div>
         <p className="text-gray-400 text-sm mt-2">
           Secure card payment processing
@@ -42,7 +42,7 @@ const PayramPayment = ({ pricingConfig, cartItems, isSubscriber }: PayramPayment
         </div>
 
         <div className="space-y-2">
-          <h4 className="text-lg font-semibold text-white">Coming Soon</h4>
+          <h4 className="text-lg font-semibold text-[#09090B]">Coming Soon</h4>
           <p className="text-sm text-gray-400 max-w-xs leading-relaxed">
             Payram card payments are being set up and will be available shortly.
             In the meantime, please use one of the other available payment methods.
@@ -51,7 +51,7 @@ const PayramPayment = ({ pricingConfig, cartItems, isSubscriber }: PayramPayment
 
         <div className="w-full max-w-xs p-4 rounded-xl border border-slate-800 bg-slate-900/40">
           <p className="text-xs text-slate-500 uppercase tracking-wider mb-1">Order Total</p>
-          <p className="text-2xl font-bold text-white">${rawSubtotal.toFixed(2)}</p>
+          <p className="text-2xl font-bold text-[#09090B]">${rawSubtotal.toFixed(2)}</p>
           <p className="text-xs text-slate-500 mt-1">
             Select another payment method above to complete your order
           </p>

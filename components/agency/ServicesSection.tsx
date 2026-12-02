@@ -108,7 +108,7 @@ const services: Service[] = [
 const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
   const colorVariants = {
     blue: "bg-blue-50 text-blue-600 group-hover:bg-blue-600",
-    emerald: "bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600",
+    emerald: "bg-emerald-50 text-[#C8A45D] group-hover:bg-[#C8A45D]",
     pink: "bg-pink-50 text-pink-600 group-hover:bg-pink-600",
     amber: "bg-amber-50 text-amber-600 group-hover:bg-amber-600",
     indigo: "bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600",
@@ -120,7 +120,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
       <div
         className={`w-14 h-14 rounded-xl ${colorVariants[service.color]} flex items-center justify-center transition-colors duration-300 mb-6`}
       >
-        <service.icon className="w-7 h-7 group-hover:text-white transition-colors duration-300" />
+        <service.icon className="w-7 h-7 group-hover:text-[#09090B] transition-colors duration-300" />
       </div>
 
       {/* Content */}
@@ -182,7 +182,7 @@ const ServicesSection = () => {
           <p className="text-gray-600 mb-6">
             Need a custom solution? Let's discuss your project requirements.
           </p>
-          <button className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors">
+          <button className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-blue-600 text-[#09090B] font-medium hover:bg-blue-700 transition-colors">
             Get Started
           </button>
         </div>

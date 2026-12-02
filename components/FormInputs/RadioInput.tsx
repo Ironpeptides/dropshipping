@@ -21,8 +21,8 @@ export default function RadioInput({
 }: RadioInputProps) {
   return (
     <div className="grid gap-3 pt-4">
-      <h3 className=" font-semibold text-gray-900 dark:text-white">{label}</h3>
-      <ul className="items-center w-full text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg sm:flex dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+      <h3 className=" font-semibold text-gray-900 dark:text-[#09090B]">{label}</h3>
+      <ul className="items-center w-full text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg sm:flex dark:bg-gray-700 dark:border-gray-600 dark:text-[#09090B]">
         {radioOptions.map((item, i) => {
           return (
             <li

@@ -146,7 +146,7 @@ export default async function BlogPage({ params }: Props) {
   };
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-black text-[#09090B]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -172,7 +172,7 @@ export default async function BlogPage({ params }: Props) {
             <Link
               href="/blogs"
               aria-label="Back to all blogs"
-              className="inline-flex items-center gap-2 text-sm text-gray-200 hover:text-white transition-colors bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/10 rounded-full px-3 sm:px-4 py-2"
+              className="inline-flex items-center gap-2 text-sm text-gray-200 hover:text-[#09090B] transition-colors bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/10 rounded-full px-3 sm:px-4 py-2"
             >
               <ArrowLeft className="h-4 w-4" />
               <span className="hidden sm:inline">All Blogs</span>
@@ -212,7 +212,7 @@ export default async function BlogPage({ params }: Props) {
                         <User className="h-3.5 w-3.5" />
                       </span>
                     )}
-                    <span className="font-medium text-white">{blog.authorName}</span>
+                    <span className="font-medium text-[#09090B]">{blog.authorName}</span>
                   </span>
                 )}
                 <span className="flex items-center gap-1.5">
@@ -271,7 +271,7 @@ export default async function BlogPage({ params }: Props) {
                   <p className="text-[11px] uppercase tracking-widest text-gray-500 mb-1">
                     Written by
                   </p>
-                  <p className="text-lg font-semibold text-white">{blog.authorName}</p>
+                  <p className="text-lg font-semibold text-[#09090B]">{blog.authorName}</p>
                   {blog.authorTitle && (
                     <p className="text-sm text-gray-400 mt-0.5">{blog.authorTitle}</p>
                   )}
@@ -289,7 +289,7 @@ export default async function BlogPage({ params }: Props) {
         >
           <div className="max-w-6xl mx-auto">
             <h2
-              className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-6 sm:mb-8"
+              className="text-xl sm:text-2xl md:text-3xl font-bold text-[#09090B] mb-6 sm:mb-8"
               style={{ fontFamily: "'Georgia', serif" }}
             >
               More in <span className="text-gray-400">{blog.categoryTitle}</span>
@@ -322,12 +322,12 @@ export default async function BlogPage({ params }: Props) {
                       </span>
                     )}
                     <h3
-                      className="text-white font-semibold text-base leading-snug group-hover:text-gray-200 transition-colors line-clamp-2 mb-3"
+                      className="text-[#09090B] font-semibold text-base leading-snug group-hover:text-gray-200 transition-colors line-clamp-2 mb-3"
                       style={{ fontFamily: "'Georgia', serif" }}
                     >
                       {rb.title}
                     </h3>
-                    <span className="inline-flex items-center gap-1 text-xs text-gray-400 mt-auto group-hover:text-white group-hover:gap-2 transition-all">
+                    <span className="inline-flex items-center gap-1 text-xs text-gray-400 mt-auto group-hover:text-[#09090B] group-hover:gap-2 transition-all">
                       Read article <ArrowRight className="h-3 w-3" />
                     </span>
                   </div>

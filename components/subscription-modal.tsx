@@ -117,23 +117,23 @@ const SubscriptionModal = ({ isSubscribed = false }: SubscriptionModalProps) => 
           <button
             onClick={() => close(true)}
             aria-label="Close modal"
-            className="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all active:scale-95"
+            className="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-[#09090B] transition-all active:scale-95"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* ── LEFT COLUMN: Brand/Promo (desktop sidebar, horizontal strip on mobile) ── */}
-        <div className="md:w-[42%] bg-gradient-to-br from-emerald-600/20 via-slate-900/90 to-slate-900 p-6 md:p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-800">
+        <div className="md:w-[42%] bg-gradient-to-br from-[#C8A45D]/20 via-slate-900/90 to-slate-900 p-6 md:p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-800">
           <div>
-            <div className="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-xs font-bold uppercase tracking-wider mb-6">
+            <div className="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8A45D]/10 border border-[#C8A45D]/20 text-[#C8A45D] text-xs font-bold uppercase tracking-wider mb-6">
               <Star size={12} fill="currentColor" />
               Member Benefits
             </div>
 
-            <h2 className="text-2xl md:text-3xl font-bold text-white leading-tight mb-3 md:mb-4">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#09090B] leading-tight mb-3 md:mb-4">
               Pioneering the Future of{" "}
-              <span className="text-emerald-500">Peptide Science</span>
+              <span className="text-[#C8A45D]">Peptide Science</span>
             </h2>
             <p className="text-slate-400 text-sm leading-relaxed mb-5 md:mb-6 hidden sm:block">
               "We believe in fair, ethical pricing. Premium quality without the
@@ -142,19 +142,19 @@ const SubscriptionModal = ({ isSubscribed = false }: SubscriptionModalProps) => 
 
             {/* Value cards: side-by-side on mobile, stacked on desktop */}
             <div className="grid grid-cols-2 md:grid-cols-1 gap-3">
-              <div className="flex items-center gap-3 p-3 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
-                <Gift className="text-emerald-500 shrink-0" size={20} />
+              <div className="flex items-center gap-3 p-3 rounded-2xl bg-[#C8A45D]/5 border border-[#C8A45D]/20">
+                <Gift className="text-[#C8A45D] shrink-0" size={20} />
                 <div>
-                  <p className="text-white text-sm font-bold">+1 Free Vial/mo</p>
+                  <p className="text-[#09090B] text-sm font-bold">+1 Free Vial/mo</p>
                   <p className="text-slate-400 text-xs hidden sm:block">
                     Included every month
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 p-3 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
-                <Percent className="text-emerald-500 shrink-0" size={20} />
+              <div className="flex items-center gap-3 p-3 rounded-2xl bg-[#C8A45D]/5 border border-[#C8A45D]/20">
+                <Percent className="text-[#C8A45D] shrink-0" size={20} />
                 <div>
-                  <p className="text-white text-sm font-bold">20% Flat Discount</p>
+                  <p className="text-[#09090B] text-sm font-bold">20% Flat Discount</p>
                   <p className="text-slate-400 text-xs hidden sm:block">
                     On every purchase
                   </p>
@@ -164,7 +164,7 @@ const SubscriptionModal = ({ isSubscribed = false }: SubscriptionModalProps) => 
           </div>
 
           <div className="hidden md:flex pt-6 mt-6 border-t border-slate-800/50 items-center gap-2 text-slate-500">
-            <Shield size={14} className="text-emerald-500" />
+            <Shield size={14} className="text-[#C8A45D]" />
             <span className="text-[10px] uppercase font-bold tracking-widest">
               99% Purity Guaranteed
             </span>
@@ -177,15 +177,15 @@ const SubscriptionModal = ({ isSubscribed = false }: SubscriptionModalProps) => 
           <button
             onClick={() => close(true)}
             aria-label="Close modal"
-            className="hidden md:flex absolute right-6 top-6 items-center justify-center p-2 rounded-xl text-slate-500 hover:text-white hover:bg-slate-800 transition-all z-10 active:scale-95"
+            className="hidden md:flex absolute right-6 top-6 items-center justify-center p-2 rounded-xl text-slate-500 hover:text-[#09090B] hover:bg-slate-800 transition-all z-10 active:scale-95"
           >
             <X size={20} />
           </button>
 
           <div className="max-w-md mx-auto w-full">
             <div className="mb-6 md:mb-8">
-              <h3 className="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
-                <Crown size={22} className="text-emerald-500" />
+              <h3 className="text-xl md:text-2xl font-bold text-[#09090B] flex items-center gap-2">
+                <Crown size={22} className="text-[#C8A45D]" />
                 Premium Membership
               </h3>
               <p className="text-slate-500 text-sm mt-1.5">
@@ -195,7 +195,7 @@ const SubscriptionModal = ({ isSubscribed = false }: SubscriptionModalProps) => 
 
             {/* Price */}
             <div className="flex items-baseline gap-2 mb-5 md:mb-6">
-              <span className="text-4xl font-black text-white">$39</span>
+              <span className="text-4xl font-black text-[#09090B]">$39</span>
               <span className="text-slate-500 font-medium">/month</span>
             </div>
 
@@ -211,7 +211,7 @@ const SubscriptionModal = ({ isSubscribed = false }: SubscriptionModalProps) => 
                   key={item.label}
                   className="flex items-center gap-2 text-slate-400"
                 >
-                  <item.icon size={13} className="text-emerald-500 shrink-0" />
+                  <item.icon size={13} className="text-[#C8A45D] shrink-0" />
                   <span className="text-xs font-medium">{item.label}</span>
                 </div>
               ))}
@@ -220,7 +220,7 @@ const SubscriptionModal = ({ isSubscribed = false }: SubscriptionModalProps) => 
             {/* Primary CTA */}
             <button
               onClick={handleSubscribe}
-              className="w-full group flex items-center justify-center gap-3 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base transition-all shadow-xl shadow-emerald-900/20 active:scale-[0.98]"
+              className="w-full group flex items-center justify-center gap-3 py-4 rounded-2xl bg-[#C8A45D] hover:bg-[#C8A45D] text-[#09090B] font-bold text-base transition-all shadow-xl shadow-[#C8A45D]/20 active:scale-[0.98]"
             >
               {authStatus === "authenticated" ? "Go to Billing" : "Subscribe Now"}
               <Sparkles size={18} className="group-hover:animate-pulse" />
@@ -242,7 +242,7 @@ const SubscriptionModal = ({ isSubscribed = false }: SubscriptionModalProps) => 
             <form onSubmit={handleNewsletterSubmit} className="relative">
               <div className="group relative">
                 <Mail
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-emerald-500 transition-colors"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-[#C8A45D] transition-colors"
                   size={17}
                 />
                 <input
@@ -251,7 +251,7 @@ const SubscriptionModal = ({ isSubscribed = false }: SubscriptionModalProps) => 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="w-full pl-11 pr-28 py-4 rounded-2xl bg-slate-950 border border-slate-800 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500/50 transition-all text-sm"
+                  className="w-full pl-11 pr-28 py-4 rounded-2xl bg-slate-950 border border-slate-800 text-[#09090B] placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#C8A45D]/20 focus:border-[#C8A45D]/50 transition-all text-sm"
                 />
                 <button
                   type="submit"

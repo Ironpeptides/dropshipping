@@ -24,7 +24,7 @@ export default function FormSelectInput({
   return (
     <div className="">
       {labelShown && (
-        <h2 className="pb-2 block text-sm font-medium leading-6 text-white">
+        <h2 className="pb-2 block text-sm font-medium leading-6 text-[#09090B]">
           Select {label}
         </h2>
       )}

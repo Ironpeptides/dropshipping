@@ -77,7 +77,7 @@ const ReUsableHero: React.FC<HeroProps> = ({
       },
       button: {
         container: "from-gray-50/80 to-gray-50/80 border-gray-200",
-        primary: "bg-gray-900 text-white",
+        primary: "bg-gray-900 text-[#09090B]",
         secondary: "text-gray-700 hover:text-gray-900",
       },
       announcement: {
@@ -100,12 +100,12 @@ const ReUsableHero: React.FC<HeroProps> = ({
       button: {
         container: "from-gray-950/80 to-gray-950/80 border-gray-800",
         primary: "bg-white text-gray-900",
-        secondary: "text-gray-300 hover:text-white",
+        secondary: "text-gray-300 hover:text-[#09090B]",
       },
       announcement: {
         background: "bg-gray-50/5",
         text: "text-gray-300",
-        hover: "hover:text-white",
+        hover: "hover:text-[#09090B]",
         border: "border-gray-800",
       },
     },
@@ -116,8 +116,8 @@ const ReUsableHero: React.FC<HeroProps> = ({
     green: {
       background: theme === "light" ? "bg-emerald-50" : "bg-green-950",
       grid: `bg-[linear-gradient(to_right,#134e13${themeStyles[theme].grid.opacity}_1px,transparent_1px),linear-gradient(to_bottom,#134e13${themeStyles[theme].grid.opacity}_1px,transparent_1px)]`,
-      gradient: "from-lime-400 via-green-400 to-emerald-400",
-      blur: ["bg-lime-500/30", "bg-green-500/20", "bg-emerald-500/20"],
+      gradient: "from-lime-400 via-green-400 to-[#DFBE7A]",
+      blur: ["bg-lime-500/30", "bg-green-500/20", "bg-[#C8A45D]/20"],
       floating:
         theme === "light"
           ? "bg-green-100/50 border-green-200"
@@ -251,8 +251,8 @@ const ReUsableHero: React.FC<HeroProps> = ({
       grid: customBackground
         ? `bg-[linear-gradient(to_right,currentColor_0.4px,transparent_1px),linear-gradient(to_bottom,currentColor_0.4px,transparent_1px)]`
         : `bg-[linear-gradient(to_right,#134e13${themeStyles[theme].grid.opacity}_1px,transparent_1px),linear-gradient(to_bottom,#134e13${themeStyles[theme].grid.opacity}_1px,transparent_1px)]`,
-      gradient: customGradient || "from-lime-400 via-green-400 to-emerald-400",
-      blur: ["bg-lime-500/30", "bg-green-500/20", "bg-emerald-500/20"],
+      gradient: customGradient || "from-lime-400 via-green-400 to-[#DFBE7A]",
+      blur: ["bg-lime-500/30", "bg-green-500/20", "bg-[#C8A45D]/20"],
       floating:
         theme === "light"
           ? "bg-green-100/50 border-green-200"

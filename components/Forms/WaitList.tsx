@@ -86,7 +86,7 @@ export default function WaitList() {
                 {...register("email")}
                 type="email"
                 placeholder="Enter your email"
-                className={`w-full px-6 py-4 rounded-lg bg-blue-800/20 backdrop-blur-sm text-white 
+                className={`w-full px-6 py-4 rounded-lg bg-blue-800/20 backdrop-blur-sm text-[#09090B] 
                   placeholder-gray-400 border ${errors.email ? "border-red-500" : "border-blue-700/50"}
                   focus:outline-none focus:border-blue-500 transition-colors`}
                 disabled={isSubmitting || isSubmitSuccessful}
@@ -101,7 +101,7 @@ export default function WaitList() {
             <button
               type="submit"
               disabled={isSubmitting || isSubmitSuccessful}
-              className={`px-8 py-4 bg-black text-white rounded-lg font-semibold transition-all
+              className={`px-8 py-4 bg-black text-[#09090B] rounded-lg font-semibold transition-all
                 ${isSubmitting ? "opacity-70 cursor-not-allowed" : "hover:bg-gray-900"}
                 ${isSubmitSuccessful ? "bg-green-600 hover:bg-green-600" : ""}`}
             >
@@ -129,13 +129,13 @@ export default function WaitList() {
         {/* Waitlist Counter */}
         <div className="flex items-center justify-center gap-2 mb-12">
           <div className="flex -space-x-2">
-            <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-semibold ring-2 ring-blue-900">
+            <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-[#09090B] font-semibold ring-2 ring-blue-900">
               JD
             </div>
-            <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-semibold ring-2 ring-blue-900">
+            <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-[#09090B] font-semibold ring-2 ring-blue-900">
               AS
             </div>
-            <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold ring-2 ring-blue-900">
+            <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-[#09090B] font-semibold ring-2 ring-blue-900">
               MK
             </div>
           </div>

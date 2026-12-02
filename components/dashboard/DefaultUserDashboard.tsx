@@ -466,7 +466,7 @@ function WelcomeHero({ user }: { user: AuthenticatedUser }) {
               <p className="text-gray-500 dark:text-gray-400 text-xs font-medium tracking-wide">
                 {getGreeting()}
               </p>
-              <h1 className="text-gray-900 dark:text-white text-2xl sm:text-3xl font-semibold tracking-tight">
+              <h1 className="text-gray-900 dark:text-[#09090B] text-2xl sm:text-3xl font-semibold tracking-tight">
                 {firstName} 👋
               </h1>
               {user.orgName && (
@@ -537,7 +537,7 @@ function StatCards({ cards }: { cards: StatCard[] }) {
               </div>
             </div>
             <div>
-              <p className="text-2xl font-semibold text-gray-900 dark:text-white tracking-tight">{card.value}</p>
+              <p className="text-2xl font-semibold text-gray-900 dark:text-[#09090B] tracking-tight">{card.value}</p>
               {card.trend && (
                 <p className={`text-xs mt-0.5 ${card.trendUp ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
                   {card.trend}
@@ -665,7 +665,7 @@ export default function DashboardMain({ user }: DashboardMainProps) {
                     )}
                   </div>
                   <div className="space-y-1">
-                    <p className="font-medium text-sm text-gray-900 dark:text-white">{item.label}</p>
+                    <p className="font-medium text-sm text-gray-900 dark:text-[#09090B]">{item.label}</p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">{item.description}</p>
                   </div>
                   <div className="mt-4 flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400 opacity-0 group-hover:opacity-100 transition-opacity">

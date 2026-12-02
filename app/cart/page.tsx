@@ -499,9 +499,9 @@ const CartContent = () => {
 
         {/* Breadcrumb */}
         <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 font-jost">Shopping Cart</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-[#09090B] mb-4 font-jost">Shopping Cart</h1>
           <div className="flex items-center gap-2 text-sm">
-            <Link href="/" className="text-gray-400 hover:text-emerald-400 transition-colors">Home</Link>
+            <Link href="/" className="text-gray-400 hover:text-[#DFBE7A] transition-colors">Home</Link>
             <span className="text-gray-600">/</span>
             <span className="text-gray-300">Cart</span>
           </div>
@@ -514,7 +514,7 @@ const CartContent = () => {
             </div>
             <p className="text-gray-300 text-xl font-semibold mb-2">Your cart is empty</p>
             <p className="text-gray-500 text-sm mb-6">Add some products to get started.</p>
-            <Link href="/" className="px-6 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-500 transition-all duration-200 flex items-center gap-2 font-medium">
+            <Link href="/" className="px-6 py-3 bg-[#C8A45D] text-[#09090B] rounded-xl hover:bg-[#C8A45D] transition-all duration-200 flex items-center gap-2 font-medium">
               Browse Products <ArrowRight size={18} />
             </Link>
           </div>
@@ -551,14 +551,14 @@ const CartContent = () => {
                               />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <h3 className="font-medium text-white line-clamp-2 mb-1 text-sm">{item?.name}</h3>
+                              <h3 className="font-medium text-[#09090B] line-clamp-2 mb-1 text-sm">{item?.name}</h3>
                               {item?.category?.title && (
-                                <p className="text-[11px] text-emerald-500 uppercase font-bold tracking-wider mb-1">
+                                <p className="text-[11px] text-[#C8A45D] uppercase font-bold tracking-wider mb-1">
                                   {item.category.title}
                                 </p>
                               )}
                               {item?.selectedVariant && (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#DFBE7A] bg-[#C8A45D]/10 border border-[#C8A45D]/20 px-2 py-0.5 rounded-full uppercase tracking-wider">
                                   <Package size={9} />
                                   {item.selectedVariant.value}{item.selectedVariant.unit ? ` ${item.selectedVariant.unit}` : ""}
                                 </span>
@@ -568,7 +568,7 @@ const CartContent = () => {
                               )}
                               {item?.batches?.[0]?.purity && (
                                 <p className="text-[10px] text-gray-500 mt-0.5 flex items-center gap-1">
-                                  <FlaskConical size={9} className="text-emerald-600" />
+                                  <FlaskConical size={9} className="text-[#C8A45D]" />
                                   Purity: {item.batches[0].purity}%
                                 </p>
                               )}
@@ -577,24 +577,24 @@ const CartContent = () => {
 
                           {/* Price */}
                           <div className="md:col-span-2 flex items-center justify-start md:justify-center">
-                            <span className="text-white font-semibold">${unitPrice.toFixed(2)}</span>
+                            <span className="text-[#09090B] font-semibold">${unitPrice.toFixed(2)}</span>
                           </div>
 
                           {/* Quantity */}
                           <div className="md:col-span-3 flex items-center justify-start md:justify-center">
                             <div className="flex items-center border border-white/10 rounded-lg bg-white/5 overflow-hidden">
                               <button
-                                className="w-9 h-9 flex items-center justify-center text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
+                                className="w-9 h-9 flex items-center justify-center text-gray-300 hover:bg-white/10 hover:text-[#09090B] transition-colors"
                                 onClick={() => decreaseQuantity(item.id)}
                                 aria-label="Decrease quantity"
                               >
                                 −
                               </button>
-                              <span className="px-3 text-white min-w-[40px] text-center text-sm font-semibold">
+                              <span className="px-3 text-[#09090B] min-w-[40px] text-center text-sm font-semibold">
                                 {item?.quantity ?? 1}
                               </span>
                               <button
-                                className="w-9 h-9 flex items-center justify-center text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
+                                className="w-9 h-9 flex items-center justify-center text-gray-300 hover:bg-white/10 hover:text-[#09090B] transition-colors"
                                 onClick={() => increaseQuantity(item.id)}
                                 aria-label="Increase quantity"
                               >
@@ -625,19 +625,19 @@ const CartContent = () => {
                     {cart.length} item{cart.length > 1 ? "s" : ""} in cart
                   </span>
                   <span className="text-gray-300 text-sm font-semibold">
-                    Subtotal: <span className="text-white">${subtotal.toFixed(2)}</span>
+                    Subtotal: <span className="text-[#09090B]">${subtotal.toFixed(2)}</span>
                   </span>
                 </div>
 
                 {/* Bulk discount tiers — now from useMemo, not an IIFE */}
                 <div className="p-4 space-y-2">
                   {bulkDiscount.activeTier && (
-                    <div className="flex items-center gap-2 px-2.5 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
-                      <Tag size={12} className="text-emerald-400 shrink-0" />
+                    <div className="flex items-center gap-2 px-2.5 py-2 bg-[#C8A45D]/10 border border-[#C8A45D]/20 rounded-lg">
+                      <Tag size={12} className="text-[#DFBE7A] shrink-0" />
                       <p className="text-xs text-emerald-300 font-semibold">
                         Bulk discount unlocked:{" "}
                         <span className="font-bold">{bulkDiscount.activeTier.discount} off</span>
-                        <span className="text-emerald-600 ml-1">({bulkDiscount.activeTier.label})</span>
+                        <span className="text-[#C8A45D] ml-1">({bulkDiscount.activeTier.label})</span>
                       </p>
                     </div>
                   )}
@@ -661,8 +661,8 @@ const CartContent = () => {
             {/* ── Order Summary ── */}
             <div className="w-full lg:w-[35%] mt-8 lg:mt-0">
               <div className="bg-[#121214] border border-white/10 rounded-xl p-6 sticky top-8 space-y-5">
-                <h2 className="text-lg font-bold text-white pb-4 border-b border-white/10 flex items-center gap-2">
-                  <ShoppingBag size={18} className="text-emerald-500" />
+                <h2 className="text-lg font-bold text-[#09090B] pb-4 border-b border-white/10 flex items-center gap-2">
+                  <ShoppingBag size={18} className="text-[#C8A45D]" />
                   Order Summary
                 </h2>
 
@@ -694,19 +694,19 @@ const CartContent = () => {
                 <div className="space-y-3">
                   <div className="flex justify-between items-center text-gray-400 text-sm">
                     <span>Subtotal ({cart.length} items)</span>
-                    <span className="text-white font-medium">${subtotal.toFixed(2)}</span>
+                    <span className="text-[#09090B] font-medium">${subtotal.toFixed(2)}</span>
                   </div>
 
                   {discountAmount > 0 && (
-                    <div className="flex justify-between items-center p-2.5 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
+                    <div className="flex justify-between items-center p-2.5 bg-[#C8A45D]/10 rounded-lg border border-[#C8A45D]/20">
                       <div className="flex items-center gap-2 text-sm">
-                        <Tag size={13} className="text-emerald-400" />
+                        <Tag size={13} className="text-[#DFBE7A]" />
                         <span className="text-emerald-300 font-medium">
                           Discount ({appliedCoupon?.discountType === "PERCENTAGE" ? `${appliedCoupon.discountValue}%` : `$${appliedCoupon?.discountValue}`})
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-emerald-400 font-semibold text-sm">−${discountAmount.toFixed(2)}</span>
+                        <span className="text-[#DFBE7A] font-semibold text-sm">−${discountAmount.toFixed(2)}</span>
                         <button onClick={removeCoupon} className="text-gray-500 hover:text-red-400 transition-colors">
                           <X size={13} />
                         </button>
@@ -720,8 +720,8 @@ const CartContent = () => {
                   </div>
 
                   <div className="flex justify-between items-center pt-3 border-t border-white/10">
-                    <span className="text-white font-bold text-lg">Total</span>
-                    <span className="text-emerald-400 font-bold text-2xl">${total.toFixed(2)}</span>
+                    <span className="text-[#09090B] font-bold text-lg">Total</span>
+                    <span className="text-[#DFBE7A] font-bold text-2xl">${total.toFixed(2)}</span>
                   </div>
                 </div>
 
@@ -737,13 +737,13 @@ const CartContent = () => {
                       onChange={(e) => { setCouponCode(e.target.value); setCouponError(""); }}
                       placeholder="Enter coupon code"
                       disabled={!!appliedCoupon}
-                      className="flex-1 px-3 py-2.5 bg-white/5 border border-white/10 rounded-lg text-white text-sm placeholder-gray-600 focus:outline-none focus:border-emerald-500/60 transition-colors"
+                      className="flex-1 px-3 py-2.5 bg-white/5 border border-white/10 rounded-lg text-[#09090B] text-sm placeholder-gray-600 focus:outline-none focus:border-[#C8A45D]/60 transition-colors"
                     />
                     {!appliedCoupon ? (
                       <button
                         onClick={applyCoupon}
                         disabled={loading}
-                        className="px-4 py-2.5 bg-emerald-600 text-white rounded-lg hover:bg-emerald-500 transition-all text-sm font-semibold disabled:opacity-50"
+                        className="px-4 py-2.5 bg-[#C8A45D] text-[#09090B] rounded-lg hover:bg-[#C8A45D] transition-all text-sm font-semibold disabled:opacity-50"
                       >
                         Apply
                       </button>
@@ -775,7 +775,7 @@ const CartContent = () => {
                         setShowAddressForm((v) => !v);
                         setValidationErrors((prev) => prev.filter((e) => !e.includes("address")));
                       }}
-                      className="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1"
+                      className="text-xs text-[#DFBE7A] hover:text-emerald-300 flex items-center gap-1"
                     >
                       <Plus size={12} /> Add New
                     </button>
@@ -790,12 +790,12 @@ const CartContent = () => {
                           placeholder={`${field === "fullName" ? "Full Name *" : field === "addressLine1" ? "Address Line 1 *" : field === "addressLine2" ? "Address Line 2" : field === "postalCode" ? "Postal Code *" : field === "city" ? "City *" : field.charAt(0).toUpperCase() + field.slice(1)}`}
                           value={newAddress[field]}
                           onChange={(e) => setNewAddress((prev) => ({ ...prev, [field]: e.target.value }))}
-                          className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500/60 transition-colors"
+                          className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-[#09090B] text-sm focus:outline-none focus:border-[#C8A45D]/60 transition-colors"
                         />
                       ))}
                       <button
                         onClick={handleAddNewAddress}
-                        className="w-full py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-500 text-sm font-semibold transition-all"
+                        className="w-full py-2 bg-[#C8A45D] text-[#09090B] rounded-lg hover:bg-[#C8A45D] text-sm font-semibold transition-all"
                       >
                         Save Address
                       </button>
@@ -804,7 +804,7 @@ const CartContent = () => {
 
                   {addresses.length > 0 && !showAddressForm ? (
                     <select
-                      className={`w-full px-3 py-2.5 bg-white/5 border rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500/60 transition-colors cursor-pointer ${validationErrors.some((e) => e.includes("address")) ? "border-red-500/50" : "border-white/10"}`}
+                      className={`w-full px-3 py-2.5 bg-white/5 border rounded-lg text-[#09090B] text-sm focus:outline-none focus:border-[#C8A45D]/60 transition-colors cursor-pointer ${validationErrors.some((e) => e.includes("address")) ? "border-red-500/50" : "border-white/10"}`}
                       value={selectedAddressId}
                       onChange={(e) => {
                         setSelectedAddressId(e.target.value);
@@ -833,9 +833,9 @@ const CartContent = () => {
                   <label className="block text-xs font-semibold text-gray-400 uppercase tracking-widest">
                     Payment Method
                   </label>
-                  <label className={`flex items-center gap-3 p-3 border rounded-xl cursor-pointer transition-all ${paymentMethod === "online" ? "bg-emerald-500/10 border-emerald-500/40" : "bg-white/5 border-white/10 hover:bg-white/10"}`}>
-                    <input type="radio" name="paymentMethod" value="online" checked={paymentMethod === "online"} onChange={(e) => setPaymentMethod(e.target.value)} className="accent-emerald-500" />
-                    <CreditCard size={16} className={paymentMethod === "online" ? "text-emerald-400" : "text-gray-400"} />
+                  <label className={`flex items-center gap-3 p-3 border rounded-xl cursor-pointer transition-all ${paymentMethod === "online" ? "bg-[#C8A45D]/10 border-[#C8A45D]/40" : "bg-white/5 border-white/10 hover:bg-white/10"}`}>
+                    <input type="radio" name="paymentMethod" value="online" checked={paymentMethod === "online"} onChange={(e) => setPaymentMethod(e.target.value)} className="accent-[#C8A45D]" />
+                    <CreditCard size={16} className={paymentMethod === "online" ? "text-[#DFBE7A]" : "text-gray-400"} />
                     <span className={`text-sm font-medium ${paymentMethod === "online" ? "text-emerald-300" : "text-gray-300"}`}>Online Payment</span>
                   </label>
                 </div>
@@ -859,13 +859,13 @@ const CartContent = () => {
                       validationErrors.some((e) => e.includes("18 years"))
                         ? "bg-red-500/10 border-red-500/40"
                         : agreedAge
-                        ? "bg-emerald-500/10 border-emerald-500/40"
+                        ? "bg-[#C8A45D]/10 border-[#C8A45D]/40"
                         : "bg-white/5 border-white/10 hover:border-white/20"
                     }`}
                   >
                     <div className="mt-0.5 shrink-0">
                       {agreedAge
-                        ? <CheckCircle2 size={17} className="text-emerald-400" />
+                        ? <CheckCircle2 size={17} className="text-[#DFBE7A]" />
                         : <Circle size={17} className={validationErrors.some((e) => e.includes("18 years")) ? "text-red-400" : "text-gray-500"} />
                       }
                     </div>
@@ -890,13 +890,13 @@ const CartContent = () => {
                       validationErrors.some((e) => e.includes("human consumption"))
                         ? "bg-red-500/10 border-red-500/40"
                         : agreedNotHuman
-                        ? "bg-emerald-500/10 border-emerald-500/40"
+                        ? "bg-[#C8A45D]/10 border-[#C8A45D]/40"
                         : "bg-white/5 border-white/10 hover:border-white/20"
                     }`}
                   >
                     <div className="mt-0.5 shrink-0">
                       {agreedNotHuman
-                        ? <CheckCircle2 size={17} className="text-emerald-400" />
+                        ? <CheckCircle2 size={17} className="text-[#DFBE7A]" />
                         : <Circle size={17} className={validationErrors.some((e) => e.includes("human consumption")) ? "text-red-400" : "text-gray-500"} />
                       }
                     </div>
@@ -928,7 +928,7 @@ const CartContent = () => {
                   className={`w-full flex items-center justify-center gap-2 py-3.5 font-semibold rounded-xl transition-all duration-300 ${
                     loading
                       ? "bg-white/5 text-gray-600 border border-white/10 cursor-not-allowed"
-                      : "bg-gradient-to-r from-emerald-600 to-emerald-700 text-white hover:from-emerald-500 hover:to-emerald-600 shadow-lg shadow-emerald-900/20 active:scale-[0.98]"
+                      : "bg-gradient-to-r from-[#C8A45D] to-emerald-700 text-[#09090B] hover:from-[#C8A45D] hover:to-[#C8A45D] shadow-lg shadow-[#C8A45D]/20 active:scale-[0.98]"
                   }`}
                 >
                   {loading
@@ -947,7 +947,7 @@ const CartContent = () => {
                   </p>
                 )}
 
-                <Link href="/" className="flex items-center justify-center gap-2 text-gray-500 hover:text-emerald-400 transition-colors text-sm">
+                <Link href="/" className="flex items-center justify-center gap-2 text-gray-500 hover:text-[#DFBE7A] transition-colors text-sm">
                   Continue Shopping <ArrowRight size={13} />
                 </Link>
               </div>
@@ -966,7 +966,7 @@ export default function CartPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#121214] flex items-center justify-center">
-          <Loader2 className="animate-spin text-emerald-500" size={40} />
+          <Loader2 className="animate-spin text-[#C8A45D]" size={40} />
         </div>
       }
     >

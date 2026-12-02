@@ -156,7 +156,7 @@ const PricingSection = () => {
                   w-full py-4 rounded-xl font-medium transition-all duration-300
                   ${
                     plan.popular
-                      ? "bg-blue-600 hover:bg-blue-700 text-white"
+                      ? "bg-blue-600 hover:bg-blue-700 text-[#09090B]"
                       : "bg-gray-50 hover:bg-gray-100 text-gray-900"
                   }
                 `}

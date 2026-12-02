@@ -168,7 +168,7 @@ export function SubscriptionStatus({
           <button
             onClick={handleResume}
             disabled={resuming}
-            className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-500 transition-colors disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 text-[#09090B] text-sm font-semibold hover:bg-blue-500 transition-colors disabled:opacity-50"
           >
             {resuming ? <><Loader2 className="h-4 w-4 animate-spin" /> Resuming...</> : "Resume Subscription"}
           </button>
@@ -177,7 +177,7 @@ export function SubscriptionStatus({
         {(subscription.status === "INACTIVE" || isPastDue) && (
           <button
             onClick={onResubscribe}
-            className="w-full px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-500 transition-colors"
+            className="w-full px-5 py-3 rounded-xl bg-blue-600 text-[#09090B] text-sm font-semibold hover:bg-blue-500 transition-colors"
           >
             Subscribe Now
           </button>

@@ -32,18 +32,18 @@ export default async function PaymentSuccessPage({ searchParams }: PaymentSucces
         {/* Success Card */}
         <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
           {/* Header Section */}
-          <div className="relative bg-gradient-to-r from-emerald-600/20 to-emerald-500/10 px-6 py-8 md:px-10 md:py-12 text-center border-b border-white/10">
+          <div className="relative bg-gradient-to-r from-[#C8A45D]/20 to-[#C8A45D]/10 px-6 py-8 md:px-10 md:py-12 text-center border-b border-white/10">
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden">
-              <div className="absolute -top-24 -right-24 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl" />
-              <div className="absolute -bottom-32 -left-32 w-80 h-80 bg-emerald-600/10 rounded-full blur-3xl" />
+              <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#C8A45D]/20 rounded-full blur-3xl" />
+              <div className="absolute -bottom-32 -left-32 w-80 h-80 bg-[#C8A45D]/10 rounded-full blur-3xl" />
             </div>
             
             <div className="relative">
-              <div className="inline-flex items-center justify-center w-20 h-20 bg-emerald-500/10 rounded-full border-2 border-emerald-500/30 mb-6 animate-in zoom-in duration-500">
-                <CheckCircle className="w-10 h-10 text-emerald-400" strokeWidth={1.5} />
+              <div className="inline-flex items-center justify-center w-20 h-20 bg-[#C8A45D]/10 rounded-full border-2 border-[#C8A45D]/30 mb-6 animate-in zoom-in duration-500">
+                <CheckCircle className="w-10 h-10 text-[#DFBE7A]" strokeWidth={1.5} />
               </div>
               
-              <h1 className="text-3xl md:text-5xl font-bold text-white mb-3 animate-in slide-in-from-bottom-4 duration-500">
+              <h1 className="text-3xl md:text-5xl font-bold text-[#09090B] mb-3 animate-in slide-in-from-bottom-4 duration-500">
                 Payment Successful! 🎉
               </h1>
               
@@ -59,7 +59,7 @@ export default async function PaymentSuccessPage({ searchParams }: PaymentSucces
               {/* Order Info */}
               <div className="bg-black/30 rounded-2xl p-5 border border-white/5">
                 <div className="flex items-center gap-2 mb-4">
-                  <Receipt className="w-5 h-5 text-emerald-400" />
+                  <Receipt className="w-5 h-5 text-[#DFBE7A]" />
                   <h3 className="text-sm font-semibold text-slate-300 uppercase tracking-wider">
                     Order Information
                   </h3>
@@ -91,7 +91,7 @@ export default async function PaymentSuccessPage({ searchParams }: PaymentSucces
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-400">Status:</span>
-                    <span className="text-emerald-400 font-semibold">Confirmed ✓</span>
+                    <span className="text-[#DFBE7A] font-semibold">Confirmed ✓</span>
                   </div>
                 </div>
               </div>
@@ -99,31 +99,31 @@ export default async function PaymentSuccessPage({ searchParams }: PaymentSucces
               {/* Next Steps */}
               <div className="bg-black/30 rounded-2xl p-5 border border-white/5">
                 <div className="flex items-center gap-2 mb-4">
-                  <Clock className="w-5 h-5 text-emerald-400" />
+                  <Clock className="w-5 h-5 text-[#DFBE7A]" />
                   <h3 className="text-sm font-semibold text-slate-300 uppercase tracking-wider">
                     What's Next?
                   </h3>
                 </div>
                 <div className="space-y-3">
                   <div className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <span className="text-xs text-emerald-400 font-bold">1</span>
+                    <div className="w-6 h-6 rounded-full bg-[#C8A45D]/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <span className="text-xs text-[#DFBE7A] font-bold">1</span>
                     </div>
                     <p className="text-sm text-slate-300">
                       You'll receive a confirmation email within 5 minutes
                     </p>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <span className="text-xs text-emerald-400 font-bold">2</span>
+                    <div className="w-6 h-6 rounded-full bg-[#C8A45D]/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <span className="text-xs text-[#DFBE7A] font-bold">2</span>
                     </div>
                     <p className="text-sm text-slate-300">
                       Order processing takes 1-2 business days
                     </p>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <span className="text-xs text-emerald-400 font-bold">3</span>
+                    <div className="w-6 h-6 rounded-full bg-[#C8A45D]/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <span className="text-xs text-[#DFBE7A] font-bold">3</span>
                     </div>
                     <p className="text-sm text-slate-300">
                       Tracking number will be sent once shipped
@@ -137,7 +137,7 @@ export default async function PaymentSuccessPage({ searchParams }: PaymentSucces
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href={`/dashboard/orders/buyer/${orderId}`}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition-all transform hover:scale-105"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#C8A45D] hover:bg-[#C8A45D] text-[#09090B] font-semibold rounded-xl transition-all transform hover:scale-105"
               >
                 <Package className="w-4 h-4" />
                 View Order Details
@@ -146,7 +146,7 @@ export default async function PaymentSuccessPage({ searchParams }: PaymentSucces
               
               <Link
                 href="/"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl transition-all border border-white/10"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 text-[#09090B] font-semibold rounded-xl transition-all border border-white/10"
               >
                 <Home className="w-4 h-4" />
                 Continue Shopping
@@ -160,12 +160,12 @@ export default async function PaymentSuccessPage({ searchParams }: PaymentSucces
                   Need help with your order? Contact our support team
                 </p>
                 <div className="flex justify-center gap-4">
-                  <button className="inline-flex items-center gap-2 text-sm text-emerald-400 hover:text-emerald-300 transition-colors">
+                  <button className="inline-flex items-center gap-2 text-sm text-[#DFBE7A] hover:text-emerald-300 transition-colors">
                     <Mail className="w-4 h-4" />
                     support@haelo.fit
                   </button>
                   <span className="text-slate-600">|</span>
-                  <button className="inline-flex items-center gap-2 text-sm text-emerald-400 hover:text-emerald-300 transition-colors">
+                  <button className="inline-flex items-center gap-2 text-sm text-[#DFBE7A] hover:text-emerald-300 transition-colors">
                     <Truck className="w-4 h-4" />
                     Track Order
                   </button>
@@ -184,7 +184,7 @@ export default async function PaymentSuccessPage({ searchParams }: PaymentSucces
             { icon: Headphones, text: "24/7 Support" },
           ].map((item, idx) => (
             <div key={idx} className="bg-white/5 rounded-xl p-3 text-center border border-white/5">
-              <item.icon className="w-5 h-5 text-emerald-400 mx-auto mb-1" />
+              <item.icon className="w-5 h-5 text-[#DFBE7A] mx-auto mb-1" />
               <p className="text-xs text-slate-400">{item.text}</p>
             </div>
           ))}

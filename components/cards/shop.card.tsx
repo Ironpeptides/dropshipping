@@ -24,7 +24,7 @@ const ShopCard: React.FC<ShopCardProps> = ({shop}) => {
     const shopCover = shop?.logo || "https://ik.imagekit.io/NevilyVilyo/products/laptop-jumia.jpg";
 
   return (
-    <div className='group w-full rounded-2xl cursor-pointer bg-[#0f0f12] border border-white/5 overflow-hidden transition-all duration-300 hover:border-emerald-500/30 hover:shadow-[0_8px_30px_rgb(0,0,0,0.4)]'>
+    <div className='group w-full rounded-2xl cursor-pointer bg-[#0f0f12] border border-white/5 overflow-hidden transition-all duration-300 hover:border-[#C8A45D]/30 hover:shadow-[0_8px_30px_rgb(0,0,0,0.4)]'>
         {/* Cover - Subtle grayscale filter on hover */}
         <div className='h-[110px] w-full relative overflow-hidden'>
              <Image
@@ -40,7 +40,7 @@ const ShopCard: React.FC<ShopCardProps> = ({shop}) => {
 
         {/* Avatar Section - Revised border styling */}
         <div className='relative flex justify-center -mt-9 z-10'>
-            <div className='w-18 h-18 rounded-full border-2 border-emerald-500/20 overflow-hidden shadow-2xl bg-[#0a0a0b] p-1'>
+            <div className='w-18 h-18 rounded-full border-2 border-[#C8A45D]/20 overflow-hidden shadow-2xl bg-[#0a0a0b] p-1'>
                 <div className="w-full h-full rounded-full overflow-hidden relative border border-white/5">
                     <Image
                     src={shopLogo}
@@ -57,8 +57,8 @@ const ShopCard: React.FC<ShopCardProps> = ({shop}) => {
         <div className='px-5 pb-5 pt-3 text-center'>
             <div className='flex items-center justify-center gap-2'>
                 {/* Visual indicator for verified labs (Optional UX boost) */}
-                <Sparkles size={14} className='text-emerald-500 opacity-60' />
-                <h3 className='text-base font-semibold text-white group-hover:text-emerald-400 transition-colors'>
+                <Sparkles size={14} className='text-[#C8A45D] opacity-60' />
+                <h3 className='text-base font-semibold text-[#09090B] group-hover:text-[#DFBE7A] transition-colors'>
                     {shop?.name}
                 </h3>
             </div>
@@ -71,7 +71,7 @@ const ShopCard: React.FC<ShopCardProps> = ({shop}) => {
             <div className='flex items-center justify-center text-[11px] text-gray-400 mt-3 gap-3 flex-wrap border-t border-white/5 pt-3'>
                 {shop.address && (
                     <span className='flex items-center gap-1.5 max-w-[140px]'>
-                        <MapPin className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
+                        <MapPin className="w-3.5 h-3.5 shrink-0 text-[#C8A45D]" />
                         <span className="truncate">{shop.address}</span>
                     </span>
                 )}
@@ -85,7 +85,7 @@ const ShopCard: React.FC<ShopCardProps> = ({shop}) => {
             {/* Category - Refined tag design */}
             {shop?.category && (
                 <div className='mt-4 flex flex-wrap justify-center gap-2 text-[10px] tracking-wider uppercase font-bold'>
-                    <span className='bg-emerald-500/5 border border-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full backdrop-blur-sm'>
+                    <span className='bg-[#C8A45D]/5 border border-[#C8A45D]/20 text-[#DFBE7A] px-3 py-1 rounded-full backdrop-blur-sm'>
                         {shop.category} Facility
                     </span>
                 </div>
@@ -96,7 +96,7 @@ const ShopCard: React.FC<ShopCardProps> = ({shop}) => {
                 <Link
                 //href={`/shop/${shop.id}`}
                 href={`/`}
-                className='inline-flex items-center gap-1.5 text-xs text-white font-bold tracking-tight bg-white/5 hover:bg-emerald-600 px-5 py-2.5 rounded-full transition-all active:scale-95'
+                className='inline-flex items-center gap-1.5 text-xs text-[#09090B] font-bold tracking-tight bg-white/5 hover:bg-[#C8A45D] px-5 py-2.5 rounded-full transition-all active:scale-95'
                 >
                     Access Laboratory Data
                 <ArrowUpRight className='w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5' />

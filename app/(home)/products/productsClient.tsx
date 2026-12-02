@@ -97,7 +97,7 @@ function FilterSidebar({
                 onCheckedChange={() => toggleCategory(cat.id)}
                 className="border-white/20 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
               />
-              <span className="text-sm text-gray-400 group-hover:text-white transition-colors flex-1">
+              <span className="text-sm text-gray-400 group-hover:text-[#09090B] transition-colors flex-1">
                 {cat.title}
               </span>
               <span className="text-[11px] text-gray-600">
@@ -150,7 +150,7 @@ function FilterSidebar({
             }
             className="border-white/20 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
           />
-          <span className="text-sm text-gray-400 group-hover:text-white transition-colors">
+          <span className="text-sm text-gray-400 group-hover:text-[#09090B] transition-colors">
             In Stock Only
           </span>
         </label>
@@ -193,7 +193,7 @@ function FilterSidebar({
       <Button
         variant="outline"
         size="sm"
-        className="w-full border-white/10 text-gray-400 hover:text-white hover:border-white/30"
+        className="w-full border-white/10 text-gray-400 hover:text-[#09090B] hover:border-white/30"
         onClick={() => onFiltersChange(DEFAULT_FILTERS)}
       >
         Reset Filters
@@ -257,7 +257,7 @@ export function ProductsClient({
   );
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-[#09090B]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
         {/* Header */}
@@ -312,7 +312,7 @@ export function ProductsClient({
                     >
                       <SlidersHorizontal size={14} /> Filters
                       {activeFilterCount > 0 && (
-                        <Badge className="bg-blue-600 text-white text-[10px] h-4 px-1.5 rounded-full">
+                        <Badge className="bg-blue-600 text-[#09090B] text-[10px] h-4 px-1.5 rounded-full">
                           {activeFilterCount}
                         </Badge>
                       )}
@@ -320,10 +320,10 @@ export function ProductsClient({
                   </SheetTrigger>
                   <SheetContent
                     side="left"
-                    className="bg-black border-r border-white/10 text-white w-72 overflow-y-auto"
+                    className="bg-black border-r border-white/10 text-[#09090B] w-72 overflow-y-auto"
                   >
                     <SheetHeader className="mb-6">
-                      <SheetTitle className="text-white">Filters</SheetTitle>
+                      <SheetTitle className="text-[#09090B]">Filters</SheetTitle>
                     </SheetHeader>
                     <FilterSidebar
                       filterOptions={filterOptions}
@@ -352,7 +352,7 @@ export function ProductsClient({
                   <SelectTrigger className="w-40 bg-white/5 border-white/10 text-sm text-gray-300 h-9">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-[#0d0d0d] border-white/10 text-white">
+                  <SelectContent className="bg-[#0d0d0d] border-white/10 text-[#09090B]">
                     <SelectItem value="newest">Newest</SelectItem>
                     <SelectItem value="popular">Most Popular</SelectItem>
                     <SelectItem value="rating">Top Rated</SelectItem>
@@ -368,8 +368,8 @@ export function ProductsClient({
                     onClick={() => setView("grid")}
                     className={`h-9 px-3 rounded-none ${
                       view === "grid"
-                        ? "bg-blue-600 text-white"
-                        : "text-gray-400 hover:text-white"
+                        ? "bg-blue-600 text-[#09090B]"
+                        : "text-gray-400 hover:text-[#09090B]"
                     }`}
                   >
                     <Grid2X2 size={15} />
@@ -380,8 +380,8 @@ export function ProductsClient({
                     onClick={() => setView("list")}
                     className={`h-9 px-3 rounded-none ${
                       view === "list"
-                        ? "bg-blue-600 text-white"
-                        : "text-gray-400 hover:text-white"
+                        ? "bg-blue-600 text-[#09090B]"
+                        : "text-gray-400 hover:text-[#09090B]"
                     }`}
                   >
                     <List size={15} />
@@ -442,7 +442,7 @@ export function ProductsClient({
                   size="sm"
                   disabled={results.page <= 1}
                   onClick={() => applyFilters(filters, results.page - 1)}
-                  className="border-white/10 text-gray-400 hover:text-white gap-1"
+                  className="border-white/10 text-gray-400 hover:text-[#09090B] gap-1"
                 >
                   <ChevronLeft size={14} /> Previous
                 </Button>
@@ -454,7 +454,7 @@ export function ProductsClient({
                   size="sm"
                   disabled={!results.hasMore}
                   onClick={() => applyFilters(filters, results.page + 1)}
-                  className="border-white/10 text-gray-400 hover:text-white gap-1"
+                  className="border-white/10 text-gray-400 hover:text-[#09090B] gap-1"
                 >
                   Next <ChevronRight size={14} />
                 </Button>

@@ -57,7 +57,7 @@ export default function CustomCarousel() {
           </div>
         ))}
       </div>
-      <div className="absolute inset-x-0 bottom-0 top-0 flex flex-col items-center justify-end p-6 text-white">
+      <div className="absolute inset-x-0 bottom-0 top-0 flex flex-col items-center justify-end p-6 text-[#09090B]">
         <h2 className="text-3xl font-bold mb-2">
           {carouselItems[currentSlide].title}
         </h2>
@@ -76,14 +76,14 @@ export default function CustomCarousel() {
       </div>
       <button
         onClick={prevSlide}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white/75 hover:text-white transition-colors "
+        className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#09090B]/75 hover:text-[#09090B] transition-colors "
         aria-label="Previous slide"
       >
         <ChevronLeft className="w-8 h-8" />
       </button>
       <button
         onClick={nextSlide}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white/75 hover:text-white transition-colors"
+        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-[#09090B]/75 hover:text-[#09090B] transition-colors"
         aria-label="Next slide"
       >
         <ChevronRight className="w-8 h-8" />

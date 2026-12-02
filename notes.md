@@ -46,14 +46,14 @@ return (
 
       {/* Using direct permission check */}
       {hasPermission("users.create") && (
-        <button className="bg-blue-500 text-white px-4 py-2">
+        <button className="bg-blue-500 text-[#09090B] px-4 py-2">
           Create User
         </button>
       )}
 
       {/* Using PermissionGate component */}
       <PermissionGate permission="users.delete">
-        <button className="bg-red-500 text-white px-4 py-2">
+        <button className="bg-red-500 text-[#09090B] px-4 py-2">
           Delete User
         </button>
       </PermissionGate>

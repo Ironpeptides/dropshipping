@@ -48,7 +48,7 @@ function PaymentFailedContent() {
                 <XCircle className="w-10 h-10 text-red-400" strokeWidth={1.5} />
               </div>
               
-              <h1 className="text-3xl md:text-5xl font-bold text-white mb-3">
+              <h1 className="text-3xl md:text-5xl font-bold text-[#09090B] mb-3">
                 Payment Failed
               </h1>
               
@@ -83,7 +83,7 @@ function PaymentFailedContent() {
 
             {/* Common Issues */}
             <div className="mb-8">
-              <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+              <h3 className="text-lg font-semibold text-[#09090B] mb-4 flex items-center gap-2">
                 <HelpCircle className="w-5 h-5 text-slate-400" />
                 Common Issues & Solutions
               </h3>
@@ -91,7 +91,7 @@ function PaymentFailedContent() {
                 {commonIssues.map((issue, idx) => (
                   <div key={idx} className="bg-black/30 rounded-xl p-4 border border-white/5">
                     <issue.icon className="w-8 h-8 text-red-400 mb-2" />
-                    <h4 className="text-sm font-semibold text-white mb-1">{issue.title}</h4>
+                    <h4 className="text-sm font-semibold text-[#09090B] mb-1">{issue.title}</h4>
                     <p className="text-xs text-slate-400">{issue.description}</p>
                   </div>
                 ))}
@@ -102,7 +102,7 @@ function PaymentFailedContent() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
               <Link
                 href="/checkout"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-semibold rounded-xl transition-all transform hover:scale-105"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-[#C8A45D] to-[#C8A45D] hover:from-[#C8A45D] hover:to-[#DFBE7A] text-[#09090B] font-semibold rounded-xl transition-all transform hover:scale-105"
               >
                 <RefreshCw className="w-4 h-4" />
                 Try Payment Again
@@ -110,7 +110,7 @@ function PaymentFailedContent() {
               
               <Link
                 href="/cart"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl transition-all border border-white/10"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 text-[#09090B] font-semibold rounded-xl transition-all border border-white/10"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Return to Cart
@@ -145,12 +145,12 @@ function PaymentFailedContent() {
                   Still having issues? Our support team is here to help
                 </p>
                 <div className="flex justify-center gap-4">
-                  <button className="inline-flex items-center gap-2 text-sm text-emerald-400 hover:text-emerald-300 transition-colors">
+                  <button className="inline-flex items-center gap-2 text-sm text-[#DFBE7A] hover:text-emerald-300 transition-colors">
                     <Mail className="w-4 h-4" />
                     support@haelo.fit
                   </button>
                   <span className="text-slate-600">|</span>
-                  <button className="inline-flex items-center gap-2 text-sm text-emerald-400 hover:text-emerald-300 transition-colors">
+                  <button className="inline-flex items-center gap-2 text-sm text-[#DFBE7A] hover:text-emerald-300 transition-colors">
                     <MessageCircle className="w-4 h-4" />
                     Live Chat
                   </button>
@@ -184,7 +184,7 @@ export default function PaymentFailedPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-emerald-500"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#C8A45D]"></div>
       </div>
     }>
       <PaymentFailedContent />

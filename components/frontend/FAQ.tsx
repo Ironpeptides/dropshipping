@@ -121,7 +121,7 @@ export default function InventoryFAQ() {
             </div>
             <Link
               href="/contact"
-              className="bg-teal-500 text-white px-6 py-2 rounded-full hover:bg-teal-600 transition duration-300 flex items-center whitespace-nowrap"
+              className="bg-teal-500 text-[#09090B] px-6 py-2 rounded-full hover:bg-teal-600 transition duration-300 flex items-center whitespace-nowrap"
             >
               Contact our team
               <ArrowRight className="w-4 h-4 ml-2" />

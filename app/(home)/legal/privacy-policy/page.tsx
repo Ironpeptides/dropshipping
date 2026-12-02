@@ -13,14 +13,14 @@ export default function PrivacyPolicyPage() {
         <div className="border-b border-white/10 pb-6 mb-8">
           <div className="flex items-center gap-3 mb-4">
             <LockKeyhole className="h-8 w-8 text-gray-500" />
-            <h1 className="text-3xl font-bold text-white uppercase tracking-tight">Privacy & Data Security</h1>
+            <h1 className="text-3xl font-bold text-[#09090B] uppercase tracking-tight">Privacy & Data Security</h1>
           </div>
           <p className="text-gray-400 text-sm">Last updated: January 1, 2024</p>
         </div>
 
         <div className="prose prose-invert prose-gray max-w-none">
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
               <Database className="h-5 w-5 text-gray-500" /> 1. Information We Collect
             </h2>
             <p className="text-gray-300 leading-relaxed mb-4">
@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4">2. How We Use Your Data</h2>
+            <h2 className="text-xl font-bold text-[#09090B] mb-4">2. How We Use Your Data</h2>
             <ul className="list-disc pl-6 text-gray-300 space-y-2">
               <li>Order processing, fulfillment, and shipping</li>
               <li>Regulatory compliance (age verification, research use validation)</li>
@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
               <Shield className="h-5 w-5 text-gray-500" /> 3. Data Protection
             </h2>
             <p className="text-gray-300 leading-relaxed">
@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4">4. Information Sharing</h2>
+            <h2 className="text-xl font-bold text-[#09090B] mb-4">4. Information Sharing</h2>
             <p className="text-gray-300 leading-relaxed">
               We do not sell your personal information. Limited data sharing occurs only with:
             </p>
@@ -76,7 +76,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
               <Eye className="h-5 w-5 text-gray-500" /> 5. Your Rights (GDPR/CCPA)
             </h2>
             <p className="text-gray-300 leading-relaxed mb-4">

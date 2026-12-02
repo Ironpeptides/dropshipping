@@ -10,8 +10,8 @@ const trustItems = [
   },
   {
     icon: ShieldCheck,
-    title: "100% aunthentic, MADE IN USA",
-    subtitle: "Third-Party verified",
+    title: "100% AUTHENTICATED",
+    subtitle: "In-House Horology & Leather Specialists",
   },
   {
     icon: Lock,
@@ -21,7 +21,7 @@ const trustItems = [
   {
     icon: Headset,
     title: "24/7 SUPPORT",
-    subtitle: "Expert Research Assistance",
+    subtitle: "Private Client Concierge",
   },
 ];
 
@@ -36,13 +36,13 @@ export default function TrustBar() {
               className="flex items-center gap-4 lg:justify-center group transition-all"
             >
               {/* Icon Container */}
-              <div className="flex-shrink-0 p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10 group-hover:border-emerald-500/40 transition-colors">
-                <item.icon className="h-6 w-6 text-emerald-500" strokeWidth={1.5} />
+              <div className="flex-shrink-0 p-3 rounded-xl bg-[#C8A45D]/5 border border-[#C8A45D]/10 group-hover:border-[#C8A45D]/40 transition-colors">
+                <item.icon className="h-6 w-6 text-[#C8A45D]" strokeWidth={1.5} />
               </div>
 
               {/* Text Content */}
               <div className="flex flex-col">
-                <h4 className="text-sm font-bold text-white tracking-wider">
+                <h4 className="text-sm font-bold text-[#09090B] tracking-wider">
                   {item.title}
                 </h4>
                 <p className="text-xs text-gray-500 font-medium">

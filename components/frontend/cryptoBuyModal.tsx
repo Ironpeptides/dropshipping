@@ -132,12 +132,12 @@ export function CryptoBuyModal({ onClose }: { onClose: () => void }) {
         {/* ── Header ── */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-white/10 flex-shrink-0">
           <div>
-            <h2 className="font-bold text-white text-sm sm:text-base">How to Buy Crypto</h2>
+            <h2 className="font-bold text-[#09090B] text-sm sm:text-base">How to Buy Crypto</h2>
             <p className="text-[11px] text-gray-500 mt-0.5">Step-by-step guide for beginners</p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
+            className="p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-[#09090B] transition-colors"
           >
             <X size={18} />
           </button>
@@ -210,7 +210,7 @@ export function CryptoBuyModal({ onClose }: { onClose: () => void }) {
                     className="absolute left-2 top-1/2 -translate-y-1/2 z-10
                                w-8 h-8 sm:w-10 sm:h-10 rounded-full
                                bg-blue/60 hover:bg-black/80 border border-white/10
-                               flex items-center justify-center text-white
+                               flex items-center justify-center text-[#09090B]
                                opacity-0 group-hover:opacity-100 focus:opacity-100
                                transition-opacity duration-200"
                     aria-label="Previous step"
@@ -226,7 +226,7 @@ export function CryptoBuyModal({ onClose }: { onClose: () => void }) {
                     className="absolute right-2 top-1/2 -translate-y-1/2 z-10
                                w-8 h-8 sm:w-10 sm:h-10 rounded-full
                                bg-black/60 hover:bg-black/80 border border-white/10
-                               flex items-center justify-center text-white
+                               flex items-center justify-center text-[#09090B]
                                opacity-0 group-hover:opacity-100 focus:opacity-100
                                transition-opacity duration-200"
                     aria-label="Next step"
@@ -264,10 +264,10 @@ export function CryptoBuyModal({ onClose }: { onClose: () => void }) {
           {/* ── Pro Tip (last step) ── */}
           {isLast && (
             <div className="px-4 sm:px-6 pb-3">
-              <div className="flex items-start gap-3 p-3 sm:p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 sm:p-4 rounded-xl bg-[#C8A45D]/5 border border-[#C8A45D]/20">
+                <CheckCircle2 className="h-4 w-4 text-[#DFBE7A] flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-xs font-bold text-emerald-400 mb-1">Pro Tip</p>
+                  <p className="text-xs font-bold text-[#DFBE7A] mb-1">Pro Tip</p>
                   <p className="text-xs text-gray-300 leading-relaxed">{platform.tip}</p>
                 </div>
               </div>
@@ -286,7 +286,7 @@ export function CryptoBuyModal({ onClose }: { onClose: () => void }) {
                     className="w-full flex items-center gap-3 text-left p-2.5 rounded-lg hover:bg-white/5 transition-colors"
                   >
                     <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0 ${
-                      i <= activeStep ? "bg-emerald-500/20 text-emerald-400" : "bg-white/10 text-gray-400"
+                      i <= activeStep ? "bg-[#C8A45D]/20 text-[#DFBE7A]" : "bg-white/10 text-gray-400"
                     }`}>
                       {i < activeStep ? "✓" : i + 1}
                     </div>
@@ -303,7 +303,7 @@ export function CryptoBuyModal({ onClose }: { onClose: () => void }) {
           <button
             onClick={goPrev}
             disabled={isFirst}
-            className="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl border border-white/10 text-sm text-gray-400 hover:text-white hover:border-white/20 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+            className="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl border border-white/10 text-sm text-gray-400 hover:text-[#09090B] hover:border-white/20 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <ChevronLeft size={14} /> Back
           </button>
@@ -315,14 +315,14 @@ export function CryptoBuyModal({ onClose }: { onClose: () => void }) {
           {isLast ? (
             <button
               onClick={onClose}
-              className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r ${platform.color} text-white text-sm font-semibold transition-all active:scale-95`}
+              className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r ${platform.color} text-[#09090B] text-sm font-semibold transition-all active:scale-95`}
             >
               Done ✓
             </button>
           ) : (
             <button
               onClick={goNext}
-              className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r ${platform.color} text-white text-sm font-semibold transition-all active:scale-95`}
+              className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r ${platform.color} text-[#09090B] text-sm font-semibold transition-all active:scale-95`}
             >
               Next <ChevronRight size={14} />
             </button>

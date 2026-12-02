@@ -211,7 +211,7 @@ export default function Navbar({ session }: { session: Session }) {
               size="sm"
               className={cn(
                 "w-full",
-                isBuyer && "bg-blue-600 hover:bg-blue-700 text-white"
+                isBuyer && "bg-blue-600 hover:bg-blue-700 text-[#09090B]"
               )}
             >
               Logout

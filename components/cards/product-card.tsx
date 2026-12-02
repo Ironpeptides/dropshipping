@@ -212,7 +212,7 @@ const PayramTooltip = memo(() => {
           <ul className="mt-2 space-y-1">
             {["Takes about 30 seconds", "Only on your first purchase", "Payram handles it — we never see your ID"].map((item) => (
               <li key={item} className="flex items-start gap-1.5 text-[11px] text-gray-400">
-                <Check size={10} className="text-emerald-500 mt-0.5 shrink-0" />
+                <Check size={10} className="text-[#C8A45D] mt-0.5 shrink-0" />
                 {item}
               </li>
             ))}
@@ -340,12 +340,12 @@ const ProductCard = memo(
 
     return (
       <>
-        <article className="group w-full bg-white/5 border border-white/10 rounded-xl overflow-hidden relative transition-all duration-300 hover:border-emerald-500/30 hover:shadow-[0_8px_30px_rgb(0,0,0,0.5)]">
+        <article className="group w-full bg-white/5 border border-white/10 rounded-xl overflow-hidden relative transition-all duration-300 hover:border-[#C8A45D]/30 hover:shadow-[0_8px_30px_rgb(0,0,0,0.5)]">
 
           {/* ── Badges ── */}
           <div className="absolute top-3 left-3 z-20 flex flex-col gap-2" aria-label="Product badges">
             {isEvent && (
-              <span className="bg-emerald-600 text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider shadow-lg">
+              <span className="bg-[#C8A45D] text-[#09090B] text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider shadow-lg">
                 Special Offer
               </span>
             )}
@@ -368,7 +368,7 @@ const ProductCard = memo(
           >
             <button
               onClick={handleWishlistToggle}
-              className="bg-black/60 backdrop-blur-md border border-white/10 rounded-full p-2 text-white hover:bg-emerald-600 transition-colors shadow-xl"
+              className="bg-black/60 backdrop-blur-md border border-white/10 rounded-full p-2 text-[#FAFAFA] hover:bg-[#C8A45D] transition-colors shadow-xl"
               aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
             >
               <Heart
@@ -380,7 +380,7 @@ const ProductCard = memo(
 
             <button
               onClick={handleQuickView}
-              className="bg-black/60 backdrop-blur-md border border-white/10 rounded-full p-2 text-white hover:bg-emerald-600 transition-colors shadow-xl"
+              className="bg-black/60 backdrop-blur-md border border-white/10 rounded-full p-2 text-[#FAFAFA] hover:bg-[#C8A45D] transition-colors shadow-xl"
               aria-label="Quick view"
             >
               <Eye size={18} />
@@ -391,8 +391,8 @@ const ProductCard = memo(
               disabled={isInCart}
               className={`backdrop-blur-md border border-white/10 rounded-full p-2 transition-colors shadow-xl ${
                 isInCart
-                  ? "bg-emerald-700/60 text-emerald-400 cursor-not-allowed"
-                  : "bg-black/60 text-white hover:bg-emerald-600"
+                  ? "bg-emerald-700/60 text-[#DFBE7A] cursor-not-allowed"
+                  : "bg-black/60 text-[#FAFAFA] hover:bg-[#C8A45D]"
               }`}
               aria-label={isInCart ? "Already in cart" : "Add to cart"}
             >
@@ -432,12 +432,12 @@ const ProductCard = memo(
 
           {/* ── Card content ── */}
           <div className="p-4 space-y-2">
-            <p className="text-emerald-500 text-[11px] uppercase font-bold tracking-widest">
+            <p className="text-[#C8A45D] text-[11px] uppercase font-bold tracking-widest">
               {product?.category?.title ?? "Uncategorized"}
             </p>
 
             <Link href={`/product/${product?.slug || ""}`}>
-              <h3 className="text-sm font-medium text-gray-100 line-clamp-1 group-hover:text-emerald-400 transition-colors">
+              <h3 className="text-sm font-medium text-gray-100 line-clamp-1 group-hover:text-[#DFBE7A] transition-colors">
                 {product?.name}
               </h3>
             </Link>
@@ -450,10 +450,10 @@ const ProductCard = memo(
             {/* Price + add-to-cart */}
             <div className="flex justify-between items-end pt-2 border-t border-white/5">
               <div className="flex flex-col">
-                <span className="text-xs text-gray-500 line-through">
+                <span className="text-xs text-[#FAFAFA] line-through">
                   ${product?.price?.toFixed(2)}
                 </span>
-                <span className="text-lg font-bold text-white">
+                <span className="text-lg font-bold text-[#FAFAFA]">
                   ${product?.salePrice?.toFixed(2)}
                 </span>
               </div>
@@ -465,7 +465,7 @@ const ProductCard = memo(
                 className={`flex items-center gap-2 px-5 py-3 rounded-lg text-base font-bold transition-all ${
                   isInCart
                     ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                    : "bg-emerald-600 text-white hover:bg-emerald-500 active:scale-95 shadow-lg shadow-emerald-900/20"
+                    : "bg-[#C8A45D] text-[#09090B] hover:bg-[#C8A45D] active:scale-95 shadow-lg shadow-[#C8A45D]/20"
                 }`}
               >
                 <ShoppingBag size={22} />
@@ -477,7 +477,7 @@ const ProductCard = memo(
             {product?.variants?.length > 0 && (
               <button
                 onClick={handleOptionsOpen}
-                className="w-full mt-1 py-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase tracking-wider hover:bg-emerald-500/20 transition-colors"
+                className="w-full mt-1 py-2 rounded-lg border border-[#C8A45D]/30 bg-[#C8A45D]/10 text-[#DFBE7A] text-xs font-bold uppercase tracking-wider hover:bg-[#C8A45D]/20 transition-colors"
               >
                 Select option
               </button>
@@ -485,9 +485,9 @@ const ProductCard = memo(
 
             {/* Event countdown */}
             {isEvent && timeLeft && (
-              <div className="mt-2 flex items-center gap-2 py-1.5 px-2 bg-emerald-500/10 rounded-md border border-emerald-500/20">
-                <Clock size={12} className="text-emerald-500 animate-pulse" />
-                <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-tighter">
+              <div className="mt-2 flex items-center gap-2 py-1.5 px-2 bg-[#C8A45D]/10 rounded-md border border-[#C8A45D]/20">
+                <Clock size={12} className="text-[#C8A45D] animate-pulse" />
+                <span className="text-[10px] font-mono text-[#DFBE7A] uppercase tracking-tighter">
                   {timeLeft} remaining
                 </span>
               </div>
@@ -497,7 +497,7 @@ const ProductCard = memo(
 
             <button
               onClick={() => router.push("/cart")}
-              className="w-full mt-2 py-2 sm:py-3 rounded-lg bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-black shadow-lg shadow-yellow-900/20 active:scale-[0.98] text-xs sm:text-sm font-bold transition-all"
+              className="w-full mt-2 py-2 sm:py-3 rounded-lg bg-[#C8A45D] text-[#09090B] hover:bg-[#C8A45D] active:scale-95 shadow-lg shadow-[#C8A45D]/20 text-xs sm:text-sm font-bold transition-all"
             >
               Proceed to checkout
             </button>

@@ -110,7 +110,7 @@ const reviews: Review[] = [
 ];
 
   return (
-    <main className="min-h-screen text-white">
+    <main className="min-h-screen ">
       <Hero />
       <CryptoBanner />
       <ShippingNotice />

@@ -252,8 +252,8 @@ export function ImagesTab({ product }: Props) {
       {/* ── Certificate of Analysis ── */}
       <div className="rounded-xl border bg-card overflow-hidden">
         <div className="px-6 py-5 border-b flex items-center gap-3">
-          <div className="h-9 w-9 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-            <ShieldCheck className="h-4 w-4 text-emerald-600" />
+          <div className="h-9 w-9 rounded-lg bg-[#C8A45D]/10 flex items-center justify-center">
+            <ShieldCheck className="h-4 w-4 text-[#C8A45D]" />
           </div>
           <div>
             <h3 className="font-semibold">Certificate of Analysis</h3>
@@ -266,7 +266,7 @@ export function ImagesTab({ product }: Props) {
 
         <div className="p-6">
           {certificate ? (
-            <div className="flex items-start gap-4 p-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900">
+            <div className="flex items-start gap-4 p-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-[#C8A45D]">
               <div className="relative h-24 w-24 rounded-md overflow-hidden border flex-shrink-0 bg-white">
                 <Image
                   src={certificate.url}
@@ -322,7 +322,7 @@ export function ImagesTab({ product }: Props) {
               onUploadError={(err) => {
                 toast.error(`Upload failed: ${err.message}`);
               }}
-              className="border-dashed border-2 border-border rounded-lg ut-label:text-sm ut-label:font-medium ut-allowed-content:text-xs ut-allowed-content:text-muted-foreground ut-button:bg-emerald-600 ut-button:text-white ut-button:rounded-md ut-button:text-sm"
+              className="border-dashed border-2 border-border rounded-lg ut-label:text-sm ut-label:font-medium ut-allowed-content:text-xs ut-allowed-content:text-muted-foreground ut-button:bg-[#C8A45D] ut-button:text-[#09090B] ut-button:rounded-md ut-button:text-sm"
             />
           )}
         </div>

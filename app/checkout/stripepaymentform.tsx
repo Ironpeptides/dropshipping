@@ -154,20 +154,20 @@ const StripePaymentForm = ({
         {/* ── Crypto nudge ────────────────────────────────────────────────── */}
         <button
           onClick={() => setShowHowTo((p) => !p)}
-          className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.03] hover:bg-emerald-500/[0.07] transition-colors group"
+          className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[#C8A45D]/20 bg-[#C8A45D]/[0.03] hover:bg-[#C8A45D]/[0.07] transition-colors group"
         >
           <div className="flex items-center gap-3">
-            <HelpCircle size={15} className="text-emerald-500 shrink-0" />
+            <HelpCircle size={15} className="text-[#C8A45D] shrink-0" />
             <span className="text-[12px] text-slate-400 group-hover:text-slate-300 transition-colors text-left">
               New to crypto? Save{" "}
-              <span className="text-emerald-400 font-bold">
+              <span className="text-[#DFBE7A] font-bold">
                 {(cryptoDiscount * 100).toFixed(0)}%
               </span>{" "}
               vs card — and skip the{" "}
               <span className="text-amber-400">{(creditCardFee * 100).toFixed(0)}% surcharge</span>.
             </span>
           </div>
-          <span className="text-[11px] text-emerald-500 font-bold uppercase tracking-wider shrink-0 underline underline-offset-2">
+          <span className="text-[11px] text-[#C8A45D] font-bold uppercase tracking-wider shrink-0 underline underline-offset-2">
             {showHowTo ? "Hide ↑" : "See how →"}
           </span>
         </button>
@@ -192,7 +192,7 @@ const StripePaymentForm = ({
             <div className="p-5 space-y-4">
               {HOW_TO_STEPS.map(({ step, title, body }) => (
                 <div key={step} className="flex gap-4">
-                  <span className="text-[11px] font-black text-emerald-600 tracking-widest shrink-0 mt-0.5 w-5">
+                  <span className="text-[11px] font-black text-[#C8A45D] tracking-widest shrink-0 mt-0.5 w-5">
                     {step}
                   </span>
                   <div>
@@ -204,7 +204,7 @@ const StripePaymentForm = ({
               {/* Switch to crypto CTA */}
               <button
                 onClick={onSwitchToCrypto}
-                className="mt-2 w-full py-2.5 rounded-xl bg-emerald-600/10 hover:bg-emerald-600/20 border border-emerald-600/20 text-emerald-400 text-[12px] font-bold uppercase tracking-widest transition-colors"
+                className="mt-2 w-full py-2.5 rounded-xl bg-[#C8A45D]/10 hover:bg-[#C8A45D]/20 border border-[#C8A45D]/20 text-[#DFBE7A] text-[12px] font-bold uppercase tracking-widest transition-colors"
               >
                 Switch to Crypto Checkout →
               </button>
@@ -215,7 +215,7 @@ const StripePaymentForm = ({
         {/* ── Order Summary ────────────────────────────────────────────────── */}
         <div className="bg-[#0c0c0e] border border-slate-800 rounded-xl overflow-hidden shadow-xl">
           <div className="px-5 py-4 border-b border-slate-800 flex items-center gap-2 bg-slate-900/30">
-            <Package size={16} className="text-emerald-500" />
+            <Package size={16} className="text-[#C8A45D]" />
             <h2 className="text-[11px] font-bold text-slate-100 uppercase tracking-[0.2em]">
               Order Summary — Credit Card
             </h2>
@@ -255,7 +255,7 @@ const StripePaymentForm = ({
               {couponDiscount > 0 && (
                 <div className="flex justify-between text-[13px]">
                   <span className="text-slate-400">Promotional Credit</span>
-                  <span className="text-emerald-500 font-mono">−{fmt(couponDiscount)}</span>
+                  <span className="text-[#C8A45D] font-mono">−{fmt(couponDiscount)}</span>
                 </div>
               )}
 
@@ -264,7 +264,7 @@ const StripePaymentForm = ({
                   <span className="text-slate-400">
                     Institutional Membership ({(subDiscount * 100).toFixed(0)}%)
                   </span>
-                  <span className="text-emerald-500 font-mono">−{fmt(subDiscountAmt)}</span>
+                  <span className="text-[#C8A45D] font-mono">−{fmt(subDiscountAmt)}</span>
                 </div>
               )}
 
@@ -277,7 +277,7 @@ const StripePaymentForm = ({
 
               <div className="flex justify-between text-[13px] text-slate-400">
                 <span>Logistics & Handling</span>
-                <span className={`font-mono ${shipping === 0 ? "text-emerald-500 uppercase text-[11px] font-bold" : "text-slate-200"}`}>
+                <span className={`font-mono ${shipping === 0 ? "text-[#C8A45D] uppercase text-[11px] font-bold" : "text-slate-200"}`}>
                   {shipping === 0 ? "Complimentary" : fmt(shipping)}
                 </span>
               </div>
@@ -296,7 +296,7 @@ const StripePaymentForm = ({
                 </span>
                 <span className="text-[11px] text-slate-600 italic">Electronic Transaction</span>
               </div>
-              <span className="text-emerald-500 font-bold text-3xl font-mono tracking-tighter">
+              <span className="text-[#C8A45D] font-bold text-3xl font-mono tracking-tighter">
                 {fmt(grandTotal)}
               </span>
             </div>
@@ -307,7 +307,7 @@ const StripePaymentForm = ({
         <div className="bg-[#111115] border border-white/10 rounded-2xl overflow-hidden">
           <div className="px-5 py-4 border-b border-white/10 flex items-center gap-2">
             <CreditCard size={16} className="text-blue-400" />
-            <h2 className="text-sm font-bold text-white uppercase tracking-widest">
+            <h2 className="text-sm font-bold text-[#09090B] uppercase tracking-widest">
               Card Payment
             </h2>
           </div>
@@ -317,7 +317,7 @@ const StripePaymentForm = ({
               <button
                 type="submit"
                 disabled={!stripe || loading}
-                className="w-full flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-blue-600 to-blue-600 text-white font-bold rounded-xl disabled:opacity-50 transition-opacity"
+                className="w-full flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-blue-600 to-blue-600 text-[#09090B] font-bold rounded-xl disabled:opacity-50 transition-opacity"
               >
                 {loading
                   ? <Loader2 className="animate-spin w-4 h-4" />

@@ -5,7 +5,7 @@ import { MessageCircle, Repeat2, Heart, BarChart3 } from "lucide-react";
 
 export function TwitterReview({ review }: { review: Review }) {
   return (
-    <div className="w-[340px] bg-black text-white rounded-2xl border border-gray-800 p-4 space-y-3 flex-shrink-0 mx-2">
+    <div className="w-[340px] bg-black text-[#09090B] rounded-2xl border border-gray-800 p-4 space-y-3 flex-shrink-0 mx-2">
       {/* Header */}
       <div className="flex items-center gap-3">
         <Avatar className="h-10 w-10">

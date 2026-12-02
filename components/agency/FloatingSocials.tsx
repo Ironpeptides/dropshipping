@@ -72,13 +72,13 @@ const FloatingSocials = () => {
           `}
           ></span>
 
-          <social.icon className="w-5 h-5 text-white relative z-10" />
+          <social.icon className="w-5 h-5 text-[#09090B] relative z-10" />
 
           {/* Tooltip */}
           <span
             className="
             absolute right-full mr-3 px-2 py-1 min-w-max
-            bg-gray-900 text-white text-sm rounded-md
+            bg-gray-900 text-[#09090B] text-sm rounded-md
             opacity-0 group-hover:opacity-100
             -translate-x-2 group-hover:translate-x-0
             pointer-events-none

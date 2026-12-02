@@ -69,7 +69,7 @@ const Navbar = () => {
           <div className="hidden md:block flex-shrink-0">
             <Link
               href="/agency/contact"
-              className="bg-blue-600 text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors"
+              className="bg-blue-600 text-[#09090B] px-6 py-2.5 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors"
             >
               Start Project
             </Link>
@@ -111,7 +111,7 @@ const Navbar = () => {
             <div className="px-4 pt-2">
               <Link
                 href="/agency/contact"
-                className="w-full bg-blue-600 text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors"
+                className="w-full bg-blue-600 text-[#09090B] px-6 py-2.5 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors"
               >
                 Start Project
               </Link>

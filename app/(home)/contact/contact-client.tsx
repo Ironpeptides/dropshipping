@@ -127,7 +127,7 @@ export function ContactClient() {
               Get in Touch
             </span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 uppercase tracking-tight">
+          <h1 className="text-4xl md:text-5xl font-bold text-[#09090B] mb-4 uppercase tracking-tight">
             Contact <span className="text-gray-400">Our Team</span>
           </h1>
           <p className="text-gray-400 leading-relaxed">
@@ -142,13 +142,13 @@ export function ContactClient() {
             <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
               <Mail className="h-6 w-6 text-gray-300" />
             </div>
-            <h3 className="text-lg font-bold text-white mb-2">Email Us</h3>
+            <h3 className="text-lg font-bold text-[#09090B] mb-2">Email Us</h3>
             <p className="text-gray-400 text-sm mb-3">
               For general and research inquiries
             </p>
             <a
               href="mailto:support@haelo.fit"
-              className="text-gray-300 text-sm hover:text-white transition-colors"
+              className="text-gray-300 text-sm hover:text-[#09090B] transition-colors"
             >
               support@haelo.fit
             </a>
@@ -159,7 +159,7 @@ export function ContactClient() {
             <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
               <Building2 className="h-6 w-6 text-gray-300" />
             </div>
-            <h3 className="text-lg font-bold text-white mb-2">
+            <h3 className="text-lg font-bold text-[#09090B] mb-2">
               Bulk & Institutional
             </h3>
             <p className="text-gray-400 text-sm mb-3">
@@ -167,7 +167,7 @@ export function ContactClient() {
             </p>
             <a
               href="mailto:support@haelo.fit"
-              className="text-gray-300 text-sm hover:text-white transition-colors"
+              className="text-gray-300 text-sm hover:text-[#09090B] transition-colors"
             >
               support@haelo.fit
             </a>
@@ -178,7 +178,7 @@ export function ContactClient() {
             <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
               <ShieldCheck className="h-6 w-6 text-gray-300" />
             </div>
-            <h3 className="text-lg font-bold text-white mb-2">
+            <h3 className="text-lg font-bold text-[#09090B] mb-2">
               Compliance & Legal
             </h3>
             <p className="text-gray-400 text-sm mb-3">
@@ -186,7 +186,7 @@ export function ContactClient() {
             </p>
             <a
               href="mailto:support@haelo.fit"
-              className="text-gray-300 text-sm hover:text-white transition-colors"
+              className="text-gray-300 text-sm hover:text-[#09090B] transition-colors"
             >
               support@haelo.fit
             </a>
@@ -202,7 +202,7 @@ export function ContactClient() {
           <div className="lg:col-span-2">
             {/* ... exact same form code as before, no changes needed ... */}
             <div className="border border-white/10 rounded-xl bg-white/5 p-6 md:p-8">
-              <h2 className="text-2xl font-bold text-white mb-2">
+              <h2 className="text-2xl font-bold text-[#09090B] mb-2">
                 Send an Inquiry
               </h2>
               <p className="text-gray-400 text-sm mb-6">
@@ -245,7 +245,7 @@ export function ContactClient() {
                       id="name"
                       name="name"
                       required
-                      className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-white placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
+                      className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-[#09090B] placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
                       placeholder="Dr. Jane Smith"
                     />
                     {getFieldError("name") && (
@@ -266,7 +266,7 @@ export function ContactClient() {
                       id="email"
                       name="email"
                       required
-                      className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-white placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
+                      className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-[#09090B] placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
                       placeholder="jane.smith@university.edu"
                     />
                     {getFieldError("email") && (
@@ -289,7 +289,7 @@ export function ContactClient() {
                       type="text"
                       id="institution"
                       name="institution"
-                      className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-white placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
+                      className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-[#09090B] placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
                       placeholder="University of Example"
                     />
                     {getFieldError("institution") && (
@@ -310,7 +310,7 @@ export function ContactClient() {
                       name="inquiryType"
                       required
                       defaultValue=""
-                      className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-white focus:outline-none focus:border-gray-500 transition-colors"
+                      className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-[#09090B] focus:outline-none focus:border-gray-500 transition-colors"
                     >
                       <option value="" disabled>
                         Select inquiry type
@@ -343,7 +343,7 @@ export function ContactClient() {
                     id="subject"
                     name="subject"
                     required
-                    className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-white placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
+                    className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-[#09090B] placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
                     placeholder="Inquiry regarding peptide purity specifications"
                   />
                   {getFieldError("subject") && (
@@ -365,7 +365,7 @@ export function ContactClient() {
                     name="message"
                     required
                     rows={5}
-                    className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-white placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors resize-none"
+                    className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-[#09090B] placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors resize-none"
                     placeholder="Please provide details about your research needs, including compound names, quantities, and any specific purity requirements..."
                   />
                   {getFieldError("message") && (
@@ -399,16 +399,16 @@ export function ContactClient() {
             <div className="border border-white/10 rounded-xl p-6 bg-white/5">
               <div className="flex items-center gap-3 mb-4">
                 <Clock className="h-5 w-5 text-gray-400" />
-                <h3 className="font-bold text-white">Business Hours</h3>
+                <h3 className="font-bold text-[#09090B]">Business Hours</h3>
               </div>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span className="text-gray-400">Monday - Friday</span>
-                  <span className="text-white">09:00 - 18:00 EST</span>
+                  <span className="text-[#09090B]">09:00 - 18:00 EST</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-400">Saturday</span>
-                  <span className="text-white">10:00 - 15:00 EST</span>
+                  <span className="text-[#09090B]">10:00 - 15:00 EST</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-400">Sunday</span>
@@ -424,7 +424,7 @@ export function ContactClient() {
             <div className="border border-white/10 rounded-xl p-6 bg-white/5">
               <div className="flex items-center gap-3 mb-4">
                 <MapPin className="h-5 w-5 text-gray-400" />
-                <h3 className="font-bold text-white">Operations Center</h3>
+                <h3 className="font-bold text-[#09090B]">Operations Center</h3>
               </div>
               <p className="text-gray-300 text-sm mb-1">sashifits LLC</p>
               <p className="text-gray-400 text-sm">123 Research Drive</p>
@@ -438,24 +438,24 @@ export function ContactClient() {
             <div className="border border-white/10 rounded-xl p-6 bg-white/5">
               <div className="flex items-center gap-3 mb-4">
                 <Globe className="h-5 w-5 text-gray-400" />
-                <h3 className="font-bold text-white">Quick Resources</h3>
+                <h3 className="font-bold text-[#09090B]">Quick Resources</h3>
               </div>
               <div className="space-y-2">
                 <Link
                   href="/legal/research-use-policy"
-                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#09090B] transition-colors"
                 >
                   <FileCheck className="h-3.5 w-3.5" /> Research Use Policy
                 </Link>
                 <Link
                   href="/legal/shipping-policy"
-                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#09090B] transition-colors"
                 >
                   <Truck className="h-3.5 w-3.5" /> Shipping & Import
                 </Link>
                 <Link
                   href="/legal/quality-assurance"
-                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#09090B] transition-colors"
                 >
                   <FlaskConical className="h-3.5 w-3.5" /> Quality Assurance
                 </Link>
@@ -476,7 +476,7 @@ export function ContactClient() {
               </p>
               <a
                 href="mailto:support@haelo.fit"
-                className="text-white text-sm font-mono mt-2 inline-block hover:underline"
+                className="text-[#09090B] text-sm font-mono mt-2 inline-block hover:underline"
               >
                 support@haelo.fit
               </a>
@@ -506,7 +506,7 @@ export function ContactClient() {
             All communication is subject to our{" "}
             <Link
               href="/legal/privacy-policy"
-              className="underline hover:text-white"
+              className="underline hover:text-[#09090B]"
             >
               Privacy Policy
             </Link>

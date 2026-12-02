@@ -126,7 +126,7 @@ const ProcessSection = () => {
     absolute -top-6 -right-6 w-12 h-12 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg transform rotate-12 group-hover:rotate-0 transition-all duration-300
   `}
               >
-                <span className="text-xl font-bold text-white transform -rotate-12 group-hover:rotate-0 transition-transform duration-300">
+                <span className="text-xl font-bold text-[#09090B] transform -rotate-12 group-hover:rotate-0 transition-transform duration-300">
                   {(index + 1).toString().padStart(2, "0")}
                 </span>
               </div>
@@ -172,7 +172,7 @@ const ProcessSection = () => {
           <p className="text-gray-600 mb-6">
             Ready to start your project with us?
           </p>
-          <button className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium hover:from-blue-700 hover:to-blue-800 transition-all duration-300">
+          <button className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 text-[#09090B] font-medium hover:from-blue-700 hover:to-blue-800 transition-all duration-300">
             Start Your Project
             <ChevronRight className="ml-2 w-5 h-5" />
           </button>

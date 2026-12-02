@@ -98,7 +98,7 @@ export function BillingClient({ user, subscription }: Props) {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white">
+    <div className="min-h-screen bg-[#09090b] text-[#09090B]">
       <div className="max-w-2xl mx-auto px-4 py-12 space-y-8">
 
         {/* Header */}

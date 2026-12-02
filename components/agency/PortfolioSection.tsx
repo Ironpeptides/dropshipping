@@ -106,7 +106,7 @@ const PortfolioSection = () => {
                 px-6 py-2 rounded-full text-sm font-medium transition-all duration-300
                 ${
                   activeCategory === category
-                    ? "bg-blue-600 text-white"
+                    ? "bg-blue-600 text-[#09090B]"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }
               `}
@@ -136,7 +136,7 @@ const PortfolioSection = () => {
               </div>
 
               {/* Project Content */}
-              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+              <div className="absolute bottom-0 left-0 right-0 p-6 text-[#09090B]">
                 <div className="flex items-start justify-between">
                   <div>
                     <p className="text-sm text-blue-300 mb-2">
@@ -151,7 +151,7 @@ const PortfolioSection = () => {
                     href={project.link}
                     className="flex-shrink-0 w-10 h-10 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm hover:bg-white/20 transition-colors"
                   >
-                    <ArrowUpRight className="w-5 h-5 text-white" />
+                    <ArrowUpRight className="w-5 h-5 text-[#09090B]" />
                   </a>
                 </div>
 
@@ -173,7 +173,7 @@ const PortfolioSection = () => {
 
         {/* Call to Action */}
         <div className="text-center mt-16">
-          <button className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium hover:from-blue-700 hover:to-blue-800 transition-all duration-300">
+          <button className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 text-[#09090B] font-medium hover:from-blue-700 hover:to-blue-800 transition-all duration-300">
             View All Projects
             <ArrowUpRight className="ml-2 w-5 h-5" />
           </button>

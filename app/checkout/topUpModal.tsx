@@ -155,7 +155,7 @@ const TopUpModal = ({
               <Coins className="w-5 h-5 text-blue-400" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-white">Top Up Credits</h2>
+              <h2 className="text-base font-semibold text-[#09090B]">Top Up Credits</h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 Balance:{" "}
                 <span className="text-slate-300 font-mono font-semibold">
@@ -202,7 +202,7 @@ const TopUpModal = ({
                   onClick={() => handleModeSwitch("dollars")}
                   className={`text-[11px] font-semibold px-3 py-1 rounded-md transition-all ${
                     inputMode === "dollars"
-                      ? "bg-blue-600 text-white"
+                      ? "bg-blue-600 text-[#09090B]"
                       : "text-slate-500 hover:text-slate-300"
                   }`}
                 >
@@ -212,7 +212,7 @@ const TopUpModal = ({
                   onClick={() => handleModeSwitch("credits")}
                   className={`text-[11px] font-semibold px-3 py-1 rounded-md transition-all ${
                     inputMode === "credits"
-                      ? "bg-blue-600 text-white"
+                      ? "bg-blue-600 text-[#09090B]"
                       : "text-slate-500 hover:text-slate-300"
                   }`}
                 >
@@ -237,7 +237,7 @@ const TopUpModal = ({
                 min={inputMode === "dollars" ? MIN_TOPUP : MIN_TOPUP * CREDITS_PER_DOLLAR}
                 max={inputMode === "dollars" ? MAX_TOPUP : MAX_TOPUP * CREDITS_PER_DOLLAR}
                 placeholder={inputMode === "dollars" ? "0.00" : "0"}
-                className="w-full bg-slate-900 border border-slate-700 focus:border-blue-500 rounded-xl pl-10 pr-4 py-3.5 text-white text-lg font-mono font-semibold outline-none transition-colors placeholder:text-slate-700"
+                className="w-full bg-slate-900 border border-slate-700 focus:border-blue-500 rounded-xl pl-10 pr-4 py-3.5 text-[#09090B] text-lg font-mono font-semibold outline-none transition-colors placeholder:text-slate-700"
               />
             </div>
 
@@ -252,7 +252,7 @@ const TopUpModal = ({
             <div className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800">
               <div className="text-center flex-1">
                 <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-0.5">You pay</p>
-                <p className="text-base font-bold font-mono text-white">
+                <p className="text-base font-bold font-mono text-[#09090B]">
                   ${dollarAmount.toFixed(2)}
                 </p>
               </div>
@@ -304,7 +304,7 @@ const TopUpModal = ({
           <button
             onClick={handleProceed}
             disabled={!isValid || loading}
-            className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-xl transition-all duration-150"
+            className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-[#09090B] font-semibold py-3.5 rounded-xl transition-all duration-150"
           >
             {loading ? (
               <>

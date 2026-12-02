@@ -194,7 +194,7 @@ const hasDiscount = originalPrice > currentPrice;
         {/* Back button */}
         <button
           onClick={() => router.back()}
-          className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-6"
+          className="flex items-center gap-2 text-gray-400 hover:text-[#09090B] transition-colors mb-6"
         >
           <ChevronLeft size={20} />
           <span className="text-sm">Back</span>
@@ -214,7 +214,7 @@ const hasDiscount = originalPrice > currentPrice;
                 priority
               />
               {hasDiscount && (
-                <div className="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-bold px-2 py-1 rounded">
+                <div className="absolute top-4 left-4 bg-[#C8A45D] text-[#09090B] text-xs font-bold px-2 py-1 rounded">
                   Save ${(originalPrice - currentPrice).toFixed(2)}
                 </div>
               )}
@@ -225,7 +225,7 @@ const hasDiscount = originalPrice > currentPrice;
               )}
               {isOutOfStock && (
                 <div className="absolute inset-0 bg-black/70 flex items-center justify-center">
-                  <span className="text-white text-lg font-bold uppercase tracking-wider">Out of Stock</span>
+                  <span className="text-[#09090B] text-lg font-bold uppercase tracking-wider">Out of Stock</span>
                 </div>
               )}
             </div>
@@ -238,7 +238,7 @@ const hasDiscount = originalPrice > currentPrice;
                     key={idx}
                     onClick={() => setSelectedImage(idx)}
                     className={`relative w-20 h-20 rounded-md overflow-hidden border-2 transition-all ${
-                      selectedImage === idx ? "border-emerald-500" : "border-white/10 hover:border-white/30"
+                      selectedImage === idx ? "border-[#C8A45D]" : "border-white/10 hover:border-white/30"
                     }`}
                   >
                     <Image src={img.url} alt={img.alt || ""} fill className="object-cover" />
@@ -254,14 +254,14 @@ const hasDiscount = originalPrice > currentPrice;
             <div>
               <Link
                 href={`/category/${product.category?.slug}`}
-                className="text-emerald-500 text-xs uppercase font-bold tracking-widest hover:underline"
+                className="text-[#C8A45D] text-xs uppercase font-bold tracking-widest hover:underline"
               >
                 {product.category?.title}
               </Link>
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl md:text-4xl font-bold text-white">{product.name}</h1>
+            <h1 className="text-3xl md:text-4xl font-bold text-[#09090B]">{product.name}</h1>
 
             {/* Ratings */}
             <div className="flex items-center gap-3">
@@ -273,12 +273,12 @@ const hasDiscount = originalPrice > currentPrice;
 
             {/* Price */}
             <div className="flex items-baseline gap-3">
-              <span className="text-3xl font-bold text-white">${currentPrice.toFixed(2)}</span>
+              <span className="text-3xl font-bold text-[#09090B]">${currentPrice.toFixed(2)}</span>
               {hasDiscount && (
                 <span className="text-gray-500 line-through">${originalPrice.toFixed(2)}</span>
               )}
               {hasDiscount && (
-                <span className="text-emerald-500 text-sm font-medium">
+                <span className="text-[#C8A45D] text-sm font-medium">
                   {Math.round(((originalPrice - currentPrice) / originalPrice) * 100)}% off
                 </span>
               )}
@@ -306,14 +306,14 @@ const hasDiscount = originalPrice > currentPrice;
                       }}
                       className={`px-4 py-2 rounded-lg border text-sm font-medium transition-all ${
                         selectedVariant?.id === variant.id
-                          ? "border-emerald-500 bg-emerald-500/10 text-emerald-400"
+                          ? "border-[#C8A45D] bg-[#C8A45D]/10 text-[#DFBE7A]"
                           : "border-white/10 bg-white/5 text-gray-300 hover:border-white/20"
                       } ${variant.stock <= 0 ? "opacity-50 cursor-not-allowed" : ""}`}
                       disabled={variant.stock <= 0}
                     >
                       {variant.value} {variant.unit}
                      {variant.price != null && variant.price !== product.salePrice && (
-                     <span className="ml-2 text-xs text-emerald-500">
+                     <span className="ml-2 text-xs text-[#C8A45D]">
                      ${variant.price.toFixed(2)}
                      </span>
 )}
@@ -333,15 +333,15 @@ const hasDiscount = originalPrice > currentPrice;
                     <button
                       onClick={() => updateQuantity(-1)}
                       disabled={quantity <= 1}
-                      className="p-2 text-gray-400 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="p-2 text-gray-400 hover:text-[#09090B] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Minus size={16} />
                     </button>
-                    <span className="w-12 text-center text-white">{quantity}</span>
+                    <span className="w-12 text-center text-[#09090B]">{quantity}</span>
                     <button
                       onClick={() => updateQuantity(1)}
                       disabled={quantity >= currentStock}
-                      className="p-2 text-gray-400 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="p-2 text-gray-400 hover:text-[#09090B] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Plus size={16} />
                     </button>
@@ -361,7 +361,7 @@ const hasDiscount = originalPrice > currentPrice;
                     ? "bg-gray-800 text-gray-500 cursor-not-allowed"
                     : isInCart
                     ? "bg-emerald-700 text-emerald-300 cursor-not-allowed"
-                    : "bg-emerald-600 text-white hover:bg-emerald-500 active:scale-95"
+                    : "bg-[#C8A45D] text-[#09090B] hover:bg-[#C8A45D] active:scale-95"
                 }`}
               >
                 <ShoppingBag size={18} />
@@ -407,7 +407,7 @@ const hasDiscount = originalPrice > currentPrice;
             <button
               onClick={() => setActiveTab("description")}
               className={`pb-3 text-sm font-medium transition-colors ${
-                activeTab === "description" ? "text-emerald-500 border-b-2 border-emerald-500" : "text-gray-400 hover:text-white"
+                activeTab === "description" ? "text-[#C8A45D] border-b-2 border-[#C8A45D]" : "text-gray-400 hover:text-[#09090B]"
               }`}
             >
               Description
@@ -415,7 +415,7 @@ const hasDiscount = originalPrice > currentPrice;
             <button
               onClick={() => setActiveTab("specifications")}
               className={`pb-3 text-sm font-medium transition-colors ${
-                activeTab === "specifications" ? "text-emerald-500 border-b-2 border-emerald-500" : "text-gray-400 hover:text-white"
+                activeTab === "specifications" ? "text-[#C8A45D] border-b-2 border-[#C8A45D]" : "text-gray-400 hover:text-[#09090B]"
               }`}
             >
               Specifications
@@ -423,7 +423,7 @@ const hasDiscount = originalPrice > currentPrice;
             <button
               onClick={() => setActiveTab("reviews")}
               className={`pb-3 text-sm font-medium transition-colors ${
-                activeTab === "reviews" ? "text-emerald-500 border-b-2 border-emerald-500" : "text-gray-400 hover:text-white"
+                activeTab === "reviews" ? "text-[#C8A45D] border-b-2 border-[#C8A45D]" : "text-gray-400 hover:text-[#09090B]"
               }`}
             >
               Reviews ({product.reviews?.length || 0})
@@ -454,39 +454,39 @@ const hasDiscount = originalPrice > currentPrice;
                   <tbody>
                     <tr className="border-b border-white/10">
                       <td className="px-4 py-3 text-sm font-medium text-gray-400 w-1/3">Product Name</td>
-                      <td className="px-4 py-3 text-sm text-white">{product.name}</td>
+                      <td className="px-4 py-3 text-sm text-[#09090B]">{product.name}</td>
                     </tr>
                     {product.casNumber && (
                       <tr className="border-b border-white/10">
                         <td className="px-4 py-3 text-sm font-medium text-gray-400">CAS Number</td>
-                        <td className="px-4 py-3 text-sm text-white font-mono">{product.casNumber}</td>
+                        <td className="px-4 py-3 text-sm text-[#09090B] font-mono">{product.casNumber}</td>
                       </tr>
                     )}
                     {product.molecularFormula && (
                       <tr className="border-b border-white/10">
                         <td className="px-4 py-3 text-sm font-medium text-gray-400">Molecular Formula</td>
-                        <td className="px-4 py-3 text-sm text-white font-mono">{product.molecularFormula}</td>
+                        <td className="px-4 py-3 text-sm text-[#09090B] font-mono">{product.molecularFormula}</td>
                       </tr>
                     )}
                     {product.molecularWeight && (
                       <tr className="border-b border-white/10">
                         <td className="px-4 py-3 text-sm font-medium text-gray-400">Molecular Weight</td>
-                        <td className="px-4 py-3 text-sm text-white">{product.molecularWeight} g/mol</td>
+                        <td className="px-4 py-3 text-sm text-[#09090B]">{product.molecularWeight} g/mol</td>
                       </tr>
                     )}
                     {product.purity && (
                       <tr className="border-b border-white/10">
                         <td className="px-4 py-3 text-sm font-medium text-gray-400">Purity (HPLC)</td>
-                        <td className="px-4 py-3 text-sm text-white">{product.purity}</td>
+                        <td className="px-4 py-3 text-sm text-[#09090B]">{product.purity}</td>
                       </tr>
                     )}
                     <tr className="border-b border-white/10">
                       <td className="px-4 py-3 text-sm font-medium text-gray-400">Storage</td>
-                      <td className="px-4 py-3 text-sm text-white">-20°C, protected from light</td>
+                      <td className="px-4 py-3 text-sm text-[#09090B]">-20°C, protected from light</td>
                     </tr>
                     <tr>
                       <td className="px-4 py-3 text-sm font-medium text-gray-400">Shipping</td>
-                      <td className="px-4 py-3 text-sm text-white">Ambient temperature with ice pack</td>
+                      <td className="px-4 py-3 text-sm text-[#09090B]">Ambient temperature with ice pack</td>
                     </tr>
                   </tbody>
                 </table>
@@ -516,13 +516,13 @@ const hasDiscount = originalPrice > currentPrice;
         {/* Related Products */}
         {relatedProducts && relatedProducts.length > 0 && (
           <div className="mt-12">
-            <h2 className="text-2xl font-bold text-white mb-6">Related Products</h2>
+            <h2 className="text-2xl font-bold text-[#09090B] mb-6">Related Products</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {relatedProducts.map((relatedProduct) => (
                 <Link
                   key={relatedProduct.id}
                   href={`/product/${relatedProduct.slug}`}
-                  className="group bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-emerald-500/30 transition-all"
+                  className="group bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-[#C8A45D]/30 transition-all"
                 >
                   <div className="relative aspect-square">
                     <Image
@@ -534,9 +534,9 @@ const hasDiscount = originalPrice > currentPrice;
                     />
                   </div>
                   <div className="p-3">
-                    <p className="text-emerald-500 text-[10px] uppercase font-bold">{relatedProduct.category?.title}</p>
-                    <h3 className="text-sm font-medium text-white line-clamp-1 mt-1">{relatedProduct.name}</h3>
-                    <p className="text-sm font-bold text-white mt-2">${relatedProduct.salePrice?.toFixed(2)}</p>
+                    <p className="text-[#C8A45D] text-[10px] uppercase font-bold">{relatedProduct.category?.title}</p>
+                    <h3 className="text-sm font-medium text-[#09090B] line-clamp-1 mt-1">{relatedProduct.name}</h3>
+                    <p className="text-sm font-bold text-[#09090B] mt-2">${relatedProduct.salePrice?.toFixed(2)}</p>
                   </div>
                 </Link>
               ))}

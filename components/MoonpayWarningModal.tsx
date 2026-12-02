@@ -22,7 +22,7 @@ const Section = ({ icon, accentColor, borderColor, title, children }: SectionPro
   <div className={`flex gap-3.5 p-4 rounded-2xl bg-slate-800/50 border ${borderColor}`}>
     <div className={`p-2.5 rounded-xl ${accentColor} shrink-0 self-start`}>{icon}</div>
     <div className="min-w-0">
-      <p className="text-sm font-semibold text-white mb-1">{title}</p>
+      <p className="text-sm font-semibold text-[#09090B] mb-1">{title}</p>
       <div className="text-sm text-slate-400 leading-relaxed">{children}</div>
     </div>
   </div>
@@ -83,7 +83,7 @@ const MoonpayWarningModal = () => {
           <button
             onClick={() => close(true)}
             aria-label="Close"
-            className="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all active:scale-95"
+            className="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-[#09090B] transition-all active:scale-95"
           >
             <X size={17} />
           </button>
@@ -95,7 +95,7 @@ const MoonpayWarningModal = () => {
           <button
             onClick={() => close(true)}
             aria-label="Close"
-            className="hidden sm:flex absolute right-4 top-4 items-center justify-center p-2 rounded-xl text-slate-500 hover:text-white hover:bg-slate-800 transition-all active:scale-95"
+            className="hidden sm:flex absolute right-4 top-4 items-center justify-center p-2 rounded-xl text-slate-500 hover:text-[#09090B] hover:bg-slate-800 transition-all active:scale-95"
           >
             <X size={19} />
           </button>
@@ -109,7 +109,7 @@ const MoonpayWarningModal = () => {
               <p className="text-[10px] font-bold text-amber-500 uppercase tracking-widest mb-0.5">
                 Please read before payment
               </p>
-              <h2 className="text-lg font-bold text-white leading-tight">
+              <h2 className="text-lg font-bold text-[#09090B] leading-tight">
                 Important Information
               </h2>
             </div>
@@ -125,14 +125,14 @@ const MoonpayWarningModal = () => {
               borderColor="border-sky-500/15"
               title="Payment Options"
             >
-              We accept <span className="text-white font-medium">CashApp, Zelle, Venmo, crypto</span>, and{" "}
-              <span className="text-white font-medium">card payments</span>. When paying via
+              We accept <span className="text-[#09090B] font-medium">CashApp, Zelle, Venmo, crypto</span>, and{" "}
+              <span className="text-[#09090B] font-medium">card payments</span>. When paying via
               CashApp, Zelle, or Venmo, please{" "}
               <span className="text-amber-400 font-medium">
                 do not reference peptides or specific product names
               </span>{" "}
               — use a neutral description such as{" "}
-              <span className="text-white font-medium">"research materials"</span> to keep your
+              <span className="text-[#09090B] font-medium">"research materials"</span> to keep your
               transaction compliant with those platforms&apos; terms. Click "I have Paid" button after payment so we get notified and process your order.
             </Section>
 
@@ -144,13 +144,13 @@ const MoonpayWarningModal = () => {
               title="Card Payments & MoonPay"
             >
               <p>
-                If you choose to pay by card, <span className="text-white font-medium">MoonPay</span> is
+                If you choose to pay by card, <span className="text-[#09090B] font-medium">MoonPay</span> is
                 the default processor. MoonPay requires identity verification before checkout —
-                this includes a <span className="text-white font-medium">photo ID, selfie, and proof of address</span>.
+                this includes a <span className="text-[#09090B] font-medium">photo ID, selfie, and proof of address</span>.
               </p>
               <p className="mt-2">
                 To skip verification entirely, select{" "}
-                <span className="text-white font-medium">a different card option</span> at checkout —
+                <span className="text-[#09090B] font-medium">a different card option</span> at checkout —
                 these do not require document uploads.
               </p>
 
@@ -171,7 +171,7 @@ const MoonpayWarningModal = () => {
                     className="text-violet-400 group-hover:text-violet-300 shrink-0 transition-colors"
                   />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-white">
+                    <p className="text-xs font-semibold text-[#09090B]">
                       Watch: How to use Card option to avoid MoonPay KYC
                     </p>
                     <p className="text-[11px] text-slate-500">
@@ -205,7 +205,7 @@ const MoonpayWarningModal = () => {
               title="Chargebacks & Disputes"
             >
               We take chargebacks seriously. If you experience any issue with your order, please{" "}
-              <span className="text-white font-medium">contact us first</span> — we&apos;re happy to
+              <span className="text-[#09090B] font-medium">contact us first</span> — we&apos;re happy to
               resolve any problem quickly and directly. Initiating a chargeback without reaching
               out to us first may result in account restrictions.
             </Section>

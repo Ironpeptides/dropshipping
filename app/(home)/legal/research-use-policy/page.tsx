@@ -14,7 +14,7 @@ export default function ResearchUsePolicyPage() {
         <div className="border-b border-white/10 pb-6 mb-8">
           <div className="flex items-center gap-3 mb-4">
             <ShieldAlert className="h-8 w-8 text-gray-500" />
-            <h1 className="text-3xl font-bold text-white uppercase tracking-tight">Research Use Policy</h1>
+            <h1 className="text-3xl font-bold text-[#09090B] uppercase tracking-tight">Research Use Policy</h1>
           </div>
           <p className="text-gray-400 text-sm">Last updated: January 1, 2024</p>
         </div>
@@ -32,7 +32,7 @@ export default function ResearchUsePolicyPage() {
           </div>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
               <FileText className="h-5 w-5 text-gray-500" /> 1. Scope of Use
             </h2>
             <p className="text-gray-300 leading-relaxed mb-4">
@@ -47,7 +47,7 @@ export default function ResearchUsePolicyPage() {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4">2. Purchaser Representation</h2>
+            <h2 className="text-xl font-bold text-[#09090B] mb-4">2. Purchaser Representation</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               You represent and warrant that:
             </p>
@@ -61,7 +61,7 @@ export default function ResearchUsePolicyPage() {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4">3. Prohibited Activities</h2>
+            <h2 className="text-xl font-bold text-[#09090B] mb-4">3. Prohibited Activities</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               The following activities are strictly prohibited:
             </p>
@@ -75,7 +75,7 @@ export default function ResearchUsePolicyPage() {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4">4. Compliance with Laws</h2>
+            <h2 className="text-xl font-bold text-[#09090B] mb-4">4. Compliance with Laws</h2>
             <p className="text-gray-300 leading-relaxed">
               You are solely responsible for compliance with all applicable local, state, federal, and international
               laws governing the purchase, possession, and use of research compounds. This includes obtaining any

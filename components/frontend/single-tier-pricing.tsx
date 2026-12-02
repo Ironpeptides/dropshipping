@@ -63,7 +63,7 @@ const PricingCard = ({ theme = "light" }) => {
       <div className="container max-w-7xl mx-auto px-4">
         {/* Header Section */}
         <div className={`max-w-4xl relative mx-auto pb-20 pt-12 ${isDark ? "bg-slate-900/50" : "bg-white/50"}`}>
-          <h3 className={`text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-8 ${isDark ? "text-white" : "text-slate-900"}`}>
+          <h3 className={`text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-8 ${isDark ? "text-[#09090B]" : "text-slate-900"}`}>
             Flexible pricing for teams of all sizes
           </h3>
           
@@ -72,7 +72,7 @@ const PricingCard = ({ theme = "light" }) => {
             <button
               className={`relative z-10 flex-1 rounded-full py-3 px-6 text-sm font-semibold transition-colors duration-300 ${
                 monthly 
-                  ? isDark ? "text-slate-900" : "text-white"
+                  ? isDark ? "text-slate-900" : "text-[#09090B]"
                   : isDark ? "text-slate-400" : "text-slate-600"
               }`}
               onClick={() => setMonthly(true)}
@@ -82,7 +82,7 @@ const PricingCard = ({ theme = "light" }) => {
             <button
               className={`relative z-10 flex-1 rounded-full py-3 px-6 text-sm font-semibold transition-colors duration-300 ${
                 !monthly 
-                  ? isDark ? "text-slate-900" : "text-white"
+                  ? isDark ? "text-slate-900" : "text-[#09090B]"
                   : isDark ? "text-slate-400" : "text-slate-600"
               }`}
               onClick={() => setMonthly(false)}
@@ -121,7 +121,7 @@ const PricingCard = ({ theme = "light" }) => {
                   <span className={`px-4 py-1.5 rounded-full text-sm font-bold ${
                     isDark
                       ? "bg-gradient-to-r from-amber-300 to-amber-400 text-slate-900"
-                      : "bg-gradient-to-r from-amber-500 to-amber-600 text-white"
+                      : "bg-gradient-to-r from-amber-500 to-amber-600 text-[#09090B]"
                   }`}>
                     Most Popular
                   </span>
@@ -138,7 +138,7 @@ const PricingCard = ({ theme = "light" }) => {
                 <h4 className={`text-2xl font-bold mb-2 ${
                   index === 1
                     ? "bg-clip-text text-transparent bg-gradient-to-r from-amber-300 to-amber-500"
-                    : isDark ? "text-white" : "text-slate-900"
+                    : isDark ? "text-[#09090B]" : "text-slate-900"
                 }`}>
                   {plan.title}
                 </h4>
@@ -150,7 +150,7 @@ const PricingCard = ({ theme = "light" }) => {
                   <span className={`text-5xl font-black tracking-tight ${
                     index === 1
                       ? isDark ? "text-amber-300" : "text-amber-600"
-                      : isDark ? "text-white" : "text-slate-900"
+                      : isDark ? "text-[#09090B]" : "text-slate-900"
                   }`}>
                      $<CountUp
                          start={plan.priceMonthly}
@@ -203,10 +203,10 @@ const PricingCard = ({ theme = "light" }) => {
                   index === 1
                     ? isDark
                       ? "bg-gradient-to-r from-amber-300 to-amber-400 text-slate-900 hover:from-amber-400 hover:to-amber-500 shadow-lg hover:shadow-xl"
-                      : "bg-gradient-to-r from-amber-500 to-amber-600 text-white hover:from-amber-600 hover:to-amber-700 shadow-lg hover:shadow-xl"
+                      : "bg-gradient-to-r from-amber-500 to-amber-600 text-[#09090B] hover:from-amber-600 hover:to-amber-700 shadow-lg hover:shadow-xl"
                     : isDark
-                      ? "bg-slate-700 text-white hover:bg-slate-600"
-                      : "bg-slate-900 text-white hover:bg-slate-800"
+                      ? "bg-slate-700 text-[#09090B] hover:bg-slate-600"
+                      : "bg-slate-900 text-[#09090B] hover:bg-slate-800"
                 }`}
               >
                 Get Started →

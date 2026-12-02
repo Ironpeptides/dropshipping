@@ -20,7 +20,7 @@ import { Download, Search, ArrowUpDown, TrendingUp, TrendingDown, Star } from "l
 import { exportToCSV, exportToPDF } from "@/lib/export";
 
 const CHART_COLORS = [
-  "hsl(var(--primary))", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6",
+  "hsl(var(--primary))", "#C8A45D", "#f59e0b", "#ef4444", "#8b5cf6",
 ];
 
 function ReportTable<T>({ data, columns, searchKey, placeholder }: {
@@ -470,7 +470,7 @@ export function ReportsClient({ products, customers, orders, revenueSeries }: {
                     <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                     <YAxis tick={{ fontSize: 11 }} />
                     <Tooltip />
-                    <Bar dataKey="orders" fill="#10b981" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="orders" fill="#C8A45D" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </CardContent>

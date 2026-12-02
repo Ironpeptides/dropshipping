@@ -13,7 +13,7 @@ export default function ShippingPolicyPage() {
         <div className="border-b border-white/10 pb-6 mb-8">
           <div className="flex items-center gap-3 mb-4">
             <Truck className="h-8 w-8 text-gray-500" />
-            <h1 className="text-3xl font-bold text-white uppercase tracking-tight">Shipping & Import Compliance</h1>
+            <h1 className="text-3xl font-bold text-[#09090B] uppercase tracking-tight">Shipping & Import Compliance</h1>
           </div>
           <p className="text-gray-400 text-sm">Effective: January 1, 2024</p>
         </div>
@@ -30,7 +30,7 @@ export default function ShippingPolicyPage() {
           </div>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4">1. Processing Time</h2>
+            <h2 className="text-xl font-bold text-[#09090B] mb-4">1. Processing Time</h2>
             <p className="text-gray-300 leading-relaxed">
               Orders are processed within 1-3 business days after payment confirmation. You will receive tracking
               information via email once your order ships. Bulk or custom orders may require additional processing time.
@@ -38,7 +38,7 @@ export default function ShippingPolicyPage() {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
               <Globe className="h-5 w-5 text-gray-500" /> 2. Shipping Destinations
             </h2>
             <p className="text-gray-300 leading-relaxed">
@@ -55,7 +55,7 @@ export default function ShippingPolicyPage() {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4">3. Shipping Methods</h2>
+            <h2 className="text-xl font-bold text-[#09090B] mb-4">3. Shipping Methods</h2>
             <div className="space-y-3">
               <div className="flex justify-between items-center border-b border-white/10 py-2">
                 <span className="text-gray-300">Standard International</span>
@@ -73,7 +73,7 @@ export default function ShippingPolicyPage() {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
               <Package className="h-5 w-5 text-gray-500" /> 4. Customs & Documentation
             </h2>
             <p className="text-gray-300 leading-relaxed mb-4">
@@ -86,13 +86,13 @@ export default function ShippingPolicyPage() {
               <li>Research Use Only declaration</li>
             </ul>
             <p className="text-gray-300 leading-relaxed mt-4">
-              <span className="text-white font-medium">Customs delays:</span> We cannot guarantee delivery timelines once
+              <span className="text-[#09090B] font-medium">Customs delays:</span> We cannot guarantee delivery timelines once
               packages enter customs. Some shipments may require importer permits or additional documentation.
             </p>
           </section>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4">5. Duties, Taxes & Fees</h2>
+            <h2 className="text-xl font-bold text-[#09090B] mb-4">5. Duties, Taxes & Fees</h2>
             <p className="text-gray-300 leading-relaxed">
               The buyer is responsible for all import duties, VAT, customs fees, and brokerage charges levied by the
               destination country. These are not included in our shipping rates. Failure to pay customs fees may result
@@ -101,7 +101,7 @@ export default function ShippingPolicyPage() {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-white mb-4">6. Lost or Damaged Shipments</h2>
+            <h2 className="text-xl font-bold text-[#09090B] mb-4">6. Lost or Damaged Shipments</h2>
             <p className="text-gray-300 leading-relaxed">
               For lost or damaged shipments, you must file a claim with the carrier directly. We assist with claim
               documentation but are not liable for carrier mishandling. Signature upon delivery is required for all

@@ -395,14 +395,14 @@ function WelcomeHero({ user }: { user: AuthenticatedUser }) {
                   {initials}
                 </AvatarFallback>
               </Avatar>
-              <div className="absolute -bottom-1 -right-1 bg-emerald-500 border-2 border-white dark:border-gray-950 h-4 w-4 rounded-full" />
+              <div className="absolute -bottom-1 -right-1 bg-[#C8A45D] border-2 border-white dark:border-gray-950 h-4 w-4 rounded-full" />
             </div>
 
             <div className="space-y-0.5">
-              <p className="text-emerald-600 dark:text-emerald-500 text-[10px] font-bold uppercase tracking-widest">
+              <p className="text-[#C8A45D] dark:text-[#C8A45D] text-[10px] font-bold uppercase tracking-widest">
                 {getGreeting()}
               </p>
-              <h1 className="text-gray-900 dark:text-white text-2xl sm:text-3xl font-bold tracking-tight">
+              <h1 className="text-gray-900 dark:text-[#09090B] text-2xl sm:text-3xl font-bold tracking-tight">
                 {firstName}
               </h1>
               {user.orgName && (
@@ -427,15 +427,15 @@ function WelcomeHero({ user }: { user: AuthenticatedUser }) {
             </div>
 
             {/* Live clock */}
-            <div className="group flex items-center gap-3 rounded-xl bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 p-1.5 pr-4 transition-all hover:border-emerald-500/30">
+            <div className="group flex items-center gap-3 rounded-xl bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 p-1.5 pr-4 transition-all hover:border-[#C8A45D]/30">
               <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#DFBE7A] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C8A45D]" />
                 </span>
               </div>
               <div className="flex flex-col">
-                <span className="text-sm font-bold text-gray-900 dark:text-white tabular-nums leading-none">
+                <span className="text-sm font-bold text-gray-900 dark:text-[#09090B] tabular-nums leading-none">
                   {formattedTime}
                 </span>
                 <span className="text-[10px] uppercase font-bold text-gray-400 dark:text-gray-500 tracking-tighter">
@@ -547,7 +547,7 @@ export default function UnifiedDashboard({ user }: UnifiedDashboardProps) {
                     </div>
                   </div>
                   <div>
-                    <p className="text-2xl font-semibold text-gray-900 dark:text-white tracking-tight">{stat.value}</p>
+                    <p className="text-2xl font-semibold text-gray-900 dark:text-[#09090B] tracking-tight">{stat.value}</p>
                     {stat.trend && (
                       <p className={`text-xs mt-0.5 ${stat.trendUp ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
                         {stat.trend}
@@ -590,7 +590,7 @@ export default function UnifiedDashboard({ user }: UnifiedDashboardProps) {
                     )}
                   </div>
                   <div className="space-y-1">
-                    <p className="font-medium text-sm text-gray-900 dark:text-white">{link.label}</p>
+                    <p className="font-medium text-sm text-gray-900 dark:text-[#09090B]">{link.label}</p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">{link.description}</p>
                   </div>
 

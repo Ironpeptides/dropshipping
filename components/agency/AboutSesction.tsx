@@ -161,7 +161,7 @@ const AboutSection = () => {
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <div className="absolute bottom-0 left-0 right-0 p-4 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                  <div className="absolute bottom-0 left-0 right-0 p-4 text-[#09090B] transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                     <h4 className="text-lg font-semibold">{member.name}</h4>
                     <p className="text-sm text-gray-200">{member.role}</p>
                   </div>
@@ -171,7 +171,7 @@ const AboutSection = () => {
           </div>
           {/* Call to Action */}
           <div className="mt-20 text-center">
-            <button className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 to-blue-600 text-white font-medium hover:from-blue-700 hover:to-blue-700 transition-all duration-300">
+            <button className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 to-blue-600 text-[#09090B] font-medium hover:from-blue-700 hover:to-blue-700 transition-all duration-300">
               Join Our Team
             </button>
           </div>

@@ -11,7 +11,7 @@ export function CustomLinkButton({ href, title }: CustomLinkButton) {
     <div>
       <Button
         borderRadius="1.75rem"
-        className="bg-white dark:bg-slate-900 text-black dark:text-white border-neutral-200 dark:border-slate-800 px-6"
+        className="bg-white dark:bg-slate-900 text-black dark:text-[#09090B] border-neutral-200 dark:border-slate-800 px-6"
       >
         <Link href={href}>{title}</Link>
       </Button>

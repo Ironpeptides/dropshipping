@@ -16,38 +16,38 @@ export default async function HomeLayout({
   const isSubscribed = session?.user?.subscriptionStatus === "active" || false;
 
   return (
-    <div className="bg-[#0a0a0b] text-slate-200 selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div className="">
       <PremiumProvider>
         {/* Lazy‑loaded Client Modals – JS loaded only when needed */}
         <ClientModals isSubscribed={isSubscribed} />
 
         {/* ANNOUNCEMENT BANNER */}
-        <div className="sticky top-0 z-[60] w-full h-12 flex items-center border-b border-[#2860c0] bg-[#3370D1] overflow-hidden">
+        <div className="sticky top-0 z-[60] w-full h-12 flex items-center border-b border-[#DFBE7A] bg-[#DFBE7A] overflow-hidden">
           <div className="relative flex w-full overflow-hidden">
             <div className="animate-marquee flex items-center whitespace-nowrap">
               {[1, 2].map((i) => (
                 <div key={i} className="flex items-center gap-12 px-6">
                   <div className="flex items-center gap-4 text-[10px] uppercase tracking-[0.15em]">
                     <span className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-red-200" />
-                      <span className="font-semibold text-white">
-                        Strictly RUO:
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#DFBE7A]" />
+                      <span className="font-semibold text-[#09090B]">
+                        ITEMS:
                       </span>
-                      <span className="text-white">Research Use Only</span>
+                      <span className="text-[#09090B]">Designer bags</span>
                     </span>
                     <span className="text-blue-200/40">|</span>
-                    <span className="text-white">
-                      Not for Human Consumption
+                    <span className="text-[#09090B]">
+                      Watches and clothes
                     </span>
                     <span className="text-blue-200/40">|</span>
-                    <span className="text-white">No Therapeutic Use</span>
+                    <span className="text-[#09090B]">Shipping across the US</span>
                   </div>
 
                   <div className="flex items-center gap-4 text-[10px] uppercase tracking-[0.15em]">
-                    <span className="font-medium text-white">Logistics:</span>
-                    <span className="text-white">USPS 2–3 Day Dispatch</span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-300/80" />
-                    <span className="font-semibold text-white">
+                    <span className="font-medium text-[#09090B]">Logistics:</span>
+                    <span className="text-[#09090B]">USPS 2–3 Day Dispatch</span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#DFBE7A]" />
+                    <span className="font-semibold text-[#09090B]">
                       Complimentary Shipping Over $200
                     </span>
                   </div>
@@ -58,7 +58,7 @@ export default async function HomeLayout({
         </div>
 
         {/* GRAND OPENING SALE BANNER */}
-        <GrandOpeningBanner ctaHref="/products" />
+        {/* <GrandOpeningBanner ctaHref="/products" /> */}
 
         {/* GRAIN OVERLAY – static texture (no SVG filter) */}
         <div
@@ -90,7 +90,7 @@ export default async function HomeLayout({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed left-[-10%] top-[-10%] h-[500px] w-[500px] rounded-full bg-emerald-600/5 blur-[120px]"
+          className="pointer-events-none fixed left-[-10%] top-[-10%] h-[500px] w-[500px] rounded-full bg-[#C8A45D]/5 blur-[120px]"
         />
         <div
           aria-hidden="true"

@@ -166,7 +166,7 @@ const TestimonialsSection = () => {
 
         {/* Call to Action */}
         <div className="text-center mt-16">
-          <button className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium hover:from-blue-700 hover:to-blue-800 transition-all duration-300">
+          <button className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 text-[#09090B] font-medium hover:from-blue-700 hover:to-blue-800 transition-all duration-300">
             Start Your Success Story
           </button>
         </div>

@@ -8,7 +8,7 @@ const ThemeButton = ({ href, title }: ThemeButtonProps) => {
   return (
     <Link
       href={href}
-      className="group inline-flex items-center px-4 md:px-6 py-2.5 bg-gradient-to-r from-[#00bf8f] to-[#001510] text-white font-medium rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/25 relative overflow-hidden "
+      className="group inline-flex items-center px-4 md:px-6 py-2.5 bg-gradient-to-r from-[#00bf8f] to-[#001510] text-[#09090B] font-medium rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-[#C8A45D]/25 relative overflow-hidden "
     >
       <span className="relative z-10 flex items-center gap-4 text-sm md:text-base">
         {title}
@@ -16,7 +16,7 @@ const ThemeButton = ({ href, title }: ThemeButtonProps) => {
           <MoveUpRight className="w-6 h-4" />
         </div>
       </span>
-      <div className="absolute inset-0 bg-gradient-to-r from-emerald-600 to-teal-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-[#C8A45D] to-teal-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
     </Link>
   );
 };

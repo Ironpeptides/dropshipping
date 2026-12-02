@@ -33,7 +33,7 @@ const PromoBanner: React.FC = () => {
           className="
           h-12 px-4 py-2
           flex justify-center items-center
-          text-sm text-white
+          text-sm text-[#09090B]
           relative
         "
         >

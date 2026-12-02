@@ -26,7 +26,7 @@ export function BlogSearch({ posts }: { posts: Post[] }) {
           placeholder="Search articles..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors"
+          className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-[#09090B] placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors"
         />
       </div>
 
@@ -39,7 +39,7 @@ export function BlogSearch({ posts }: { posts: Post[] }) {
               href={`/blog/${post.slug}`}
               className="group block p-5 bg-white/5 border border-white/10 rounded-xl hover:border-blue-500/40 hover:bg-blue-500/5 transition-all duration-300 hover:-translate-y-1"
             >
-              <h3 className="text-lg font-semibold text-white capitalize group-hover:text-blue-400 transition-colors">
+              <h3 className="text-lg font-semibold text-[#09090B] capitalize group-hover:text-blue-400 transition-colors">
                 {post.title}
               </h3>
               <time className="text-xs text-gray-500 mt-2 block">

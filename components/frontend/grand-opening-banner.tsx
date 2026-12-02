@@ -70,7 +70,7 @@ export default function GrandOpeningBanner({
               Grand Opening Sale
             </span>
 
-            <p className="flex flex-wrap items-center justify-center gap-2 text-sm font-semibold text-white sm:text-base">
+            <p className="flex flex-wrap items-center justify-center gap-2 text-sm font-semibold text-[#09090B] sm:text-base">
               <span>Use code</span>
 
               <span className="relative inline-flex items-center gap-1.5 rounded-md border-2 border-amber-300 bg-[#5c0f0f] px-3 py-1 font-mono text-sm font-bold tracking-wider text-amber-200 sm:text-base">
@@ -83,7 +83,7 @@ export default function GrandOpeningBanner({
                   <Copy className="h-3.5 w-3.5" />
                 </button>
                 {copied && (
-                  <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-slate-900 px-2 py-0.5 text-[10px] font-sans font-medium text-white shadow-lg">
+                  <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-slate-900 px-2 py-0.5 text-[10px] font-sans font-medium text-[#09090B] shadow-lg">
                     Copied!
                   </span>
                 )}
@@ -109,7 +109,7 @@ export default function GrandOpeningBanner({
                 type="button"
                 onClick={handleDismiss}
                 aria-label="Dismiss grand opening banner"
-                className="rounded-full p-1.5 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                className="rounded-full p-1.5 text-[#09090B]/60 transition-colors hover:bg-white/10 hover:text-[#09090B]"
               >
                 <X className="h-4 w-4" />
               </button>

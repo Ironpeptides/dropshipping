@@ -68,7 +68,7 @@ const socialLinks: SocialLink[] = [
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-white relative overflow-hidden">
+    <footer className="bg-gray-900 text-[#09090B] relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:24px_24px]"></div>
@@ -116,7 +116,7 @@ const Footer = () => {
                   <li key={linkIndex}>
                     <Link
                       href={link.href}
-                      className="text-gray-400 hover:text-white transition-colors inline-flex items-center group"
+                      className="text-gray-400 hover:text-[#09090B] transition-colors inline-flex items-center group"
                     >
                       {link.label}
                       <ArrowUpRight className="w-4 h-4 ml-1 opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all" />
@@ -159,19 +159,19 @@ const Footer = () => {
             <div className="flex gap-6 text-sm text-gray-400">
               <Link
                 href="/privacy"
-                className="hover:text-white transition-colors"
+                className="hover:text-[#09090B] transition-colors"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/terms"
-                className="hover:text-white transition-colors"
+                className="hover:text-[#09090B] transition-colors"
               >
                 Terms of Service
               </Link>
               <Link
                 href="/cookies"
-                className="hover:text-white transition-colors"
+                className="hover:text-[#09090B] transition-colors"
               >
                 Cookie Policy
               </Link>

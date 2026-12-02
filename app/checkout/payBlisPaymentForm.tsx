@@ -165,7 +165,7 @@ const PayblisPayment = ({
       <div className="bg-gradient-to-r from-blue-950/40 to-[#1a1a1a] px-6 py-5 border-b border-blue-900/30">
         <div className="flex items-center gap-3">
           <CreditCard className="w-6 h-6 text-blue-400" />
-          <h3 className="text-xl font-semibold text-white">Card Payment</h3>
+          <h3 className="text-xl font-semibold text-[#09090B]">Card Payment</h3>
         </div>
         <p className="text-gray-400 text-sm mt-1.5">
           Secure payment — your card details are never stored on our servers
@@ -175,8 +175,8 @@ const PayblisPayment = ({
       {/* Vial discount promotions */}
       <div className="px-6 pt-5 space-y-2">
         {displayed.vialTier && (
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
-            <Tag className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#C8A45D]/10 border border-[#C8A45D]/25">
+            <Tag className="w-4 h-4 text-[#DFBE7A] shrink-0" />
             <p className="text-xs text-emerald-300 font-semibold">
               Bulk discount applied:{" "}
               <span className="font-bold">{pct(displayed.vialTier.discount)} off</span>
@@ -211,10 +211,10 @@ const PayblisPayment = ({
               {VIAL_DISCOUNT_TIERS.slice().reverse().map((tier) => (
                 <div key={tier.minQty} className="flex items-center gap-1.5">
                   <span className={`w-1.5 h-1.5 rounded-full ${
-                    displayed.totalVialQty >= tier.minQty ? "bg-emerald-400" : "bg-slate-700"
+                    displayed.totalVialQty >= tier.minQty ? "bg-[#DFBE7A]" : "bg-slate-700"
                   }`} />
                   <span className={`text-[11px] font-medium ${
-                    displayed.totalVialQty >= tier.minQty ? "text-emerald-400" : "text-slate-500"
+                    displayed.totalVialQty >= tier.minQty ? "text-[#DFBE7A]" : "text-slate-500"
                   }`}>
                     {tier.minQty}+ vials → {pct(tier.discount)} off
                   </span>
@@ -234,13 +234,13 @@ const PayblisPayment = ({
           <div className="flex items-center gap-2">
             <span className="text-sm text-gray-400">Order Total</span>
             {breakdown && (
-              <span className="text-[10px] text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 rounded-full font-semibold">
+              <span className="text-[10px] text-[#C8A45D] bg-[#C8A45D]/10 border border-[#C8A45D]/20 px-1.5 py-0.5 rounded-full font-semibold">
                 Verified
               </span>
             )}
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xl font-bold text-white font-mono">
+            <span className="text-xl font-bold text-[#09090B] font-mono">
               {fmt(displayed.grandTotal)}
             </span>
             {showBreakdown
@@ -259,12 +259,12 @@ const PayblisPayment = ({
                   ({displayed.totalVialQty} vial{displayed.totalVialQty !== 1 ? "s" : ""})
                 </span>
               </span>
-              <span className="text-white font-mono">{fmt(displayed.rawSubtotal)}</span>
+              <span className="text-[#09090B] font-mono">{fmt(displayed.rawSubtotal)}</span>
             </div>
             {displayed.couponDiscount > 0 && (
               <div className="flex justify-between text-sm">
                 <span className="text-gray-400">Coupon discount</span>
-                <span className="text-emerald-400 font-mono">-{fmt(displayed.couponDiscount)}</span>
+                <span className="text-[#DFBE7A] font-mono">-{fmt(displayed.couponDiscount)}</span>
               </div>
             )}
             {displayed.subDiscountAmt > 0 && (
@@ -272,21 +272,21 @@ const PayblisPayment = ({
                 <span className="text-gray-400">
                   Subscriber ({pct(pricingConfig?.subDiscount ?? 0)})
                 </span>
-                <span className="text-emerald-400 font-mono">-{fmt(displayed.subDiscountAmt)}</span>
+                <span className="text-[#DFBE7A] font-mono">-{fmt(displayed.subDiscountAmt)}</span>
               </div>
             )}
             {displayed.vialDiscountAmt > 0 && (
               <div className="flex justify-between text-sm">
                 <span className="text-gray-400 flex items-center gap-1.5">
-                  <Tag className="w-3 h-3 text-emerald-500" />
+                  <Tag className="w-3 h-3 text-[#C8A45D]" />
                   Bulk discount ({displayed.vialTier?.label})
                 </span>
-                <span className="text-emerald-400 font-mono">-{fmt(displayed.vialDiscountAmt)}</span>
+                <span className="text-[#DFBE7A] font-mono">-{fmt(displayed.vialDiscountAmt)}</span>
               </div>
             )}
             <div className="flex justify-between text-sm">
               <span className="text-gray-400">Shipping</span>
-              <span className={`font-mono ${displayed.shipping === 0 ? "text-emerald-400" : "text-white"}`}>
+              <span className={`font-mono ${displayed.shipping === 0 ? "text-[#DFBE7A]" : "text-[#09090B]"}`}>
                 {displayed.shipping === 0 ? "FREE" : fmt(displayed.shipping)}
               </span>
             </div>
@@ -294,7 +294,7 @@ const PayblisPayment = ({
               <span className="text-gray-400">
                 Tax ({pct(pricingConfig?.salesTaxRate ?? 0)})
               </span>
-              <span className="text-white font-mono">{fmt(displayed.tax)}</span>
+              <span className="text-[#09090B] font-mono">{fmt(displayed.tax)}</span>
             </div>
           </div>
         )}
@@ -357,10 +357,10 @@ const PayblisPayment = ({
           </div>
 
           {/* No-KYC providers */}
-          <div className="flex items-start gap-3 p-4 bg-emerald-500/[0.05]">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-3 p-4 bg-[#C8A45D]/[0.05]">
+            <CheckCircle2 className="w-4 h-4 text-[#DFBE7A] shrink-0 mt-0.5" />
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold text-emerald-400">
+              <p className="text-xs font-semibold text-[#DFBE7A]">
                 No document required
               </p>
               <p className="text-xs text-gray-400 leading-relaxed">
@@ -370,7 +370,7 @@ const PayblisPayment = ({
                 {NO_KYC_PROVIDERS.map((provider) => (
                   <span
                     key={provider}
-                    className="text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full"
+                    className="text-[11px] font-semibold text-emerald-300 bg-[#C8A45D]/10 border border-[#C8A45D]/20 px-2 py-0.5 rounded-full"
                   >
                     {provider}
                   </span>
@@ -393,17 +393,17 @@ const PayblisPayment = ({
         {/* Trust badges */}
         <div className="flex items-center justify-center gap-4 flex-wrap">
           <div className="flex items-center gap-1.5">
-            <Shield className="w-3.5 h-3.5 text-emerald-500" />
+            <Shield className="w-3.5 h-3.5 text-[#C8A45D]" />
             <span className="text-[11px] text-slate-500">SSL Encrypted</span>
           </div>
           <span className="text-slate-800">·</span>
           <div className="flex items-center gap-1.5">
-            <CreditCard className="w-3.5 h-3.5 text-emerald-500" />
+            <CreditCard className="w-3.5 h-3.5 text-[#C8A45D]" />
             <span className="text-[11px] text-slate-500">PCI Compliant</span>
           </div>
           <span className="text-slate-800">·</span>
           <div className="flex items-center gap-1.5">
-            <Shield className="w-3.5 h-3.5 text-emerald-500" />
+            <Shield className="w-3.5 h-3.5 text-[#C8A45D]" />
             <span className="text-[11px] text-slate-500">Server-verified pricing</span>
           </div>
         </div>
@@ -412,7 +412,7 @@ const PayblisPayment = ({
         <button
           onClick={handleProceed}
           disabled={loading}
-          className="w-full group flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-4 rounded-xl transition-all duration-150"
+          className="w-full group flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed text-[#09090B] font-semibold py-4 rounded-xl transition-all duration-150"
         >
           {loading ? (
             <>

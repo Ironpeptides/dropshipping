@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const FooterBanner = () => {
   return (
-    <footer className="w-full bg-gray-900 text-white py-4 mt-auto relative">
+    <footer className="w-full bg-gray-900 text-[#09090B] py-4 mt-auto relative">
       {/* Grid Pattern Overlay */}
       <div className="absolute inset-0 opacity-10">
         <div

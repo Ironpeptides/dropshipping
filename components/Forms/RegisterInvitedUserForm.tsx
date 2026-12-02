@@ -78,13 +78,13 @@ export default function RegisterInvitedUserForm({ userEmail, orgId, orgName, rol
   }
 
   return (
-    <div className="w-full lg:grid min-h-screen lg:grid-cols-2 relative  text-white">
+    <div className="w-full lg:grid min-h-screen lg:grid-cols-2 relative  text-[#09090B]">
       
       {/* ── Left: Form Panel ── */}
       <div className="flex items-center justify-center py-16 px-6 relative">
         
         {/* Subtle background glow */}
-        <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-emerald-500/5 blur-[100px]" />
+        <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-[#C8A45D]/5 blur-[100px]" />
 
         <div className="relative w-full max-w-md space-y-8">
           
@@ -95,12 +95,12 @@ export default function RegisterInvitedUserForm({ userEmail, orgId, orgName, rol
 
           {/* Heading */}
           <div className="space-y-1">
-            <h1 className="text-3xl font-bold tracking-tight text-white">
+            <h1 className="text-3xl font-bold tracking-tight text-[#09090B]">
               Welcome to  sashifits Team {/* {orgName} */}
             </h1>
             <p className="text-zinc-400 text-sm">
               Please{" "}
-              <span className="text-emerald-400 font-medium">customize your account</span>{" "}
+              <span className="text-[#DFBE7A] font-medium">customize your account</span>{" "}
               to get started.
             </p>
           </div>
@@ -170,7 +170,7 @@ export default function RegisterInvitedUserForm({ userEmail, orgId, orgName, rol
               title="Create Account"
               loadingTitle="Creating account…"
               loading={loading}
-              className="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold transition-colors"
+              className="w-full bg-[#C8A45D] hover:bg-[#DFBE7A] text-zinc-950 font-semibold transition-colors"
               loaderIcon={Loader2}
               showIcon={false}
             />
@@ -191,7 +191,7 @@ export default function RegisterInvitedUserForm({ userEmail, orgId, orgName, rol
             Already have an account?{" "}
             <Link
               href="/login"
-              className="text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
+              className="text-[#DFBE7A] hover:text-emerald-300 font-medium transition-colors"
             >
               Sign in
             </Link>
@@ -208,7 +208,7 @@ export default function RegisterInvitedUserForm({ userEmail, orgId, orgName, rol
         }}
       >
         {/* Corner accent matching homepage style */}
-        <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-emerald-500/5 blur-[80px]" />
+        <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[#C8A45D]/5 blur-[80px]" />
         <CustomCarousel />
       </div>
     </div>

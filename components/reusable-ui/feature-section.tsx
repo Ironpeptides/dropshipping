@@ -50,7 +50,7 @@ const FeatureSection: React.FC<FeatureSectionProps> = ({
     dark: {
       background: "bg-gray-900",
       text: {
-        primary: "text-white",
+        primary: "text-[#09090B]",
         secondary: "text-gray-400",
       },
       highlight: "text-blue-400",

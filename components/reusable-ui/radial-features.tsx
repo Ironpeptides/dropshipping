@@ -42,7 +42,7 @@ const RadialFeature: React.FC<RadialFeatureProps> = ({ theme = "light" }) => {
     dark: {
       bg: "bg-gray-900",
       text: "text-gray-300",
-      title: "text-white",
+      title: "text-[#09090B]",
       card: "bg-gray-800/50 hover:bg-gray-800",
       border: "border-gray-700",
       highlight: "text-blue-400",

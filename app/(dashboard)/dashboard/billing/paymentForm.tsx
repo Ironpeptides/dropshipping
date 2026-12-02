@@ -171,7 +171,7 @@ export function PaymentForm({
         <button
           type="submit"
           disabled={!stripe || loading}
-          className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] shadow-lg shadow-blue-900/30"
+          className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-[#09090B] font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] shadow-lg shadow-blue-900/30"
         >
           {loading ? (
             <><Loader2 className="h-4 w-4 animate-spin" /> Processing...</>

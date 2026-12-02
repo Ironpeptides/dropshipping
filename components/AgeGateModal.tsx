@@ -33,14 +33,14 @@ export default function AgeGateModal() {
   return (
     <div className="fixed inset-0 z-[10000] backdrop-blur-lg bg-black/80 flex items-center justify-center p-4">
       <div className="max-w-md w-full bg-[#1a1a2e] border border-white/10 rounded-2xl p-8 shadow-2xl text-center">
-        <h2 className="text-2xl font-bold text-white mb-2">Age Verification</h2>
+        <h2 className="text-2xl font-bold text-[#09090B] mb-2">Age Verification</h2>
         <p className="text-gray-300 mb-6">
           You must be 18 years or older to enter this site.
         </p>
         <div className="flex gap-3 justify-center">
           <button
             onClick={handleYes}
-            className="px-8 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition-colors"
+            className="px-8 py-3 bg-[#C8A45D] hover:bg-[#C8A45D] text-[#09090B] font-semibold rounded-xl transition-colors"
           >
             I am 18+
           </button>

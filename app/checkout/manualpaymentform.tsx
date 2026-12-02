@@ -88,9 +88,9 @@ const METHOD_CONFIG = {
   cashapp: {
     label: "Cash App",
     Icon: DollarSign,
-    iconColor: "text-emerald-400",
+    iconColor: "text-[#DFBE7A]",
     headerGradient: "from-emerald-950/40 to-[#1a1a1a]",
-    headerBorder: "border-emerald-900/30",
+    headerBorder: "border-[#C8A45D]/30",
     addressLabel: "Cashtag",
     fallbackAddress: "$sparklesss01",
     fallbackInstructions:
@@ -321,7 +321,7 @@ const ManualPaymentForm = ({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Icon className={`w-6 h-6 ${config.iconColor}`} />
-              <h3 className="text-xl font-semibold text-white">{config.label} Payment</h3>
+              <h3 className="text-xl font-semibold text-[#09090B]">{config.label} Payment</h3>
             </div>
             <button
               onClick={() => setShowTutorial(true)}
@@ -340,8 +340,8 @@ const ManualPaymentForm = ({
      {/* {(breakdown.vialTier || nextTier) && (
           <div className="px-6 pt-5 space-y-2">
             {breakdown.vialTier && (
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
-                <Tag className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#C8A45D]/10 border border-[#C8A45D]/25">
+                <Tag className="w-4 h-4 text-[#DFBE7A] shrink-0" />
                 <p className="text-xs text-emerald-300 font-semibold">
                   Bulk discount applied:{" "}
                   <span className="font-bold">{pct(breakdown.vialTier.discount)} off</span>
@@ -373,10 +373,10 @@ const ManualPaymentForm = ({
                 {VIAL_DISCOUNT_TIERS.slice().reverse().map((tier) => (
                   <div key={tier.minQty} className="flex items-center gap-1.5">
                     <span className={`w-1.5 h-1.5 rounded-full ${
-                      breakdown.totalVialQty >= tier.minQty ? "bg-emerald-400" : "bg-slate-700"
+                      breakdown.totalVialQty >= tier.minQty ? "bg-[#DFBE7A]" : "bg-slate-700"
                     }`} />
                     <span className={`text-[11px] font-medium ${
-                      breakdown.totalVialQty >= tier.minQty ? "text-emerald-400" : "text-slate-500"
+                      breakdown.totalVialQty >= tier.minQty ? "text-[#DFBE7A]" : "text-slate-500"
                     }`}>
                       {tier.minQty}+ vials → {pct(tier.discount)} off
                     </span>
@@ -396,13 +396,13 @@ const ManualPaymentForm = ({
                 ({breakdown.totalVialQty} vial{breakdown.totalVialQty !== 1 ? "s" : ""})
               </span>
             </span>
-            <span className="text-white font-mono">{fmt(breakdown.rawSubtotal)}</span>
+            <span className="text-[#09090B] font-mono">{fmt(breakdown.rawSubtotal)}</span>
           </div>
 
           {breakdown.couponDiscount > 0 && (
             <div className="flex justify-between text-sm">
               <span className="text-gray-400">Coupon Discount</span>
-              <span className="text-emerald-400 font-mono">-{fmt(breakdown.couponDiscount)}</span>
+              <span className="text-[#DFBE7A] font-mono">-{fmt(breakdown.couponDiscount)}</span>
             </div>
           )}
 
@@ -411,7 +411,7 @@ const ManualPaymentForm = ({
               <span className="text-gray-400">
                 Subscriber Discount ({pct(pricingConfig?.subDiscount || 0)})
               </span>
-              <span className="text-emerald-400 font-mono">-{fmt(breakdown.subDiscountAmt)}</span>
+              <span className="text-[#DFBE7A] font-mono">-{fmt(breakdown.subDiscountAmt)}</span>
             </div>
           )}
 
@@ -420,7 +420,7 @@ const ManualPaymentForm = ({
               <span className="text-gray-400">
                 Crypto Discount ({pct(pricingConfig?.cryptoDiscount || 0)})
               </span>
-              <span className="text-emerald-400 font-mono">-{fmt(breakdown.paymentDiscount)}</span>
+              <span className="text-[#DFBE7A] font-mono">-{fmt(breakdown.paymentDiscount)}</span>
             </div>
           )}
 
@@ -428,16 +428,16 @@ const ManualPaymentForm = ({
           {breakdown.vialDiscountAmt > 0 && breakdown.vialTier && (
             <div className="flex justify-between text-sm">
               <span className="text-gray-400 flex items-center gap-1.5">
-                <Tag className="w-3 h-3 text-emerald-500" />
+                <Tag className="w-3 h-3 text-[#C8A45D]" />
                 Bulk Discount ({breakdown.vialTier.label})
               </span>
-              <span className="text-emerald-400 font-mono">-{fmt(breakdown.vialDiscountAmt)}</span>
+              <span className="text-[#DFBE7A] font-mono">-{fmt(breakdown.vialDiscountAmt)}</span>
             </div>
           )}
 
           <div className="flex justify-between text-sm">
             <span className="text-gray-400">Shipping</span>
-            <span className={`font-mono ${breakdown.shipping === 0 ? "text-emerald-400" : "text-white"}`}>
+            <span className={`font-mono ${breakdown.shipping === 0 ? "text-[#DFBE7A]" : "text-[#09090B]"}`}>
               {breakdown.shipping === 0 ? "FREE" : fmt(breakdown.shipping)}
             </span>
           </div>
@@ -446,12 +446,12 @@ const ManualPaymentForm = ({
             <span className="text-gray-400">
               Tax ({pct(pricingConfig?.salesTaxRate || 0)})
             </span>
-            <span className="text-white font-mono">{fmt(breakdown.tax)}</span>
+            <span className="text-[#09090B] font-mono">{fmt(breakdown.tax)}</span>
           </div>
 
           <div className="border-t border-gray-700 pt-2 flex justify-between items-center">
             <span className="text-gray-300 font-medium">Total Due</span>
-            <span className="text-2xl font-bold text-white">{fmt(breakdown.grandTotal)}</span>
+            <span className="text-2xl font-bold text-[#09090B]">{fmt(breakdown.grandTotal)}</span>
           </div>
         </div>
 
@@ -500,7 +500,7 @@ const ManualPaymentForm = ({
               >
                 {copied ? (
                   <>
-                    <CheckCircle className="w-4 h-4 text-emerald-500" />
+                    <CheckCircle className="w-4 h-4 text-[#C8A45D]" />
                     <span className="text-xs text-gray-300">Copied!</span>
                   </>
                 ) : (
@@ -548,7 +548,7 @@ const ManualPaymentForm = ({
           <button
             onClick={handleManualSubmit}
             disabled={loading}
-            className="w-full group flex items-center justify-center gap-2 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold py-4 px-6 rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full group flex items-center justify-center gap-2 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-[#09090B] font-semibold py-4 px-6 rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <>
@@ -580,7 +580,7 @@ const ManualPaymentForm = ({
               <div className="flex items-center gap-3">
                 <BookOpen className="w-6 h-6 text-blue-400" />
                 <div>
-                  <h2 className="text-xl font-semibold text-white">
+                  <h2 className="text-xl font-semibold text-[#09090B]">
                     How to Pay with {config.label}
                   </h2>
                   <p className="text-sm text-gray-400 mt-0.5">
@@ -607,7 +607,7 @@ const ManualPaymentForm = ({
                       <span className="text-xs font-mono text-gray-500 bg-gray-800 px-2 py-0.5 rounded">
                         Step {i + 1}
                       </span>
-                      <h3 className="font-semibold text-white">{step.title}</h3>
+                      <h3 className="font-semibold text-[#09090B]">{step.title}</h3>
                     </div>
                     <p className="text-sm text-gray-400 leading-relaxed">
                       {step.description}
@@ -654,7 +654,7 @@ const ManualPaymentForm = ({
               </button>
               <button
                 onClick={() => { setShowTutorial(false); handleCopyAddress(); }}
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors text-white text-sm flex items-center gap-2"
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors text-[#09090B] text-sm flex items-center gap-2"
               >
                 <Copy className="w-4 h-4" />
                 Copy Address

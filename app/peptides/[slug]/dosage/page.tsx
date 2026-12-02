@@ -145,7 +145,7 @@ export default async function PeptideDosagePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
-      <article className="max-w-4xl mx-auto px-4 py-12 text-white">
+      <article className="max-w-4xl mx-auto px-4 py-12 text-[#09090B]">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
@@ -153,7 +153,7 @@ export default async function PeptideDosagePage({
         >
           <ol className="flex flex-wrap items-center gap-2">
             <li>
-              <Link href="/" className="hover:text-white transition-colors">
+              <Link href="/" className="hover:text-[#09090B] transition-colors">
                 Home
               </Link>
             </li>
@@ -161,7 +161,7 @@ export default async function PeptideDosagePage({
             <li>
               <Link
                 href={`/peptides/${slug}`}
-                className="hover:text-white transition-colors"
+                className="hover:text-[#09090B] transition-colors"
               >
                 {peptide.name}
               </Link>
@@ -199,7 +199,7 @@ export default async function PeptideDosagePage({
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-wrap gap-4">
           <Link
             href={`/peptides/${slug}`}
-            className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
+            className="inline-flex items-center gap-2 text-[#DFBE7A] hover:text-emerald-300 font-medium transition-colors"
           >
             ← Back to {peptide.name} Overview
           </Link>
@@ -207,7 +207,7 @@ export default async function PeptideDosagePage({
           {peptide.productSlug && (
             <Link
               href={`/product/${peptide.productSlug}`}
-              className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-2.5 rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 bg-[#C8A45D] hover:bg-[#C8A45D] text-[#09090B] font-semibold px-5 py-2.5 rounded-lg transition-colors"
             >
               Purchase {peptide.name} for Research
             </Link>

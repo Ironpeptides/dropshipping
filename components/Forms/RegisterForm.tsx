@@ -91,13 +91,13 @@ export default function RegisterForm() {
 }
 
   return (
-    <div className="w-full lg:grid min-h-screen lg:grid-cols-2 relative  text-white">
+    <div className="w-full lg:grid min-h-screen lg:grid-cols-2 relative  text-[#09090B]">
       
       {/* ── Left: Form Panel ── */}
       <div className="flex items-center justify-center py-16 px-6 relative">
         
         {/* Subtle background glow */}
-        <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-emerald-500/5 blur-[100px]" />
+        <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-[#C8A45D]/5 blur-[100px]" />
 
         <div className="relative w-full max-w-md space-y-8">
           
@@ -108,12 +108,12 @@ export default function RegisterForm() {
 
           {/* Heading */}
           <div className="space-y-1">
-            <h1 className="text-3xl font-bold tracking-tight text-white">
+            <h1 className="text-3xl font-bold tracking-tight text-[#09090B]">
               Create an account
             </h1>
             <p className="text-zinc-400 text-sm">
               Join{" "}
-              <span className="text-emerald-400 font-medium">sashifits</span>{" "}
+              <span className="text-[#DFBE7A] font-medium">sashifits</span>{" "}
               to get started today.
             </p>
           </div>
@@ -122,7 +122,7 @@ export default function RegisterForm() {
           <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
             
             {/* Org + Country */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-white">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[#09090B]">
               <TextInput
                 register={register}
                 errors={errors}
@@ -203,7 +203,7 @@ export default function RegisterForm() {
               title="Create Account"
               loadingTitle="Creating account…"
               loading={loading}
-              className="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold transition-colors"
+              className="w-full bg-[#C8A45D] hover:bg-[#DFBE7A] text-zinc-950 font-semibold transition-colors"
               loaderIcon={Loader2}
               showIcon={false}
             />
@@ -221,7 +221,7 @@ export default function RegisterForm() {
             <button
               onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
               type="button"
-              className="flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 px-4 py-2.5 text-sm font-medium text-white transition-colors"
+              className="flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 px-4 py-2.5 text-sm font-medium text-[#09090B] transition-colors"
             >
               <FaGoogle className="w-4 h-4 text-red-400" />
               Continue with Google
@@ -229,7 +229,7 @@ export default function RegisterForm() {
             <button
               onClick={() => signIn("github", { callbackUrl: "/dashboard" })}
               type="button"
-              className="flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 px-4 py-2.5 text-sm font-medium text-white transition-colors"
+              className="flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 px-4 py-2.5 text-sm font-medium text-[#09090B] transition-colors"
             >
               <FaGithub className="w-4 h-4 text-zinc-300" />
               Continue with GitHub
@@ -241,7 +241,7 @@ export default function RegisterForm() {
             Already have an account?{" "}
             <Link
               href="/login"
-              className="text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
+              className="text-[#DFBE7A] hover:text-emerald-300 font-medium transition-colors"
             >
               Sign in
             </Link>
@@ -258,7 +258,7 @@ export default function RegisterForm() {
         }}
       >
         {/* Corner accent matching homepage style */}
-        <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-emerald-500/5 blur-[80px]" />
+        <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[#C8A45D]/5 blur-[80px]" />
         <CustomCarousel />
       </div>
     </div>
