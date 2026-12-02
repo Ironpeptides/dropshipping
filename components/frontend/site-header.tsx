@@ -97,7 +97,7 @@ function Wordmark({ className = "" }: { className?: string }) {
       aria-label="Sashifit home"
       className={`font-serif uppercase tracking-[0.18em] text-[#FAFAFA] text-xl lg:text-2xl leading-none ${className}`}
     >
-      Sashi<span className="text-[#C8A45D]">fits</span>
+      Sashi<span className="text-[#C8A45D]">fit</span>
     </Link>
   );
 }
