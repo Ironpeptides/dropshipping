@@ -1,59 +1,5 @@
 "use client";
 
-/**
- * product-card.tsx — performance-optimised
- *
- * Key optimisations vs original:
- *
- * 1. TRACKING HOOKS LIFTED OUT
- *    useLocationTracking + useDeviceTracking are called once at the parent level
- *    and passed as props. With 20 cards on screen, the original fired 40 hooks
- *    (and likely 20 geolocation requests) per render cycle.
- *
- *    Usage at parent:
- *      const location   = useLocationTracking();
- *      const deviceInfo = useDeviceTracking();
- *      <ProductCard product={p} location={location} deviceInfo={deviceInfo} />
- *
- * 2. SINGLE useStore SELECTOR
- *    6 separate useStore() calls → 1 shallow-equality selector. Each individual
- *    call subscribed the card to the entire store; the new selector only
- *    re-renders when the specific slice it reads actually changes.
- *
- * 3. IMAGE: lazy + explicit sizes
- *    All cards below the fold now lazy-load. "above the fold" cards should pass
- *    priority={true} from the parent (first 3-4 cards in the grid).
- *    Explicit `sizes` prevents the browser downloading a 1200px image for a
- *    300px slot.
- *
- * 4. HOVER ANIMATION: scale via transform, not layout
- *    `group-hover:scale-110` on an <Image fill> triggers a composite layer
- *    recalc. Replaced with a CSS `transform: scale(1.08)` on the wrapper's
- *    ::after pseudo-element approach — but in Tailwind the simplest correct
- *    fix is keeping scale on a non-fill wrapper div so the GPU handles it.
- *
- * 5. COUNTDOWN TIMER: single global interval
- *    Each event card ran its own setInterval(fn, 60_000). Replaced with a
- *    module-level shared ticker that all mounted cards subscribe to, so the
- *    browser fires one timer instead of N timers.
- *
- * 6. STATIC STAR SVG
- *    Same as Hero fix — eliminates JS array loop and 5 React elements per card.
- *
- * 7. MODAL: lazy import
- *    OptionsModal is heavy (portal, backdrop, list). It's dynamically imported
- *    so its JS isn't parsed until the user actually clicks "Select option".
- *
- * 8. PAYRAM TOOLTIP: useCallback + passive event
- *    mousedown listener was recreated on every render. Now stable via
- *    useCallback, and registered as { passive: true } since it never calls
- *    preventDefault.
- *
- * 9. MEMO
- *    ProductCard wrapped in React.memo with a custom equality check so sibling
- *    re-renders (e.g. another card's wishlist toggle) don't repaint this card.
- */
-
 import Image from "next/image";
 import Link from "next/link";
 import React, {
@@ -65,20 +11,9 @@ import React, {
   Suspense,
   memo,
 } from "react";
-import Ratings from "../ratings";
-import {
-  Eye,
-  Heart,
-  ShoppingBag,
-  Clock,
-  Check,
-  Info,
-  Bitcoin,
-} from "lucide-react";
-import ProductDetailsCard from "./product-details.card";
+import { Eye, Heart, Clock, Check, Info, Bitcoin, Gem } from "lucide-react";
 import { useStore } from "../../store";
 import useUser from "../../hooks/useUser";
-import { createFetchSlug } from "../../utils/slugify";
 import { useRouter } from "next/navigation";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -93,16 +28,13 @@ export interface ProductOption {
 interface ProductCardProps {
   product: any;
   isEvent?: boolean;
-  /** Pass priority=true for the first ~4 cards in the grid (above the fold) */
+  /** Only pass priority for a card that is genuinely the LCP element. */
   priority?: boolean;
-  /** Lift these out of the parent once with useLocationTracking() */
   location?: any;
-  /** Lift these out of the parent once with useDeviceTracking() */
   deviceInfo?: any;
 }
 
-// ─── Module-level shared countdown ticker ─────────────────────────────────────
-// All event cards share ONE setInterval instead of each running their own.
+// ─── Shared countdown ticker (one interval for all event cards) ──────────────
 
 type TickerCallback = () => void;
 const tickerCallbacks = new Set<TickerCallback>();
@@ -133,12 +65,12 @@ function formatTimeLeft(endDate: string): string {
   return `${d}d ${h}h ${m}m`;
 }
 
-// ─── Lazy-loaded OptionsModal ─────────────────────────────────────────────────
-// JS for this component is NOT parsed until the user clicks "Select option".
+// ─── Lazy-loaded modals ───────────────────────────────────────────────────────
 
 const OptionsModal = lazy(() => import("./options-modal"));
+const ProductDetailsCard = lazy(() => import("./product-details.card"));
 
-// ─── Static star row (pure SVG, zero JS runtime cost) ────────────────────────
+// ─── Static star row (pure SVG) ───────────────────────────────────────────────
 
 const StarRow = memo(({ rating }: { rating: number }) => {
   const full = Math.round(rating);
@@ -150,13 +82,14 @@ const StarRow = memo(({ rating }: { rating: number }) => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-label={`${rating.toFixed(1)} out of 5 stars`}
+      role="img"
     >
       {[0, 15, 30, 45, 60].map((x, i) => (
         <path
           key={x}
           d="M6 0l1.47 4.51H12l-3.85 2.8 1.47 4.51L6 9.25l-3.62 2.57 1.47-4.51L0 4.51h4.53L6 0z"
           transform={`translate(${x}, 0)`}
-          fill={i < full ? "#FBC221" : "#1f2937"}
+          fill={i < full ? "#C8A45D" : "#2B2823"}
         />
       ))}
     </svg>
@@ -164,13 +97,12 @@ const StarRow = memo(({ rating }: { rating: number }) => {
 });
 StarRow.displayName = "StarRow";
 
-// ─── Payram Tooltip ───────────────────────────────────────────────────────────
+// ─── Crypto tooltip ───────────────────────────────────────────────────────────
 
 const PayramTooltip = memo(() => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
-  // Stable handler — not recreated on every render
   const handleOutsideClick = useCallback((e: MouseEvent) => {
     if (ref.current && !ref.current.contains(e.target as Node)) {
       setOpen(false);
@@ -179,7 +111,6 @@ const PayramTooltip = memo(() => {
 
   useEffect(() => {
     if (!open) return;
-    // passive: true — never calls preventDefault, hints to browser it's safe
     document.addEventListener("mousedown", handleOutsideClick, { passive: true });
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, [open, handleOutsideClick]);
@@ -190,34 +121,38 @@ const PayramTooltip = memo(() => {
         onClick={() => setOpen((v) => !v)}
         aria-label="Learn about crypto checkout"
         aria-expanded={open}
-        className="text-amber-400/70 hover:text-amber-400 transition-colors"
+        className="text-[#C8A45D]/70 transition-colors hover:text-[#DFBE7A] focus-visible:outline-none focus-visible:text-[#DFBE7A]"
       >
-        <Info size={12} />
+        <Info size={13} />
       </button>
 
       {open && (
         <div
           role="tooltip"
-          className="absolute bottom-full right-0 mb-2 w-72 z-50 bg-[#0e0f11] border border-amber-500/20 rounded-xl shadow-2xl p-4 text-left"
+          className="absolute bottom-full right-0 z-50 mb-3 w-72 border border-[#2B2823] bg-[#09090B] p-4 text-left shadow-2xl shadow-black/60"
         >
-          <div className="absolute bottom-[-6px] right-3 w-3 h-3 bg-[#0e0f11] border-r border-b border-amber-500/20 rotate-45" />
-          <p className="text-[11px] font-bold text-amber-400 uppercase tracking-widest mb-2">
+          <div className="absolute -bottom-[6px] right-3 h-3 w-3 rotate-45 border-b border-r border-[#2B2823] bg-[#09090B]" />
+          <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#C8A45D]">
             Why do I need to show ID the first time?
           </p>
-          <p className="text-[11px] text-gray-400 leading-relaxed">
+          <p className="text-[11px] leading-relaxed text-[#FAF9F6]/60">
             Crypto purchases are final — unlike credit cards, they can't be charged back.{" "}
-            <span className="text-gray-300 font-medium">Payram</span> does a{" "}
-            <span className="text-amber-300 font-medium">one-time ID check</span> to confirm it's you.
+            <span className="font-medium text-[#FAF9F6]">Payram</span> does a{" "}
+            <span className="font-medium text-[#DFBE7A]">one-time ID check</span> to confirm it's you.
           </p>
-          <ul className="mt-2 space-y-1">
-            {["Takes about 30 seconds", "Only on your first purchase", "Payram handles it — we never see your ID"].map((item) => (
-              <li key={item} className="flex items-start gap-1.5 text-[11px] text-gray-400">
-                <Check size={10} className="text-[#C8A45D] mt-0.5 shrink-0" />
+          <ul className="mt-3 space-y-1.5">
+            {[
+              "Takes about 30 seconds",
+              "Only on your first purchase",
+              "Payram handles it — we never see your ID",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2 text-[11px] text-[#FAF9F6]/60">
+                <Check size={11} className="mt-0.5 shrink-0 text-[#C8A45D]" />
                 {item}
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-[10px] text-gray-600">
+          <p className="mt-3 text-[10px] text-[#FAF9F6]/35">
             Same process used by Coinbase, Cash App, and every regulated crypto platform.
           </p>
         </div>
@@ -227,13 +162,10 @@ const PayramTooltip = memo(() => {
 });
 PayramTooltip.displayName = "PayramTooltip";
 
-// ─── Crypto Strip ─────────────────────────────────────────────────────────────
-// Memoised — same output for every card, no props.
-
 const CryptoStrip = memo(() => (
-  <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/[0.08] border border-amber-500/15 mt-1">
-    <Bitcoin size={11} className="text-amber-400 shrink-0" />
-    <p className="text-[10px] text-amber-300/80 leading-tight flex-1">
+  <div className="mt-5 flex items-center gap-2.5 border-t border-[#2B2823] pt-4">
+    <Bitcoin size={13} className="shrink-0 text-[#C8A45D]" />
+    <p className="flex-1 text-[11px] font-light leading-snug text-[#FAF9F6]/50">
       Pay via Payram. One-time ID check on first purchase — 30 sec, then you're set forever.
     </p>
     <PayramTooltip />
@@ -241,7 +173,15 @@ const CryptoStrip = memo(() => (
 ));
 CryptoStrip.displayName = "CryptoStrip";
 
-// ─── Product Card ─────────────────────────────────────────────────────────────
+// ─── Shared class strings ─────────────────────────────────────────────────────
+
+const overlayBtn =
+  "flex h-10 w-10 items-center justify-center rounded-full border border-[#FAF9F6]/15 bg-[#09090B]/70 text-[#FAF9F6] backdrop-blur-md transition-colors duration-300 hover:border-[#C8A45D] hover:text-[#DFBE7A] focus-visible:outline-none focus-visible:border-[#C8A45D]";
+
+const badgeBase =
+  "px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] backdrop-blur-md";
+
+// ─── Product card ─────────────────────────────────────────────────────────────
 
 const ProductCard = memo(
   ({ product, isEvent = false, priority = false, location, deviceInfo }: ProductCardProps) => {
@@ -249,21 +189,16 @@ const ProductCard = memo(
       isEvent && product?.ending_date ? formatTimeLeft(product.ending_date) : ""
     );
     const [quickViewOpen, setQuickViewOpen] = useState(false);
-    const [optionsOpen, setOptionsOpen]     = useState(false);
+    const [optionsOpen, setOptionsOpen] = useState(false);
 
     const router = useRouter();
     const { user } = useUser();
 
-    // ── Store selectors ────────────────────────────────────────────────────
-    // Actions are stable references (Zustand never re-creates them), so it's
-    // safe to select them individually without causing re-renders.
-    // Derived booleans (isWishlisted, isInCart) use stable primitive selectors
-    // defined outside the component so Zustand can cache the snapshot correctly.
-    const addToCart          = useStore((s: any) => s.addToCart);
-    const addToWishList      = useStore((s: any) => s.addToWishList);
+    const addToCart = useStore((s: any) => s.addToCart);
+    const addToWishList = useStore((s: any) => s.addToWishList);
     const removeFromWishList = useStore((s: any) => s.removeFromWishList);
 
-    const productId  = product.id;
+    const productId = product.id;
     const isWishlisted = useStore(
       useCallback((s: any) => s.wishlist.some((i: any) => i.id === productId), [productId])
     );
@@ -271,14 +206,12 @@ const ProductCard = memo(
       useCallback((s: any) => s.cart.some((i: any) => i.id === productId), [productId])
     );
 
-    // ── Shared countdown ticker ─────────────────────────────────────────────
     useEffect(() => {
       if (!isEvent || !product?.ending_date) return;
       const tick = () => setTimeLeft(formatTimeLeft(product.ending_date));
       return subscribeToTicker(tick);
     }, [isEvent, product?.ending_date]);
 
-    // ── Derived values ──────────────────────────────────────────────────────
     const isLowStock = product?.stock <= (product?.lowStock ?? 5);
 
     const avgRating: number = product?.reviews?.length
@@ -293,14 +226,8 @@ const ProductCard = memo(
           price: v.price,
           originalVariant: v,
         }))
-      : [
-          { label: "10mg 3ml",    value: "10mg-3ml",   price: product?.salePrice,        originalVariant: { value: "10mg", unit: "3ml", price: product?.salePrice } },
-          { label: "30mg 3ml",    value: "30mg-3ml",   price: product?.salePrice * 1.5,  originalVariant: { value: "30mg", unit: "3ml", price: product?.salePrice * 1.5 } },
-          { label: "60mg 3ml",    value: "60mg-3ml",   price: product?.salePrice * 2,    originalVariant: { value: "60mg", unit: "3ml", price: product?.salePrice * 2 } },
-          { label: "120mg 10ml",  value: "120mg-10ml", price: product?.salePrice * 3.5,  originalVariant: { value: "120mg", unit: "10ml", price: product?.salePrice * 3.5 } },
-        ];
+      : [];
 
-    // ── Stable callbacks ────────────────────────────────────────────────────
     const handleWishlistToggle = useCallback(() => {
       if (isWishlisted) {
         removeFromWishList(product.id, user, location, deviceInfo);
@@ -332,183 +259,168 @@ const ProductCard = memo(
       [product, user, location, deviceInfo, addToCart]
     );
 
-    const handleQuickView    = useCallback(() => setQuickViewOpen((v) => !v), []);
-    const handleOptionsOpen  = useCallback(() => setOptionsOpen(true),         []);
-    const handleOptionsClose = useCallback(() => setOptionsOpen(false),        []);
+    const handleQuickView = useCallback(() => setQuickViewOpen((v) => !v), []);
+    const handleOptionsOpen = useCallback(() => setOptionsOpen(true), []);
+    const handleOptionsClose = useCallback(() => setOptionsOpen(false), []);
 
-    // ───────────────────────────────────────────────────────────────────────
+    const imageUrl: string | undefined = product?.images?.[0]?.url;
+    const href = `/product/${product?.slug || ""}`;
 
     return (
       <>
-        <article className="group w-full bg-white/5 border border-white/10 rounded-xl overflow-hidden relative transition-all duration-300 hover:border-[#C8A45D]/30 hover:shadow-[0_8px_30px_rgb(0,0,0,0.5)]">
+        <article className="group relative w-full">
+          {/* ── Image frame ── */}
+          <div className="relative overflow-hidden border border-[#2B2823] bg-[#141417] transition-colors duration-500 group-hover:border-[#C8A45D]/40">
+            {/* Badges */}
+            <div className="absolute left-3 top-3 z-20 flex flex-col items-start gap-2">
+              {isEvent && (
+                <span className={`${badgeBase} bg-[#C8A45D] font-semibold text-[#09090B]`}>
+                  Special Offer
+                </span>
+              )}
+              {isLowStock && (
+                <span className={`${badgeBase} border border-[#C8A45D]/50 bg-[#09090B]/60 text-[#DFBE7A]`}>
+                  Limited Availability
+                </span>
+              )}
+              {product?.isFeatured && !isEvent && (
+                <span className={`${badgeBase} border border-[#FAF9F6]/20 bg-[#09090B]/60 text-[#FAF9F6]/80`}>
+                  Featured
+                </span>
+              )}
+            </div>
 
-          {/* ── Badges ── */}
-          <div className="absolute top-3 left-3 z-20 flex flex-col gap-2" aria-label="Product badges">
-            {isEvent && (
-              <span className="bg-[#C8A45D] text-[#09090B] text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider shadow-lg">
-                Special Offer
-              </span>
-            )}
-            {isLowStock && (
-              <span className="bg-amber-500/10 border border-amber-500/50 text-amber-500 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider backdrop-blur-md">
-                Limited Stock
-              </span>
-            )}
-            {product?.isFeatured && !isEvent && (
-              <span className="bg-blue-600/20 border border-blue-500/40 text-blue-400 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider backdrop-blur-md">
-                Featured
-              </span>
-            )}
-          </div>
+            {/* Overlay actions: hover-reveal on desktop, always visible on touch */}
+            <div className="absolute right-3 top-3 z-20 flex translate-x-3 flex-col gap-2 opacity-0 transition-all duration-300 group-focus-within:translate-x-0 group-focus-within:opacity-100 group-hover:translate-x-0 group-hover:opacity-100 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100">
+              <button
+                onClick={handleWishlistToggle}
+                className={overlayBtn}
+                aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+                aria-pressed={isWishlisted}
+              >
+                <Heart
+                  size={17}
+                  fill={isWishlisted ? "currentColor" : "transparent"}
+                  className={isWishlisted ? "text-[#C8A45D]" : ""}
+                />
+              </button>
+              <button onClick={handleQuickView} className={overlayBtn} aria-label="Quick view">
+                <Eye size={17} />
+              </button>
+            </div>
 
-          {/* ── Action icons (hover reveal) ── */}
-          <div
-            className="absolute z-20 flex flex-col gap-2 right-3 top-3 translate-x-10 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300"
-            aria-label="Product actions"
-          >
-            <button
-              onClick={handleWishlistToggle}
-              className="bg-black/60 backdrop-blur-md border border-white/10 rounded-full p-2 text-[#FAFAFA] hover:bg-[#C8A45D] transition-colors shadow-xl"
-              aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+            {/* Image: scale lives on the wrapper so it stays a GPU composite */}
+            <Link
+              href={href}
+              className="relative block aspect-[4/5] overflow-hidden"
+              tabIndex={-1}
+              aria-label={`View ${product?.name}`}
             >
-              <Heart
-                size={18}
-                fill={isWishlisted ? "currentColor" : "transparent"}
-                className={isWishlisted ? "text-red-500" : ""}
+              <div className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none">
+                {imageUrl ? (
+                  <Image
+                    src={imageUrl}
+                    alt={product?.name || "Product image"}
+                    fill
+                    sizes="(max-width: 640px) 82vw, (max-width: 1024px) 46vw, 31vw"
+                    className="object-cover"
+                    priority={priority}
+                    fetchPriority={priority ? "high" : "auto"}
+                    decoding="async"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center">
+                    <Gem size={28} className="text-[#C8A45D]/40" />
+                  </div>
+                )}
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/40 via-transparent to-transparent"
               />
-            </button>
-
-            <button
-              onClick={handleQuickView}
-              className="bg-black/60 backdrop-blur-md border border-white/10 rounded-full p-2 text-[#FAFAFA] hover:bg-[#C8A45D] transition-colors shadow-xl"
-              aria-label="Quick view"
-            >
-              <Eye size={18} />
-            </button>
-
-            <button
-              onClick={handleAddToCart}
-              disabled={isInCart}
-              className={`backdrop-blur-md border border-white/10 rounded-full p-2 transition-colors shadow-xl ${
-                isInCart
-                  ? "bg-emerald-700/60 text-[#DFBE7A] cursor-not-allowed"
-                  : "bg-black/60 text-[#FAFAFA] hover:bg-[#C8A45D]"
-              }`}
-              aria-label={isInCart ? "Already in cart" : "Add to cart"}
-            >
-              <ShoppingBag size={18} />
-            </button>
+            </Link>
           </div>
 
-          {/* ── Product image ── */}
-          <Link
-            href={`/product/${product?.slug || ""}`}
-            className="block relative aspect-square overflow-hidden bg-[#121214]"
-            tabIndex={-1}
-            aria-label={`View ${product?.name}`}
-          >
-            {/*
-              Wrapper div handles the scale transform — NOT the Next.js Image.
-              Scaling a `fill` image triggers reflow; scaling its wrapper is
-              a pure GPU composite operation (no layout recalc).
-            */}
-            <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.08] group-hover:[will-change:transform]" >
-  <Image
-    src={product?.images?.[0]?.url || ""}
-    alt={product?.name || "Product image"}
-    fill
-    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-    // REMOVED opacity-90 for the LCP candidate to stop the timer faster
-    className="object-cover" 
-    priority={priority}
-    // ADDED: Explicit 2026 priority hints
-    fetchPriority={priority ? "high" : "auto"} 
-    // ADDED: Decoding hint to unblock the main thread
-    decoding="async"
-    // Next.js handles loading="eager" automatically with priority={true}
-  />
-</div>
-          </Link>
-
-          {/* ── Card content ── */}
-          <div className="p-4 space-y-2">
-            <p className="text-[#C8A45D] text-[11px] uppercase font-bold tracking-widest">
+          {/* ── Details ── */}
+          <div className="pt-6">
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#C8A45D]">
               {product?.category?.title ?? "Uncategorized"}
             </p>
 
-            <Link href={`/product/${product?.slug || ""}`}>
-              <h3 className="text-sm font-medium text-gray-100 line-clamp-1 group-hover:text-[#DFBE7A] transition-colors">
+            <h3 className="mt-3 font-serif text-xl font-normal leading-snug tracking-tight text-[#FAF9F6]">
+              <Link
+                href={href}
+                className="line-clamp-2 transition-colors duration-300 hover:text-[#DFBE7A] focus-visible:text-[#DFBE7A] focus-visible:outline-none"
+              >
                 {product?.name}
-              </h3>
-            </Link>
+              </Link>
+            </h3>
 
-            {/* Static SVG stars — no JS loop */}
-            <div className="opacity-80">
+            <div className="mt-3 flex items-center justify-between gap-4">
               <StarRow rating={avgRating} />
-            </div>
-
-            {/* Price + add-to-cart */}
-            <div className="flex justify-between items-end pt-2 border-t border-white/5">
-              <div className="flex flex-col">
-                <span className="text-xs text-[#FAFAFA] line-through">
-                  ${product?.price?.toFixed(2)}
-                </span>
-                <span className="text-lg font-bold text-[#FAFAFA]">
+              <p className="flex items-baseline gap-3">
+                {product?.price > product?.salePrice && (
+                  <span className="text-xs text-[#FAF9F6]/40 line-through">
+                    ${product?.price?.toFixed(2)}
+                  </span>
+                )}
+                <span className="font-serif text-lg text-[#FAF9F6]">
                   ${product?.salePrice?.toFixed(2)}
                 </span>
-              </div>
-
-              <button
-                onClick={handleAddToCart}
-                disabled={isInCart}
-                aria-label={isInCart ? "Already in cart" : "Add to cart"}
-                className={`flex items-center gap-2 px-5 py-3 rounded-lg text-base font-bold transition-all ${
-                  isInCart
-                    ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                    : "bg-[#C8A45D] text-[#09090B] hover:bg-[#C8A45D] active:scale-95 shadow-lg shadow-[#C8A45D]/20"
-                }`}
-              >
-                <ShoppingBag size={22} />
-                {isInCart ? "In Cart" : "Add"}
-              </button>
+              </p>
             </div>
 
-            {/* Variant selector — only rendered if product has variants */}
-            {product?.variants?.length > 0 && (
-              <button
-                onClick={handleOptionsOpen}
-                className="w-full mt-1 py-2 rounded-lg border border-[#C8A45D]/30 bg-[#C8A45D]/10 text-[#DFBE7A] text-xs font-bold uppercase tracking-wider hover:bg-[#C8A45D]/20 transition-colors"
-              >
-                Select option
-              </button>
-            )}
-
-            {/* Event countdown */}
             {isEvent && timeLeft && (
-              <div className="mt-2 flex items-center gap-2 py-1.5 px-2 bg-[#C8A45D]/10 rounded-md border border-[#C8A45D]/20">
-                <Clock size={12} className="text-[#C8A45D] animate-pulse" />
-                <span className="text-[10px] font-mono text-[#DFBE7A] uppercase tracking-tighter">
+              <div className="mt-4 flex items-center gap-2 border border-[#C8A45D]/25 px-3 py-2">
+                <Clock size={12} className="text-[#C8A45D]" />
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#DFBE7A]">
                   {timeLeft} remaining
                 </span>
               </div>
             )}
 
-            <CryptoStrip />
+            {/* Actions */}
+            <div className="mt-6 space-y-3">
+              <button
+                onClick={handleAddToCart}
+                disabled={isInCart}
+                aria-label={isInCart ? "Already in cart" : "Add to cart"}
+                className={`w-full rounded-none border px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A45D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B] sm:rounded-sm ${
+                  isInCart
+                    ? "cursor-not-allowed border-[#2B2823] text-[#FAF9F6]/40"
+                    : "border-[#C8A45D] text-[#C8A45D] hover:bg-[#C8A45D] hover:text-[#09090B]"
+                }`}
+              >
+                {isInCart ? "In Your Bag" : "Add to Cart"}
+              </button>
 
-            <button
-              onClick={() => router.push("/cart")}
-              className="w-full mt-2 py-2 sm:py-3 rounded-lg bg-[#C8A45D] text-[#09090B] hover:bg-[#C8A45D] active:scale-95 shadow-lg shadow-[#C8A45D]/20 text-xs sm:text-sm font-bold transition-all"
-            >
-              Proceed to checkout
-            </button>
+              {product?.variants?.length > 0 && (
+                <button
+                  onClick={handleOptionsOpen}
+                  className="w-full border border-[#2B2823] px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#FAF9F6]/85 transition-colors duration-300 hover:border-[#C8A45D] hover:text-[#DFBE7A] focus-visible:outline-none focus-visible:border-[#C8A45D] sm:rounded-sm"
+                >
+                  Select option
+                </button>
+              )}
+
+              <button
+                onClick={() => router.push("/cart")}
+                className="w-full pt-1 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-[#FAF9F6]/60 transition-colors duration-300 hover:text-[#DFBE7A] focus-visible:outline-none focus-visible:text-[#DFBE7A]"
+              >
+                Proceed to checkout &rarr;
+              </button>
+            </div>
+
+            <CryptoStrip />
           </div>
 
           {quickViewOpen && (
-            <ProductDetailsCard data={product} setOpen={setQuickViewOpen} />
+            <Suspense fallback={null}>
+              <ProductDetailsCard data={product} setOpen={setQuickViewOpen} />
+            </Suspense>
           )}
         </article>
 
-        {/* Lazy-loaded modal — JS bundle not parsed until first open */}
         {optionsOpen && (
           <Suspense fallback={null}>
             <OptionsModal
@@ -522,13 +434,12 @@ const ProductCard = memo(
       </>
     );
   },
-  // Custom equality — only re-render if product data, cart, or wishlist status changed
   (prev, next) =>
-    prev.product.id        === next.product.id &&
-    prev.product.stock     === next.product.stock &&
+    prev.product.id === next.product.id &&
+    prev.product.stock === next.product.stock &&
     prev.product.salePrice === next.product.salePrice &&
-    prev.isEvent           === next.isEvent &&
-    prev.priority          === next.priority
+    prev.isEvent === next.isEvent &&
+    prev.priority === next.priority
 );
 
 ProductCard.displayName = "ProductCard";

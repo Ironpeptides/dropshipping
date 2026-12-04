@@ -167,15 +167,6 @@ body {
   100% { transform: translateX(-50%); }
 }
 
-.animate-marquee {
-  /* Slowed down significantly for a more "luxury" feel */
-  animation: marquee 10s linear infinite;
-}
-
-/* Maintain smooth motion without stutter */
-.animate-marquee {
-  will-change: transform;
-}
 
 
 
@@ -285,4 +276,111 @@ body {
 
 .duration-700 {
   animation-duration: 700ms;
+}
+
+/* ==========================================================================
+   
+
+   Zero JavaScript. Uses CSS scroll-driven animations (animation-timeline).
+   Progressive enhancement: browsers without support (e.g. Firefox today)
+   simply show everything statically — nothing is ever hidden, so there is no
+   CLS, no SEO risk and no layout-blocking JS. prefers-reduced-motion is
+   respected everywhere.
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  /* leaves room for the sticky announcement bar + header when jumping to #anchors */
+  scroll-padding-top: 7.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Thin gold scrollbar for the horizontal "Latest Arrivals" rail */
+.sf-rail {
+  scrollbar-width: thin;
+  scrollbar-color: #c8a45d #141417;
+}
+.sf-rail::-webkit-scrollbar {
+  height: 3px;
+}
+.sf-rail::-webkit-scrollbar-track {
+  background: #141417;
+}
+.sf-rail::-webkit-scrollbar-thumb {
+  background: #c8a45d;
+}
+
+@keyframes sf-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sf-reveal-x {
+  from {
+    opacity: 0;
+    transform: translate3d(48px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Cinematic zoom: eases in as the image enters, settles, then drifts out */
+@keyframes sf-zoom {
+  0% {
+    transform: scale(1.18);
+  }
+  50% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+/* Slow vertical parallax for large editorial type */
+@keyframes sf-drift {
+  from {
+    transform: translate3d(0, 60px, 0);
+  }
+  to {
+    transform: translate3d(0, -60px, 0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sf-reveal {
+      animation: sf-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .sf-reveal-x {
+      animation: sf-reveal-x linear both;
+      animation-timeline: view(inline);
+      animation-range: entry 0% entry 60%;
+    }
+    .sf-zoom {
+      animation: sf-zoom linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .sf-drift {
+      animation: sf-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
 }

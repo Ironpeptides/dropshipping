@@ -1,5 +1,5 @@
 // app/page.tsx
-// NO "use client" - this is now a server component
+// NO "use client" - this is a server component
 
 import Hero from "@/components/hero";
 import TrustBar from "@/components/frontend/trust-bar";
@@ -11,41 +11,43 @@ import {
 } from "@/actions/products";
 import ProductsSection from "@/components/home/productsSection";
 import CryptoBanner from "@/components/home/cryptoBanner";
-import ShippingNotice from "@/components/home/shippingNotice";
-import { Review } from "@/types/types";
-import { ReviewsMarquee } from "@/components/home/reviews-marquee";
+import FeaturedShowcase from "@/components/home/featured-showcase";
+import CategoryTiles from "@/components/home/category-tiles";
 import type { Metadata } from "next";
 
-
-
-
+// Kept exactly as in the previous file. Change here if the production domain differs.
+const SITE_URL = "https://Sashifit.com";
 
 export const metadata: Metadata = {
-  title: "Sashifit | Premium Research Peptides & Lab-Grade Compounds",
-  description: "Buy research-grade peptides with 99.6% purity. ISO-certified lab, third-party tested, USA-made. BPC-157, TB-500, NAD+, GHK-Cu & more. Strictly for laboratory research.",
+  title: "Sashifits | Authenticated Luxury Watches, Designer Bags & Couture",
+  description:
+    "Shop authenticated luxury watches, designer bags and runway apparel. Every piece is inspected in-house, delivered with full provenance and insured worldwide shipping.",
   openGraph: {
-    title: "Sashifit | Premium Research Peptides",
-    description: "Research-grade peptides with full analytical documentation. ISO-certified, third-party tested.",
-    url: "https://Sashifit.com",
-    siteName: "Sashifit",
-    images: [{ url: "https://Sashifit.com/og-image.jpg", width: 1200, height: 630 }],
+    title: "Sashifits | Authenticated Luxury Watches, Bags & Couture",
+    description:
+      "Investment-grade timepieces, rare leather goods and runway pieces, authenticated in-house with full provenance.",
+    url: SITE_URL,
+    siteName: "Sashifits",
+    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630 }],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sashifit | Premium Research Peptides",
-    description: "Research-grade peptides with 99.6% purity. ISO-certified lab.",
-    images: ["https://Sashifit.com/og-image.jpg"],
+    title: "Sashifits | Authenticated Luxury Watches, Bags & Couture",
+    description:
+      "Authenticated luxury with full provenance and insured worldwide shipping.",
+    images: [`${SITE_URL}/og-image.jpg`],
   },
   alternates: {
-    canonical: "https://Sashifit.com",
+    canonical: SITE_URL,
   },
   robots: {
     index: true,
     follow: true,
   },
 };
+
 // Data fetches on the server — no loading skeleton, no useEffect
 export default async function Page({ searchParams }: { searchParams?: any }) {
   const orgId = undefined;
@@ -66,69 +68,58 @@ export default async function Page({ searchParams }: { searchParams?: any }) {
   }));
 
   const latestProducts = [...products]
-    .sort((a: any, b: any) => 
-      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    .sort(
+      (a: any, b: any) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     )
     .slice(0, 8);
 
-    // Static data for reviews
+  // Five pieces for the scroll showcase: featured first, then newest, no duplicates.
+  const showcaseProducts = [
+    ...products.filter((p: any) => p.isFeatured),
+    ...latestProducts,
+  ]
+    .filter(
+      (p: any, i: number, arr: any[]) =>
+        arr.findIndex((x: any) => x.id === p.id) === i
+    )
+    .slice(0, 5);
 
-    // inside your Page component (server component)
-const reviews: Review[] = [
-  {
-    id: "1",
-    name: "Marie",
-    handle: "marie_js",
-    platform: "twitter",
-    text: "Just received my order. Packaging was 🔥 and the product exceeded expectations. Definitely buying again!",
-    likes: 24,
-    retweets: 5,
-    replies: 2,
-    avatarUrl: "https://lh6ptlb953.ufs.sh/f/otE6z0gvCqP3zT4I6pMqYhfyDWqS9PAe15nrBlxHbwVtEUdg",
-    date: "2h ago",
-  },
-  {
-    id: "2",
-    name: "Jose",
-    platform: "facebook",
-    text: "Best customer service ever! Will order again.",
-    likes: 142,
-    comments: 8,
-    shares: 3,
-    avatarUrl: "https://lh6ptlb953.ufs.sh/f/otE6z0gvCqP3UOwEMbFLOryNz0fkKC81E45URpsHneVZmIqg",
-    date: "Yesterday at 6:32 PM",
-  },
-  {
-    id: "3",
-    name: "Ani",
-    platform: "google",
-    rating: 5,
-    text: "Absolutely love the quality and fast shipping! Highly recommended.Sashifit to the world!",
-    avatarUrl: "https://lh6ptlb953.ufs.sh/f/otE6z0gvCqP3W23ZsXCa1dQmJEszHpX36hT2qUxDFiuAVrLG",
-    date: "2 weeks ago",
-  },
-];
+  // Structured data: helps search engines understand the product listing.
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: latestProducts.map((p: any, i: number) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${SITE_URL}/product/${p.slug}`,
+      name: p.name,
+      ...(p.images?.[0]?.url ? { image: p.images[0].url } : {}),
+    })),
+  };
 
   return (
-    <main className="min-h-screen ">
-      <Hero />
-      <CryptoBanner />
-      {/* <ShippingNotice /> */}
-      
-      <TrustBar />
-      {/* Reviews Section */}
-      <section className="py-12">
-        <h2 className="text-2xl font-bold text-center mb-8">
-          What people are saying
-        </h2>
-        <ReviewsMarquee reviews={reviews} />
-      </section>
-      <ProductsSection 
-        products={products} 
-        latestProducts={latestProducts} 
+    <main className="min-h-screen bg-[#09090B] text-[#FAF9F6]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(itemListJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
 
-      
+      <Hero />
+
+      {/* Immediately after the hero: where do you want to begin? */}
+      <CategoryTiles categories={categoriesData} />
+
+      {/* Replaces the reviews marquee */}
+      <FeaturedShowcase products={showcaseProducts} />
+
+      <ProductsSection products={products} latestProducts={latestProducts} />
+
+      {/* Reassurance + payment offer, near the point of decision */}
+      <CryptoBanner />
+      <TrustBar />
     </main>
   );
 }

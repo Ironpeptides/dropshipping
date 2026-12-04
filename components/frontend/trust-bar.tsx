@@ -1,63 +1,51 @@
-"use client";
 
 import { Truck, ShieldCheck, Lock, Headset } from "lucide-react";
 
 const trustItems = [
   {
     icon: Truck,
-    title: "FREE SHIPPING",
-    subtitle: "On Orders $200+",
+    title: "Insured Shipping",
+    subtitle: "Complimentary worldwide on orders $500+",
   },
   {
     icon: ShieldCheck,
-    title: "100% AUTHENTICATED",
-    subtitle: "In-House Horology & Leather Specialists",
+    title: "100% Authenticated",
+    subtitle: "In-house horology & leather specialists",
   },
   {
     icon: Lock,
-    title: "SECURE PAYMENT",
-    subtitle: "SSL Encrypted Checkout",
+    title: "Secure Payment",
+    subtitle: "SSL-encrypted checkout",
   },
   {
     icon: Headset,
-    title: "24/7 SUPPORT",
-    subtitle: "Private Client Concierge",
+    title: "Private Concierge",
+    subtitle: "Available 24/7",
   },
 ];
 
 export default function TrustBar() {
   return (
-    <section className="w-full mt-5 bg-[#0f0f12] border-y border-white/5">
-      <div className="max-w-7xl mx-auto px-6 py-8 md:py-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4">
-          {trustItems.map((item, index) => (
-            <div 
-              key={index} 
-              className="flex items-center gap-4 lg:justify-center group transition-all"
-            >
-              {/* Icon Container */}
-              <div className="flex-shrink-0 p-3 rounded-xl bg-[#C8A45D]/5 border border-[#C8A45D]/10 group-hover:border-[#C8A45D]/40 transition-colors">
-                <item.icon className="h-6 w-6 text-[#C8A45D]" strokeWidth={1.5} />
-              </div>
-
-              {/* Text Content */}
-              <div className="flex flex-col">
-                <h4 className="text-sm font-bold text-[#09090B] tracking-wider">
-                  {item.title}
-                </h4>
-                <p className="text-xs text-gray-500 font-medium">
-                  {item.subtitle}
-                </p>
-              </div>
-              
-              {/* Vertical Divider for Desktop (Optional) */}
-              {index !== trustItems.length - 1 && (
-                <div className="hidden lg:block h-8 w-px bg-white/5 ml-auto" />
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
+    <section
+      aria-label="Our assurances"
+      className="w-full border-y border-[#2B2823] bg-[#09090B]"
+    >
+      <ul className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-[#2B2823] px-6 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:px-8">
+        {trustItems.map(({ icon: Icon, title, subtitle }) => (
+          <li
+            key={title}
+            className="flex flex-col items-center px-6 py-10 text-center sm:py-12 lg:py-14"
+          >
+            <Icon className="h-6 w-6 text-[#C8A45D]" strokeWidth={1.25} aria-hidden="true" />
+            <h3 className="mt-5 text-xs font-medium uppercase tracking-[0.24em] text-[#FAF9F6]">
+              {title}
+            </h3>
+            <p className="mt-2 max-w-[16rem] text-sm font-light leading-relaxed text-[#FAF9F6]/55">
+              {subtitle}
+            </p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
