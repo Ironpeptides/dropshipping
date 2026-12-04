@@ -113,7 +113,7 @@ const reviews: Review[] = [
     <main className="min-h-screen ">
       <Hero />
       <CryptoBanner />
-      <ShippingNotice />
+      {/* <ShippingNotice /> */}
       
       <TrustBar />
       {/* Reviews Section */}

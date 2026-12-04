@@ -2,7 +2,7 @@ import { searchProducts, getFilterOptions } from "@/actions/products";
 import { ProductsClient, type Filters, type SortBy } from "./productsClient";
 import type { Metadata } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://Sashifit.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sashifit.com";
 const SITE_NAME = "Sashifit";
 const VALID_SORTS = new Set<string>(["newest", "rating", "price_asc", "price_desc", "popular"]);
 

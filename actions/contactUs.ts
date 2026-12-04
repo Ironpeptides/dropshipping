@@ -57,16 +57,16 @@ export async function sendForm(prevState: FormState, formData: FormData): Promis
   const { name, email, institution, subject, message, inquiryType } = parse.data;
 
   try {
-    let recipientEmail = "jactivations@gmail.com"  //"research@[sitename].com";
+    let recipientEmail = "haelopeptides@gmail.com"  //"research@[sitename].com";
     
     if (inquiryType === "bulk" || inquiryType === "institutional") {
-      recipientEmail =   "jactivations@gmail.com" //"institutional@[sitename].com";
+      recipientEmail =   "haelopeptides@gmail.com" //"institutional@[sitename].com";
     } else if (inquiryType === "compliance") {
-      recipientEmail =   "jactivations@gmail.com"//"compliance@[sitename].com";
+      recipientEmail =   "haelopeptides@gmail.com"//"compliance@[sitename].com";
     }
 
     const { error } = await resend.emails.send({
-      from: `Sashifit <support@haelo.fit>`,
+      from: `Sashifit <support@sashifit.com>`,
       to: recipientEmail,
       replyTo: email,
       subject: `[${inquiryType.toUpperCase()}] ${subject}`,

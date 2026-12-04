@@ -116,10 +116,10 @@ export default function RefundPolicyPage() {
                 Contact us within <strong className="text-[#09090B]">48 hours</strong>{" "}
                 of the carrier’s confirmed delivery timestamp at{" "}
                 <a
-                  href="mailto:support@haelo.fit"
+                  href="mailto:support@sashifit.com"
                   className="text-gray-400 underline hover:text-[#09090B] transition-colors"
                 >
-                  support@haelo.fit
+                  support@sashifit.com
                 </a>
                 .
               </li>
@@ -206,10 +206,10 @@ export default function RefundPolicyPage() {
             <p>
               For any questions or concerns, contact us at{" "}
               <a
-                href="mailto:support@haelo.fit"
+                href="mailto:support@sashifit.com"
                 className="underline hover:text-gray-300 transition-colors"
               >
-                support@haelo.fit
+                support@sashifit.com
               </a>
               .
             </p>

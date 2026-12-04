@@ -36,7 +36,7 @@ const complianceItems = [
 ];
 
 const contactItems = [
-  { label: "support@haelo.fit", href: "mailto:support@haelo.fit" },
+  { label: "support@sashifit.com", href: "mailto:support@sashifit.com" },
   { label: "Concierge Chat (Mon–Fri, 9–5 EST)", href: "/contact" },
 ];
 
@@ -100,7 +100,7 @@ export default function Footer() {
               aria-label="Sashifit home"
               className="font-serif text-2xl uppercase leading-none tracking-[0.18em] text-[#FAF9F6]"
             >
-              Sashi<span className="text-[#C8A45D]">fits</span>
+              Sashi<span className="text-[#C8A45D]">fit</span>
             </Link>
 
             <p className="mb-6 mt-5 max-w-xs text-sm font-light leading-relaxed text-[#FAF9F6]/60">

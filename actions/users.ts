@@ -190,7 +190,7 @@ export async function createUser(data: UserProps, orgData: OrgData) {
     const verificationCode = transactionResult.user.token ?? "";
 
     const { data: emailData, error: emailError } = await resend.emails.send({
-      from: `Sashifit <support@haelo.fit>`,
+      from: `Sashifit <support@sashifit.com>`,
       to: email,
       subject: "Verify your Account",
       react: VerifyEmail({ verificationCode }),
@@ -494,7 +494,7 @@ export async function sendResetLink(email: string) {
 
     const resetPasswordLink = `${baseUrl}/reset-password?token=${token}&&email=${email}`;
     const { data, error } = await resend.emails.send({
-      from: "Sashifit <support@haelo.fit>",
+      from: "Sashifit <support@sashifit.com>",
       to: email,
       subject: "Reset Password Request",
       react: ResetPasswordEmail({ userFirstname, resetPasswordLink }),
@@ -776,7 +776,7 @@ export async function sendInvite(data: InviteData) {
       const inviteLink = `${baseUrl}/user-invite/${orgId}?roleId=${roleId}&&email=${email}&&orgName=${orgName}`
       
       const { data, error } = await resend.emails.send({
-      from:  `Sashifit <support@haelo.fit>`, 
+      from:  `Sashifit <support@sashifit.com>`, 
       to: email,
       subject: `Welcome to Sashifit - ${roleName} Role Invitation`,
       react: InvitationEmail({ orgName,roleName,inviteLink, userFirstname, invitedBy }),
