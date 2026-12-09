@@ -772,7 +772,7 @@ export default function SiteHeader({
       {/* ── Floating bottom navigation (mobile / tablet only) ──
           Sibling of <header> on purpose: the header's backdrop-filter would
           otherwise become the containing block for position: fixed. */}
-      <nav
+      {/* <nav
         aria-label="Quick navigation"
         className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#2B2823] bg-[#09090B]/95 backdrop-blur-md transition-transform duration-300 lg:hidden ${
           searchActive ? "translate-y-full" : "translate-y-0"
@@ -812,7 +812,8 @@ export default function SiteHeader({
             );
           })}
         </ul>
-      </nav>
+      </nav> */}
+      <FloatingNav bottomItems={bottomItems} searchActive={searchActive} />
     </>
   );
 }
