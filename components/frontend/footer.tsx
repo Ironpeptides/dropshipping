@@ -83,7 +83,7 @@ export default function Footer() {
               Speak to a Concierge
             </Link>
             <Link
-              href="/"
+              href="/products"
               className="rounded-none bg-[#C8A45D] px-7 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.16em] text-[#09090B] transition-colors duration-300 hover:bg-[#DFBE7A] sm:rounded-sm"
             >
               Browse the Collection

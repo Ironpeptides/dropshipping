@@ -28,6 +28,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#09090B",
   width: "device-width",
+  viewportFit: "cover",
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
@@ -37,9 +38,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning className={rethink.variable}>
       <head>
-        <link rel="preload" as="image" href="/images/hero-poster.webp" fetchPriority="high" />
+        <link rel="preload" as="image" href="/images/hero-poster.jpg" fetchPriority="high" />
       </head>
-      <body className="antialiased font-sans"> 
+      <body className="antialiased font-sans pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0"> 
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('theme');document.documentElement.classList.add(t==='light'?'light':'dark')}catch(e){}})()`,

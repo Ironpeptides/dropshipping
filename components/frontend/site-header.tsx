@@ -1,22 +1,44 @@
 "use client";
 
+/**
+ * SiteHeader.tsx — Sashifit conversion-focused luxury header
+ *
+ * Desktop (lg+)
+ *   Row 1 (static announcement bar, scrolls away)
+ *   Row 2 (sticky):  Wordmark · Menu (hamburger) · FULL-WIDTH SEARCH · Login · Register · Bag
+ *   Row 3 (sticky):  a few key links (categories + All Pieces + Authentication).
+ *                    Hovering/focusing a category opens a photo preview panel.
+ *
+ * Mobile / tablet (< lg)
+ *   Header:  hamburger · centered wordmark · concierge icon, with a full-width
+ *            search bar beneath (always visible, never hidden behind an icon).
+ *   Bottom:  floating tab bar — Home · Shop · Search · Bag · Account
+ *            (thumb zone, 64px targets, safe-area aware, hides while searching).
+ *
+ * Props
+ *   session     next-auth session (unchanged)
+ *   categories  optional [{ id, title, slug, imageUrl, description }] — pass your
+ *               real categories from layout.tsx so the previews use real photos.
+ *               Falls back to Watches / Bags / Apparel without images.
+ *
+ * Preserved from the previous version: search + quick results, cart badge,
+ * session avatar/dashboard link, login/register links, crypto modal trigger.
+ */
+
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Session } from "next-auth";
 import {
-  Menu, Search, ShoppingBag, X, Loader2, Watch, Shirt, Gem,
+  Menu, Search, ShoppingBag, Loader2, Gem, Home, Store, User,
   ShieldCheck, Gavel, Truck, ReceiptText, Info, Mail, Phone, Bitcoin,
+  ChevronRight, BookOpen,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
-  NavigationMenu, NavigationMenuContent, NavigationMenuItem,
-  NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
-import {
-  Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger,
+  Sheet, SheetContent, SheetHeader, SheetTitle,
 } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { getInitials } from "@/lib/generateInitials";
@@ -26,59 +48,48 @@ import { CryptoBuyModal } from "@/components/frontend/cryptoBuyModal";
 
 /* -------------------------------------------------------------------------- */
 /*  Design tokens (Sashifit dark luxury)                                      */
-/*  obsidian #09090B · onyx #141417 · hairline #2B2823 · ivory #FAF9F6         */
+/*  obsidian #09090B · onyx #141417 · hairline #2B2823 · ivory #FAFAFA         */
 /*  champagne #C8A45D · luminous gold #DFBE7A                                  */
 /* -------------------------------------------------------------------------- */
 
-const navLinkClass =
-  "text-xs uppercase tracking-[0.16em] font-medium text-[#FAFAFA] hover:text-[#DFBE7A] transition-colors";
+export type NavCategory = {
+  id?: string;
+  title?: string;
+  slug?: string;
+  description?: string;
+  imageUrl?: string;
+};
 
-const navTriggerClass =
-  "h-9 px-3 py-2 bg-transparent hover:bg-transparent focus:bg-transparent " +
-  "data-[state=open]:bg-transparent data-[active]:bg-transparent " +
-  "hover:text-[#DFBE7A] focus:text-[#DFBE7A] data-[state=open]:text-[#DFBE7A] " +
-  navLinkClass;
+// Fallback when no categories prop is passed (no images → quiet placeholder).
+const fallbackCategories: NavCategory[] = [
+  { id: "watches", title: "Watches", slug: "watches", description: "Swiss and independent horology, authenticated in-house." },
+  { id: "bags", title: "Bags", slug: "bags", description: "Designer handbags and travel pieces with full provenance." },
+  { id: "apparel", title: "Apparel", slug: "apparel", description: "Runway and ready-to-wear from the world's leading houses." },
+];
 
-const dropdownPanelClass =
-  "bg-[#09090B] border border-[#2B2823] rounded-md shadow-2xl shadow-black/60";
+// NOTE: /authentication is an assumed route — point it at your real page.
+const authenticationLinks = [
+  { icon: ShieldCheck, title: "Our Authentication", href: "/authentication" },
+  { icon: Truck, title: "Shipping & Insurance", href: "/legal/shipping-policy" },
+  { icon: ReceiptText, title: "Returns & Refunds", href: "/legal/refund-policy" },
+  { icon: Gavel, title: "Terms of Service", href: "/legal/terms-of-service" },
+];
 
-const dropdownItemClass =
-  "group flex items-start gap-3 p-3 rounded-md transition-colors hover:bg-[#C8A45D]/10";
+const conciergeLinks = [
+  { icon: Info, title: "About Us", href: "/about-us" },
+  { icon: Mail, title: "Contact", href: "/contact" },
+  { icon: Phone, title: "Client Support", href: "/contact" },
+];
+
+const catHref = (c: NavCategory) => `/products?category=${c.slug}`;
 
 const primaryBtnClass =
   "bg-[#C8A45D] text-[#09090B] hover:bg-[#DFBE7A] font-semibold uppercase tracking-[0.12em] text-xs";
-
 const outlineBtnClass =
   "border border-[#2B2823] bg-transparent text-[#FAFAFA] hover:bg-transparent hover:border-[#C8A45D] hover:text-[#FAFAFA] uppercase tracking-[0.12em] text-xs";
 
 /* -------------------------------------------------------------------------- */
-/*  Navigation data                                                            */
-/*  NOTE: category query params and /authentication are assumptions — point    */
-/*  them at your real routes.                                                  */
-/* -------------------------------------------------------------------------- */
-
-const collectionLinks = [
-  { icon: Watch,       title: "Watches",      description: "Swiss and independent horology", href: "/products?category=watches" },
-  { icon: ShoppingBag, title: "Bags",         description: "Designer handbags and travel",   href: "/products?category=bags" },
-  { icon: Shirt,       title: "Apparel",      description: "Runway and ready-to-wear",       href: "/products?category=apparel" },
-  { icon: Gem,         title: "All Pieces",   description: "Browse the full catalog",        href: "/products" },
-];
-
-const authenticationLinks = [
-  { icon: ShieldCheck, title: "Our Authentication", description: "How every piece is verified",   href: "/authentication" },
-  { icon: Truck,       title: "Shipping & Insurance", description: "Insured worldwide delivery",  href: "/legal/shipping-policy" },
-  { icon: ReceiptText, title: "Returns & Refunds",  description: "Our return conditions",         href: "/legal/refund-policy" },
-  { icon: Gavel,       title: "Terms of Service",   description: "Terms of purchase",             href: "/legal/terms-of-service" },
-];
-
-const conciergeLinks = [
-  { icon: Info,  title: "About Us",       description: "The house and its standards",   href: "/about-us" },
-  { icon: Mail,  title: "Contact",        description: "Write to our concierge team",   href: "/contact" },
-  { icon: Phone, title: "Client Support", description: "Orders, delivery and care",     href: "/contact" },
-];
-
-/* -------------------------------------------------------------------------- */
-/*  Helpers                                                                    */
+/*  Small pieces                                                               */
 /* -------------------------------------------------------------------------- */
 
 function useDebounce<T>(value: T, delay: number): T {
@@ -119,442 +130,32 @@ function AnnouncementBar() {
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Component                                                                  */
-/* -------------------------------------------------------------------------- */
-
-export default function SiteHeader({ session }: { session: Session | null }) {
-  const router = useRouter();
-  const [open, setOpen] = React.useState(false);
-  const [searchOpen, setSearchOpen] = React.useState(false);
-  const [query, setQuery] = React.useState("");
-  const [results, setResults] = React.useState<any[]>([]);
-  const [searching, setSearching] = React.useState(false);
-  const [dropdownOpen, setDropdownOpen] = React.useState(false);
-  const searchRef = React.useRef<HTMLDivElement>(null);
-  const inputRef = React.useRef<HTMLInputElement>(null);
-  const cart = useStore((state: any) => state.cart || []);
-  const [cryptoModalOpen, setCryptoModalOpen] = React.useState(false);
-  const debouncedQuery = useDebounce(query, 350);
-
-  // Instant dropdown search
-  React.useEffect(() => {
-    if (!debouncedQuery.trim() || debouncedQuery.length < 2) {
-      setResults([]);
-      setDropdownOpen(false);
-      return;
-    }
-    let cancelled = false;
-    setSearching(true);
-    quickSearchProducts(debouncedQuery)
-      .then((data) => {
-        if (cancelled) return;
-        setResults(data);
-        setDropdownOpen(true);
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setResults([]);
-      })
-      .finally(() => {
-        if (!cancelled) setSearching(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [debouncedQuery]);
-
-  // Close dropdown on outside click
-  React.useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
-
-  // Focus input when search opens
-  React.useEffect(() => {
-    if (searchOpen) setTimeout(() => inputRef.current?.focus(), 50);
-  }, [searchOpen]);
-
-  const handleSearch = (e?: React.FormEvent) => {
-    e?.preventDefault();
-    if (!query.trim()) return;
-    setDropdownOpen(false);
-    setSearchOpen(false);
-    router.push(`/products?q=${encodeURIComponent(query.trim())}`);
-    setQuery("");
-  };
-
-  const handleResultClick = (slug: string) => {
-    setDropdownOpen(false);
-    setSearchOpen(false);
-    setQuery("");
-    router.push(`/product/${slug}`);
-  };
-
-  const closeSearch = () => {
-    setSearchOpen(false);
-    setQuery("");
-    setDropdownOpen(false);
-  };
-
-  const renderMenuGrid = (
-    items: typeof collectionLinks,
-    width: string,
-    cols = "grid-cols-1",
-  ) => (
-    <div className={`${width} p-3 ${dropdownPanelClass}`}>
-      <div className={`grid gap-1 ${cols}`}>
-        {items.map((item) => (
-          <Link key={item.title} href={item.href} className={dropdownItemClass}>
-            <div className="p-2 rounded-md border border-[#2B2823] text-[#C8A45D] group-hover:border-[#C8A45D]/60 transition-colors">
-              <item.icon size={18} />
-            </div>
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#FAFAFA] group-hover:text-[#DFBE7A] transition-colors">
-                {item.title}
-              </p>
-              <p className="mt-1 text-[11px] text-[#FAFAFA]/50">{item.description}</p>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </div>
-  );
-
+function CategoryThumb({ c, size = 56 }: { c: NavCategory; size?: number }) {
   return (
-    <header className="sticky top-0 z-50 w-full">
-      {cryptoModalOpen && <CryptoBuyModal onClose={() => setCryptoModalOpen(false)} />}
-
-      <AnnouncementBar />
-
-      <div className="w-full border-b border-[#2B2823] bg-[#09090B]/90 backdrop-blur-md">
-        <div className="container max-w-7xl mx-auto flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Left: wordmark + desktop navigation */}
-          <div className="flex items-center gap-4 lg:gap-10">
-            <Wordmark />
-
-            <NavigationMenu className="hidden lg:flex">
-              <NavigationMenuList className="gap-0">
-                <NavigationMenuItem>
-                  <Link href="/" legacyBehavior passHref>
-                    <NavigationMenuLink className={`h-9 px-3 py-2 ${navLinkClass}`}>
-                      Home
-                    </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
-
-                {/* Collections */}
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger className={navTriggerClass}>
-                    Collections
-                  </NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    {renderMenuGrid(collectionLinks, "w-[460px]", "grid-cols-2")}
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
-
-                {/* Authentication */}
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger className={navTriggerClass}>
-                    Authentication
-                  </NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    {renderMenuGrid(authenticationLinks, "w-[400px]")}
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
-
-                {/* Concierge */}
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger className={navTriggerClass}>
-                    Concierge
-                  </NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    {renderMenuGrid(conciergeLinks, "w-[380px]")}
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
-
-                {/* Crypto checkout help */}
-                <NavigationMenuItem>
-                  <button
-                    onClick={() => setCryptoModalOpen(true)}
-                    className={`h-9 px-3 py-2 flex items-center gap-1.5 ${navLinkClass}`}
-                  >
-                    <Bitcoin size={14} className="text-[#C8A45D]" />
-                    Pay with Crypto
-                  </button>
-                </NavigationMenuItem>
-
-                <NavigationMenuItem>
-                  <Link href="/blogs" legacyBehavior passHref>
-                    <NavigationMenuLink className={`h-9 px-3 py-2 ${navLinkClass}`}>
-                      Journal
-                    </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
-              </NavigationMenuList>
-            </NavigationMenu>
-          </div>
-
-          {/* Right: search, cart, auth, mobile trigger */}
-          <div className="flex items-center gap-1 md:gap-3">
-            {/* Search */}
-            <div ref={searchRef} className="relative flex items-center">
-              {searchOpen && (
-                <div className="absolute right-12 lg:right-14 flex items-center">
-                  <form onSubmit={handleSearch} className="flex items-center">
-                    <div className="relative">
-                      <input
-                        ref={inputRef}
-                        type="text"
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Escape") closeSearch();
-                        }}
-                        placeholder="Search watches, bags, designers..."
-                        className="w-[200px] md:w-[280px] lg:w-[350px] bg-[#141417] border border-[#2B2823] rounded-md pl-4 pr-10 py-2 text-sm text-[#FAFAFA] placeholder:text-[#FAFAFA]/40 focus:outline-none focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/30 transition-all shadow-lg"
-                        autoComplete="off"
-                      />
-                      {searching ? (
-                        <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#C8A45D] animate-spin" />
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={closeSearch}
-                          aria-label="Clear search"
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-[#FAFAFA]/50 hover:text-[#DFBE7A]"
-                        >
-                          <X size={14} />
-                        </button>
-                      )}
-                    </div>
-
-                    {/* Quick results */}
-                    {dropdownOpen && results.length > 0 && (
-                      <div className="absolute top-full mt-2 left-0 right-0 bg-[#09090B] border border-[#2B2823] rounded-md shadow-2xl shadow-black/60 overflow-hidden z-50 max-h-[400px] overflow-y-auto">
-                        <div className="px-4 py-2 border-b border-[#2B2823]">
-                          <p className="text-[10px] text-[#FAFAFA]/50 uppercase tracking-[0.2em]">
-                            Quick results
-                          </p>
-                        </div>
-                        {results.map((product) => (
-                          <button
-                            key={product.id}
-                            type="button"
-                            onClick={() => handleResultClick(product.slug)}
-                            className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-[#C8A45D]/10 transition-colors text-left"
-                          >
-                            <div className="h-10 w-10 rounded-sm overflow-hidden bg-[#141417] border border-[#2B2823] flex-shrink-0">
-                              {product.images?.[0]?.url ? (
-                                <Image
-                                  src={product.images[0].url}
-                                  alt={product.name}
-                                  width={40}
-                                  height={40}
-                                  className="object-cover w-full h-full"
-                                />
-                              ) : (
-                                <div className="w-full h-full flex items-center justify-center">
-                                  <Gem size={14} className="text-[#C8A45D]" />
-                                </div>
-                              )}
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <p className="text-sm text-[#FAFAFA] font-medium truncate">{product.name}</p>
-                              <p className="text-[11px] text-[#FAFAFA]/50 truncate">
-                                {product.category?.title ?? ""}
-                              </p>
-                            </div>
-                            <span className="text-sm text-[#C8A45D] font-semibold flex-shrink-0">
-                              ${(product.salePrice ?? product.price ?? 0).toFixed(2)}
-                            </span>
-                          </button>
-                        ))}
-                        <button
-                          type="button"
-                          onClick={handleSearch}
-                          className="w-full px-4 py-2.5 text-xs text-[#C8A45D] hover:text-[#DFBE7A] hover:bg-[#C8A45D]/10 border-t border-[#2B2823] text-center font-medium uppercase tracking-[0.14em] transition-colors"
-                        >
-                          View all results for &ldquo;{query}&rdquo;
-                        </button>
-                      </div>
-                    )}
-
-                    {dropdownOpen && query.length >= 2 && results.length === 0 && !searching && (
-                      <div className="absolute top-full mt-2 left-0 right-0 bg-[#09090B] border border-[#2B2823] rounded-md shadow-2xl shadow-black/60 p-4 text-center z-50">
-                        <p className="text-sm text-[#FAFAFA]/60">
-                          No pieces found for &ldquo;<span className="text-[#FAFAFA]">{query}</span>&rdquo;
-                        </p>
-                      </div>
-                    )}
-                  </form>
-                </div>
-              )}
-
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-[#FAFAFA] hover:bg-transparent hover:text-[#DFBE7A] relative z-10"
-                onClick={() => (searchOpen ? closeSearch() : setSearchOpen(true))}
-                aria-label={searchOpen ? "Close search" : "Open search"}
-              >
-                {searchOpen ? <X size={20} /> : <Search size={20} />}
-              </Button>
-            </div>
-
-            {/* Cart */}
-            <Link
-              href="/cart"
-              className="relative p-2 text-[#FAFAFA] hover:text-[#DFBE7A] transition-colors"
-              aria-label="Shopping bag"
-            >
-              <ShoppingBag size={22} />
-              {cart.length > 0 && (
-                <span className="absolute top-0.5 right-0 flex h-4 w-4 items-center justify-center rounded-full bg-[#C8A45D] text-[10px] font-bold text-[#09090B]">
-                  {cart.length}
-                </span>
-              )}
-            </Link>
-
-            {/* Auth */}
-            {session ? (
-              <Link href="/dashboard" className="flex items-center gap-3 group ml-1">
-                <Avatar className="h-8 w-8 border border-[#2B2823] group-hover:border-[#C8A45D] transition-colors">
-                  <AvatarImage src={session?.user?.image ?? ""} />
-                  <AvatarFallback className="bg-[#141417] text-[#C8A45D] text-xs">
-                    {getInitials(session?.user?.name)}
-                  </AvatarFallback>
-                </Avatar>
-              </Link>
-            ) : (
-              <div className="hidden md:flex items-center gap-2 ml-1">
-                <Button asChild variant="outline" size="sm" className={outlineBtnClass}>
-                  <Link href="/login">Login</Link>
-                </Button>
-                <Button asChild size="sm" className={`${primaryBtnClass} rounded-md px-4`}>
-                  <Link href="/register">Register</Link>
-                </Button>
-              </div>
-            )}
-
-            {/* Mobile menu */}
-            <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger asChild className="lg:hidden">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="text-[#FAFAFA] hover:bg-transparent hover:text-[#DFBE7A] ml-1"
-                  aria-label="Open menu"
-                >
-                  <Menu className="h-6 w-6" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent
-                side="right"
-                className="w-[320px] bg-[#09090B] border-l border-[#2B2823] p-0 text-[#FAFAFA]"
-              >
-                <SheetHeader className="p-6 border-b border-[#2B2823] text-left">
-                  <SheetTitle className="sr-only">Menu</SheetTitle>
-                  <Wordmark />
-                </SheetHeader>
-
-                <nav className="flex flex-col p-4 gap-1 text-xs uppercase tracking-[0.16em] font-medium overflow-y-auto max-h-[calc(100vh-90px)]">
-                  {/* Mobile search */}
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      handleSearch(e);
-                      setOpen(false);
-                    }}
-                    className="flex gap-2 mb-4"
-                  >
-                    <input
-                      type="text"
-                      value={query}
-                      onChange={(e) => setQuery(e.target.value)}
-                      placeholder="Search the collection..."
-                      className="flex-1 bg-[#141417] border border-[#2B2823] rounded-md px-3 py-2 text-sm normal-case tracking-normal text-[#FAFAFA] placeholder:text-[#FAFAFA]/40 focus:outline-none focus:border-[#C8A45D]"
-                    />
-                    <Button type="submit" size="sm" className={`${primaryBtnClass} px-3`} aria-label="Search">
-                      <Search size={14} />
-                    </Button>
-                  </form>
-
-                  <MobileLink href="/" onNavigate={() => setOpen(false)}>Home</MobileLink>
-
-                  <MobileHeading>Collections</MobileHeading>
-                  {collectionLinks.map((l) => (
-                    <MobileLink key={l.title} href={l.href} icon={l.icon} onNavigate={() => setOpen(false)}>
-                      {l.title}
-                    </MobileLink>
-                  ))}
-
-                  <MobileHeading>Authentication</MobileHeading>
-                  {authenticationLinks.map((l) => (
-                    <MobileLink key={l.title} href={l.href} icon={l.icon} onNavigate={() => setOpen(false)}>
-                      {l.title}
-                    </MobileLink>
-                  ))}
-
-                  <MobileHeading>Concierge</MobileHeading>
-                  {conciergeLinks.map((l) => (
-                    <MobileLink key={l.title} href={l.href} icon={l.icon} onNavigate={() => setOpen(false)}>
-                      {l.title}
-                    </MobileLink>
-                  ))}
-
-                  <MobileHeading>Payment</MobileHeading>
-                  <button
-                    onClick={() => {
-                      setCryptoModalOpen(true);
-                      setOpen(false);
-                    }}
-                    className="flex items-center gap-3 p-3 rounded-md w-full text-left text-[#FAFAFA] hover:bg-[#C8A45D]/10 hover:text-[#DFBE7A] transition-colors"
-                  >
-                    <Bitcoin size={16} className="text-[#C8A45D]" />
-                    Pay with Crypto
-                  </button>
-
-                  <MobileLink href="/blogs" onNavigate={() => setOpen(false)}>Journal</MobileLink>
-
-                  {!session && (
-                    <div className="mt-6 flex flex-col gap-2 pt-4 border-t border-[#2B2823]">
-                      <Button asChild variant="outline" className={`${outlineBtnClass} h-11`}>
-                        <Link href="/login" onClick={() => setOpen(false)}>Login</Link>
-                      </Button>
-                      <Button asChild className={`${primaryBtnClass} h-11`}>
-                        <Link href="/register" onClick={() => setOpen(false)}>Register</Link>
-                      </Button>
-                    </div>
-                  )}
-                </nav>
-              </SheetContent>
-            </Sheet>
-          </div>
+    <div
+      className="relative shrink-0 overflow-hidden border border-[#2B2823] bg-[#141417]"
+      style={{ width: size, height: size }}
+    >
+      {c.imageUrl ? (
+        <Image src={c.imageUrl} alt="" fill sizes={`${size}px`} className="object-cover" />
+      ) : (
+        <div className="flex h-full w-full items-center justify-center">
+          <Gem size={16} className="text-[#C8A45D]/60" />
         </div>
-      </div>
-    </header>
+      )}
+    </div>
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Mobile drawer primitives                                                   */
-/* -------------------------------------------------------------------------- */
-
-function MobileHeading({ children }: { children: React.ReactNode }) {
+function DrawerHeading({ children }: { children: React.ReactNode }) {
   return (
-    <div className="px-3 pt-5 pb-2 text-[10px] tracking-[0.24em] text-[#C8A45D] border-b border-[#2B2823]/70 mb-1">
+    <div className="px-3 pt-6 pb-2 text-[10px] tracking-[0.24em] uppercase text-[#C8A45D] border-b border-[#2B2823]/70 mb-1">
       {children}
     </div>
   );
 }
 
-function MobileLink({
+function DrawerLink({
   href,
   icon: Icon,
   onNavigate,
@@ -569,10 +170,647 @@ function MobileLink({
     <Link
       href={href}
       onClick={onNavigate}
-      className="flex items-center gap-3 p-3 rounded-md text-[#FAFAFA]/85 hover:bg-[#C8A45D]/10 hover:text-[#DFBE7A] transition-colors"
+      className="flex min-h-12 items-center gap-3 rounded-md p-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAFAFA]/85 transition-colors hover:bg-[#C8A45D]/10 hover:text-[#DFBE7A]"
     >
       {Icon && <Icon size={16} className="text-[#C8A45D]" />}
       {children}
     </Link>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Header                                                                     */
+/* -------------------------------------------------------------------------- */
+
+export default function SiteHeader({
+  session,
+  categories,
+}: {
+  session: Session | null;
+  categories?: NavCategory[];
+}) {
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const navCats = React.useMemo(
+    () =>
+      (categories?.length ? categories : fallbackCategories)
+        .filter((c) => c?.title && c?.slug)
+        .slice(0, 5),
+    [categories]
+  );
+
+  // Drawers / modals
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const [shopOpen, setShopOpen] = React.useState(false);
+  const [cryptoModalOpen, setCryptoModalOpen] = React.useState(false);
+
+  // Search (one instance; layout moves it between rows with CSS order)
+  const [query, setQuery] = React.useState("");
+  const [results, setResults] = React.useState<any[]>([]);
+  const [searching, setSearching] = React.useState(false);
+  const [searchActive, setSearchActive] = React.useState(false);
+  const searchRef = React.useRef<HTMLFormElement>(null);
+  const inputRef = React.useRef<HTMLInputElement>(null);
+  const debouncedQuery = useDebounce(query, 350);
+
+  const cart = useStore((state: any) => state.cart || []);
+
+  // Hover preview (desktop)
+  const [panelOpen, setPanelOpen] = React.useState(false);
+  const [hoverIdx, setHoverIdx] = React.useState(0);
+  const closeTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelClose = React.useCallback(() => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  }, []);
+  const scheduleClose = React.useCallback(() => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setPanelOpen(false), 180);
+  }, [cancelClose]);
+  const openCat = (i: number) => {
+    cancelClose();
+    setHoverIdx(i);
+    setPanelOpen(true);
+  };
+
+  // Instant dropdown search
+  React.useEffect(() => {
+    if (!debouncedQuery.trim() || debouncedQuery.length < 2) {
+      setResults([]);
+      return;
+    }
+    let cancelled = false;
+    setSearching(true);
+    quickSearchProducts(debouncedQuery)
+      .then((data) => {
+        if (!cancelled) setResults(data);
+      })
+      .catch(() => {
+        if (!cancelled) setResults([]);
+      })
+      .finally(() => {
+        if (!cancelled) setSearching(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [debouncedQuery]);
+
+  // Close search dropdown on outside press
+  React.useEffect(() => {
+    const handler = (e: PointerEvent) => {
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
+        setSearchActive(false);
+      }
+    };
+    document.addEventListener("pointerdown", handler);
+    return () => document.removeEventListener("pointerdown", handler);
+  }, []);
+
+  // Escape closes search + preview panel
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSearchActive(false);
+        setPanelOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  // Close hover panel / search when the route changes
+  React.useEffect(() => {
+    setPanelOpen(false);
+    setSearchActive(false);
+  }, [pathname]);
+
+  const handleSearch = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!query.trim()) return;
+    setSearchActive(false);
+    inputRef.current?.blur();
+    router.push(`/products?q=${encodeURIComponent(query.trim())}`);
+    setQuery("");
+  };
+
+  const handleResultClick = (slug: string) => {
+    setSearchActive(false);
+    setQuery("");
+    router.push(`/product/${slug}`);
+  };
+
+  const focusSearch = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setTimeout(() => inputRef.current?.focus(), 120);
+  };
+
+  const trimmed = query.trim();
+  const showResults = searchActive && trimmed.length >= 2 && results.length > 0;
+  const showEmpty =
+    searchActive && trimmed.length >= 2 && !searching && results.length === 0 && debouncedQuery === query;
+  const showBrowse = searchActive && trimmed.length === 0 && navCats.length > 0;
+
+  const active = navCats[hoverIdx] ?? navCats[0];
+  const closeMenu = () => setMenuOpen(false);
+
+  /* ---------------------------- Bottom nav (mobile) ---------------------------- */
+  const bottomItems: {
+    key: string;
+    label: string;
+    icon: React.ComponentType<{ size?: number; strokeWidth?: number }>;
+    href?: string;
+    onClick?: () => void;
+    badge?: number;
+    isActive?: boolean;
+  }[] = [
+    { key: "home", label: "Home", icon: Home, href: "/", isActive: pathname === "/" },
+    {
+      key: "shop",
+      label: "Shop",
+      icon: Store,
+      onClick: () => setShopOpen(true),
+      isActive: !!(pathname?.startsWith("/category") || pathname?.startsWith("/products")),
+    },
+    { key: "search", label: "Search", icon: Search, onClick: focusSearch },
+    { key: "bag", label: "Bag", icon: ShoppingBag, href: "/cart", badge: cart.length, isActive: pathname === "/cart" },
+    {
+      key: "account",
+      label: session ? "Account" : "Sign in",
+      icon: User,
+      href: session ? "/dashboard" : "/login",
+      isActive: !!(pathname?.startsWith("/dashboard") || pathname === "/login"),
+    },
+  ];
+
+  return (
+    <>
+      {cryptoModalOpen && <CryptoBuyModal onClose={() => setCryptoModalOpen(false)} />}
+
+      {/* Row 1 — static; scrolls away so the sticky header stays slim */}
+      <AnnouncementBar />
+
+      <header className="sticky top-12 z-50 w-full border-b  border-[#2B2823] bg-[#09090B]/95 backdrop-blur-md">
+        {/* ── Row 2: brand · menu · search · actions ── */}
+        <div className="container mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-6 lg:flex-nowrap lg:gap-x-6 lg:px-8 lg:py-5">
+          {/* Mobile hamburger */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="order-1 h-11 w-11 text-[#FAFAFA] hover:bg-transparent hover:text-[#DFBE7A] lg:hidden"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+          >
+            <Menu className="h-6 w-6" />
+          </Button>
+
+          <Wordmark className="order-2 flex-1 text-center lg:flex-none lg:text-left" />
+
+          {/* Desktop hamburger */}
+          <button
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            className="hidden h-12 items-center gap-3 border border-[#2B2823] px-4 text-xs font-medium uppercase tracking-[0.18em] text-[#FAFAFA] transition-colors hover:border-[#C8A45D] hover:text-[#DFBE7A] focus-visible:border-[#C8A45D] focus-visible:outline-none lg:order-3 lg:flex"
+          >
+            <Menu size={18} />
+            Menu
+          </button>
+
+          {/* Actions */}
+          <div className="order-3 flex items-center justify-end gap-2 lg:order-5 lg:gap-3">
+            {/* Mobile: concierge shortcut keeps the header balanced */}
+            <Link
+              href="/contact"
+              aria-label="Concierge"
+              className="flex h-11 w-11 items-center justify-center text-[#FAFAFA] transition-colors hover:text-[#DFBE7A] lg:hidden"
+            >
+              <Phone size={20} />
+            </Link>
+
+            {/* Desktop auth + bag */}
+            {session ? (
+              <Link href="/dashboard" aria-label="Your account" className="group hidden items-center lg:flex">
+                <Avatar className="h-9 w-9 border border-[#2B2823] transition-colors group-hover:border-[#C8A45D]">
+                  <AvatarImage src={session?.user?.image ?? ""} />
+                  <AvatarFallback className="bg-[#141417] text-xs text-[#C8A45D]">
+                    {getInitials(session?.user?.name)}
+                  </AvatarFallback>
+                </Avatar>
+              </Link>
+            ) : (
+              <div className="hidden items-center gap-2 lg:flex">
+                <Button asChild variant="outline" className={`${outlineBtnClass} h-12 rounded-none px-5`}>
+                  <Link href="/login">Login</Link>
+                </Button>
+                <Button asChild className={`${primaryBtnClass} h-12 rounded-none px-5`}>
+                  <Link href="/register">Register</Link>
+                </Button>
+              </div>
+            )}
+
+            <Link
+              href="/cart"
+              aria-label={`Shopping bag${cart.length ? `, ${cart.length} items` : ""}`}
+              className="relative hidden p-2 text-[#FAFAFA] transition-colors hover:text-[#DFBE7A] lg:block"
+            >
+              <ShoppingBag size={24} />
+              {cart.length > 0 && (
+                <span className="absolute right-0 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-[#C8A45D] text-[10px] font-bold text-[#09090B]">
+                  {cart.length}
+                </span>
+              )}
+            </Link>
+          </div>
+
+          {/* Full-width search */}
+          <form
+            ref={searchRef}
+            onSubmit={handleSearch}
+            role="search"
+            className="relative order-4 w-full lg:w-auto lg:flex-1"
+          >
+            <label htmlFor="site-search" className="sr-only">
+              Search the collection
+            </label>
+            <input
+              id="site-search"
+              ref={inputRef}
+              type="search"
+              inputMode="search"
+              enterKeyHint="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onFocus={() => setSearchActive(true)}
+              placeholder="Search watches, bags, designers..."
+              autoComplete="off"
+              className="h-12 w-full border border-[#2B2823] bg-[#141417] pl-5 pr-14 text-base text-[#FAFAFA] placeholder:text-[#FAFAFA] transition-colors focus:border-[#C8A45D] focus:outline-none focus:ring-1 focus:ring-[#C8A45D]/30 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+            />
+            <button
+              type="submit"
+              aria-label="Search"
+              className="absolute right-1 top-1 flex h-10 w-10 items-center justify-center bg-[#C8A45D] text-[#09090B] transition-colors hover:bg-[#DFBE7A]"
+            >
+              {searching ? <Loader2 size={18} className="animate-spin" /> : <Search size={18} />}
+            </button>
+
+            {/* Results / browse dropdown */}
+            {(showResults || showEmpty || showBrowse) && (
+              <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[70dvh] overflow-y-auto border border-[#2B2823] bg-[#09090B] shadow-2xl shadow-black/60">
+                {showResults && (
+                  <>
+                    <p className="border-b border-[#2B2823] px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-[#FAFAFA]/50">
+                      Quick results
+                    </p>
+                    {results.map((product) => (
+                      <button
+                        key={product.id}
+                        type="button"
+                        onClick={() => handleResultClick(product.slug)}
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[#C8A45D]/10"
+                      >
+                        <div className="h-12 w-12 shrink-0 overflow-hidden border border-[#2B2823] bg-[#141417]">
+                          {product.images?.[0]?.url ? (
+                            <Image
+                              src={product.images[0].url}
+                              alt=""
+                              width={48}
+                              height={48}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center">
+                              <Gem size={14} className="text-[#C8A45D]" />
+                            </div>
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-medium text-[#FAFAFA]">{product.name}</p>
+                          <p className="truncate text-[11px] text-[#FAFAFA]/50">
+                            {product.category?.title ?? ""}
+                          </p>
+                        </div>
+                        <span className="shrink-0 font-serif text-sm text-[#C8A45D]">
+                          ${(product.salePrice ?? product.price ?? 0).toFixed(2)}
+                        </span>
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => handleSearch()}
+                      className="w-full border-t border-[#2B2823] px-4 py-3 text-center text-xs font-medium uppercase tracking-[0.14em] text-[#C8A45D] transition-colors hover:bg-[#C8A45D]/10 hover:text-[#DFBE7A]"
+                    >
+                      View all results for &ldquo;{query}&rdquo;
+                    </button>
+                  </>
+                )}
+
+                {showEmpty && (
+                  <p className="p-5 text-center text-sm text-[#FAFAFA]/60">
+                    No pieces found for &ldquo;<span className="text-[#FAFAFA]">{query}</span>&rdquo;
+                  </p>
+                )}
+
+                {showBrowse && (
+                  <>
+                    <p className="border-b border-[#2B2823] px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-[#FAFAFA]/50">
+                      Browse
+                    </p>
+                    {navCats.map((c) => (
+                      <Link
+                        key={c.slug}
+                        href={catHref(c)}
+                        onClick={() => setSearchActive(false)}
+                        className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[#C8A45D]/10"
+                      >
+                        <CategoryThumb c={c} size={40} />
+                        <span className="flex-1 text-xs font-medium uppercase tracking-[0.16em] text-[#FAFAFA]">
+                          {c.title}
+                        </span>
+                        <ChevronRight size={16} className="text-[#C8A45D]" />
+                      </Link>
+                    ))}
+                  </>
+                )}
+              </div>
+            )}
+          </form>
+        </div>
+
+        {/* ── Row 3 (desktop): key links + hover photo preview ── */}
+        <div
+          className="relative hidden border-t border-[#2B2823] lg:block"
+          onMouseEnter={cancelClose}
+          onMouseLeave={scheduleClose}
+        >
+          <nav aria-label="Primary" className="container mx-auto flex h-12 max-w-7xl items-center justify-center gap-1 px-8">
+            {navCats.map((c, i) => {
+              const isOpen = panelOpen && hoverIdx === i;
+              return (
+                <Link
+                  key={c.slug}
+                  href={catHref(c)}
+                  onMouseEnter={() => openCat(i)}
+                  onFocus={() => openCat(i)}
+                  aria-expanded={isOpen}
+                  className={`relative px-5 py-3 text-xs font-medium uppercase tracking-[0.2em] transition-colors focus-visible:outline-none ${
+                    isOpen ? "text-[#DFBE7A]" : "text-[#FAFAFA] hover:text-[#DFBE7A] focus-visible:text-[#DFBE7A]"
+                  }`}
+                >
+                  {c.title}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-5 bottom-1 h-px origin-left bg-[#C8A45D] transition-transform duration-300 ${
+                      isOpen ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </Link>
+              );
+            })}
+            <Link
+              href="/products"
+              onMouseEnter={() => setPanelOpen(false)}
+              onFocus={() => setPanelOpen(false)}
+              className="px-5 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#FAFAFA] transition-colors hover:text-[#DFBE7A] focus-visible:text-[#DFBE7A] focus-visible:outline-none"
+            >
+              All Pieces
+            </Link>
+            <Link
+              href="/authentication"
+              onMouseEnter={() => setPanelOpen(false)}
+              onFocus={() => setPanelOpen(false)}
+              className="px-5 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#C8A45D] transition-colors hover:text-[#DFBE7A] focus-visible:text-[#DFBE7A] focus-visible:outline-none"
+            >
+              Authentication
+            </Link>
+          </nav>
+
+          {/* Photo preview panel */}
+          <div
+            aria-hidden={!panelOpen}
+            className={`absolute inset-x-0 top-full z-40 border-b border-[#2B2823] bg-[#09090B] shadow-2xl shadow-black/70 transition-all duration-300 ease-out ${
+              panelOpen
+                ? "visible translate-y-0 opacity-100"
+                : "pointer-events-none invisible -translate-y-2 opacity-0"
+            }`}
+          >
+            {active && (
+              <div className="mx-auto grid max-w-7xl grid-cols-12 items-center gap-12 px-8 py-10">
+                <div className="col-span-5">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#C8A45D]">
+                    The Collection
+                  </p>
+                  <h3 className="mt-4 font-serif text-4xl font-normal leading-tight tracking-tight text-[#FAFAFA]">
+                    {active.title}
+                  </h3>
+                  {active.description && (
+                    <p className="mt-4 max-w-sm text-sm font-light leading-relaxed text-[#FAFAFA]/65">
+                      {active.description}
+                    </p>
+                  )}
+                  <Link
+                    href={catHref(active)}
+                    onClick={() => setPanelOpen(false)}
+                    className="mt-8 inline-flex items-center gap-3 border-b border-[#C8A45D]/50 pb-2 text-xs font-medium uppercase tracking-[0.22em] text-[#FAFAFA] transition-all duration-300 hover:gap-5 hover:border-[#DFBE7A] hover:text-[#DFBE7A]"
+                  >
+                    Shop {active.title}
+                    <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                </div>
+
+                <Link
+                  href={catHref(active)}
+                  onClick={() => setPanelOpen(false)}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className="group relative col-span-7 block aspect-[16/7] overflow-hidden border border-[#2B2823] bg-[#141417]"
+                >
+                  {active.imageUrl ? (
+                    <Image
+                      key={active.slug}
+                      src={active.imageUrl}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1280px) 700px, 58vw"
+                      className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center">
+                      <Gem size={36} className="text-[#C8A45D]/30" />
+                    </div>
+                  )}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/50 via-transparent to-transparent"
+                  />
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* ── Hamburger drawer (all other links) ── */}
+      <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+        <SheetContent
+          side="left"
+          className="w-[320px] border-r border-[#2B2823] bg-[#09090B] p-0 text-[#FAFAFA] sm:w-[360px]"
+        >
+          <SheetHeader className="border-b border-[#2B2823] p-6 text-left">
+            <SheetTitle className="sr-only">Menu</SheetTitle>
+            <Wordmark />
+          </SheetHeader>
+
+          <nav className="flex max-h-[calc(100dvh-90px)] flex-col gap-1 overflow-y-auto p-4 pb-10">
+            <DrawerLink href="/" icon={Home} onNavigate={closeMenu}>Home</DrawerLink>
+
+            <DrawerHeading>Collections</DrawerHeading>
+            {navCats.map((c) => (
+              <Link
+                key={c.slug}
+                href={catHref(c)}
+                onClick={closeMenu}
+                className="flex min-h-14 items-center gap-3 rounded-md p-2 transition-colors hover:bg-[#C8A45D]/10"
+              >
+                <CategoryThumb c={c} size={44} />
+                <span className="text-xs font-medium uppercase tracking-[0.16em] text-[#FAFAFA]/90">
+                  {c.title}
+                </span>
+              </Link>
+            ))}
+            <DrawerLink href="/products" icon={Gem} onNavigate={closeMenu}>All Pieces</DrawerLink>
+
+            <DrawerHeading>Authentication</DrawerHeading>
+            {authenticationLinks.map((l) => (
+              <DrawerLink key={l.title} href={l.href} icon={l.icon} onNavigate={closeMenu}>
+                {l.title}
+              </DrawerLink>
+            ))}
+
+            <DrawerHeading>Concierge</DrawerHeading>
+            {conciergeLinks.map((l) => (
+              <DrawerLink key={l.title} href={l.href} icon={l.icon} onNavigate={closeMenu}>
+                {l.title}
+              </DrawerLink>
+            ))}
+
+            <DrawerHeading>More</DrawerHeading>
+            <button
+              onClick={() => {
+                setCryptoModalOpen(true);
+                closeMenu();
+              }}
+              className="flex min-h-12 w-full items-center gap-3 rounded-md p-3 text-left text-xs font-medium uppercase tracking-[0.16em] text-[#FAFAFA]/85 transition-colors hover:bg-[#C8A45D]/10 hover:text-[#DFBE7A]"
+            >
+              <Bitcoin size={16} className="text-[#C8A45D]" />
+              Pay with Crypto
+            </button>
+            <DrawerLink href="/blogs" icon={BookOpen} onNavigate={closeMenu}>Journal</DrawerLink>
+
+            {!session && (
+              <div className="mt-6 flex flex-col gap-2 border-t border-[#2B2823] pt-5">
+                <Button asChild variant="outline" className={`${outlineBtnClass} h-12 rounded-none`}>
+                  <Link href="/login" onClick={closeMenu}>Login</Link>
+                </Button>
+                <Button asChild className={`${primaryBtnClass} h-12 rounded-none`}>
+                  <Link href="/register" onClick={closeMenu}>Register</Link>
+                </Button>
+              </div>
+            )}
+          </nav>
+        </SheetContent>
+      </Sheet>
+
+      {/* ── "Shop" bottom sheet (opened from the mobile bottom bar) ── */}
+      <Sheet open={shopOpen} onOpenChange={setShopOpen}>
+        <SheetContent
+          side="bottom"
+          className="max-h-[85dvh] overflow-y-auto border-t border-[#2B2823] bg-[#09090B] p-0 pb-[env(safe-area-inset-bottom)] text-[#FAFAFA]"
+        >
+          <SheetHeader className="border-b border-[#2B2823] p-5 text-left">
+            <SheetTitle className="font-serif text-lg font-normal uppercase tracking-[0.18em] text-[#FAFAFA]">
+              Shop the <span className="text-[#C8A45D]">collections</span>
+            </SheetTitle>
+          </SheetHeader>
+          <ul className="divide-y divide-[#2B2823]">
+            {navCats.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={catHref(c)}
+                  onClick={() => setShopOpen(false)}
+                  className="flex min-h-[72px] items-center gap-4 px-5 py-3 transition-colors hover:bg-[#C8A45D]/10"
+                >
+                  <CategoryThumb c={c} size={56} />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-serif text-lg text-[#FAFAFA]">{c.title}</p>
+                    {c.description && (
+                      <p className="line-clamp-1 text-xs font-light text-[#FAFAFA]/55">{c.description}</p>
+                    )}
+                  </div>
+                  <ChevronRight size={18} className="shrink-0 text-[#C8A45D]" />
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                href="/products"
+                onClick={() => setShopOpen(false)}
+                className="flex min-h-14 items-center justify-between px-5 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#C8A45D]"
+              >
+                View all pieces
+                <ChevronRight size={18} />
+              </Link>
+            </li>
+          </ul>
+        </SheetContent>
+      </Sheet>
+
+      {/* ── Floating bottom navigation (mobile / tablet only) ──
+          Sibling of <header> on purpose: the header's backdrop-filter would
+          otherwise become the containing block for position: fixed. */}
+      <nav
+        aria-label="Quick navigation"
+        className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#2B2823] bg-[#09090B]/95 backdrop-blur-md transition-transform duration-300 lg:hidden ${
+          searchActive ? "translate-y-full" : "translate-y-0"
+        }`}
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      >
+        <ul className="grid grid-cols-5">
+          {bottomItems.map((item) => {
+            const Icon = item.icon;
+            const color = item.isActive ? "text-[#C8A45D]" : "text-[#FAFAFA]/70";
+            const inner = (
+              <>
+                <span className="relative">
+                  <Icon size={22} strokeWidth={item.isActive ? 2 : 1.5} />
+                  {!!item.badge && item.badge > 0 && (
+                    <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C8A45D] px-1 text-[10px] font-bold text-[#09090B]">
+                      {item.badge}
+                    </span>
+                  )}
+                </span>
+                <span className="text-[10px] font-medium uppercase tracking-[0.14em]">{item.label}</span>
+              </>
+            );
+            const cls = `flex h-16 w-full flex-col items-center justify-center gap-1 transition-colors active:bg-[#C8A45D]/10 focus-visible:bg-[#C8A45D]/10 focus-visible:outline-none ${color}`;
+            return (
+              <li key={item.key}>
+                {item.href ? (
+                  <Link href={item.href} className={cls} aria-current={item.isActive ? "page" : undefined}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <button type="button" onClick={item.onClick} className={cls}>
+                    {inner}
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </>
   );
 }

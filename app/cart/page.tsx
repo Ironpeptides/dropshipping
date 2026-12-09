@@ -514,7 +514,7 @@ const CartContent = () => {
             </div>
             <p className="text-gray-300 text-xl font-semibold mb-2">Your cart is empty</p>
             <p className="text-gray-500 text-sm mb-6">Add some products to get started.</p>
-            <Link href="/" className="px-6 py-3 bg-[#C8A45D] text-[#09090B] rounded-xl hover:bg-[#C8A45D] transition-all duration-200 flex items-center gap-2 font-medium">
+            <Link href="/products" className="px-6 py-3 bg-[#C8A45D] text-[#09090B] rounded-xl hover:bg-[#C8A45D] transition-all duration-200 flex items-center gap-2 font-medium">
               Browse Products <ArrowRight size={18} />
             </Link>
           </div>

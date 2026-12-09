@@ -7,6 +7,11 @@ import { PremiumProvider } from "@/components/providers/premium-provider";
 import ClientModals from "@/components/modals/ClientModals";
 import GrandOpeningBanner from "@/components/frontend/grand-opening-banner";
 
+import { getProductCategories } from "@/actions/products";
+import SmoothScroll from "@/components/smooth-scroll";
+
+const categories = await getProductCategories(undefined);
+
 export default async function HomeLayout({
   children,
 }: {
@@ -102,11 +107,14 @@ export default async function HomeLayout({
         />
 
         <div className="relative flex min-h-screen flex-col">
-          <SiteHeader session={session} />
+          <SmoothScroll>
+        
+          <SiteHeader session={session} categories={categories} />
           <main className="flex-1 w-full flex flex-col min-h-[70vh] transition-all duration-700 ease-in-out">
             {children}
           </main>
           <Footer />
+            </SmoothScroll>
         </div>
       </PremiumProvider>
     </div>
