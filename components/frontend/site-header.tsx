@@ -767,9 +767,7 @@ export default function SiteHeader({
         </SheetContent>
       </Sheet>
 
-      {/* ── Floating bottom navigation (mobile / tablet only) ──
-          Sibling of <header> on purpose: the header's backdrop-filter would
-          otherwise become the containing block for position: fixed. */}
+     
       {/* ── Floating bottom navigation (mobile / tablet only) ──
     Sibling of <header> on purpose: the header's backdrop-filter would
     otherwise become the containing block for position: fixed. */}
