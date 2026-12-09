@@ -786,13 +786,13 @@ export default function SiteHeader({
     {/* Ambient gold glow beneath the dock */}
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-10 -bottom-2 h-6 rounded-full bg-[#C8A45D]/15 blur-2xl"
+      className="pointer-events-none absolute inset-x-10 -bottom-2 h-6 rounded-full bg-[#DFBE7A] blur-2xl"
     />
 
     {/* The floating pill */}
     <div
       className="relative overflow-hidden rounded-full border border-[#2B2823]
-                 bg-[#0B0B0E]/85 backdrop-blur-xl
+                 bg-[#DFBE7A] backdrop-blur-xl
                  shadow-[0_12px_40px_-12px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.05),0_0_0_1px_rgba(200,164,93,0.06)]"
     >
       {/* Gold hairline highlight along the top edge */}
@@ -812,8 +812,8 @@ export default function SiteHeader({
               <span
                 className={`relative flex h-9 w-9 items-center justify-center rounded-full transition-all duration-300 ${
                   isActive
-                    ? "bg-[#C8A45D]/15 text-[#DFBE7A] shadow-[inset_0_0_0_1px_rgba(200,164,93,0.3)]"
-                    : "text-[#FAFAFA]/65"
+                    ? "bg-[#C8A45D]/15 text-[#09090B] shadow-[inset_0_0_0_1px_rgba(200,164,93,0.3)]"
+                    : "text-[#09090B] group-hover:text-[#DFBE7A] group-focus-visible:text-[#DFBE7A]"
                 }`}
               >
                 <Icon size={20} strokeWidth={isActive ? 2 : 1.6} />
@@ -827,7 +827,7 @@ export default function SiteHeader({
               {/* Label */}
               <span
                 className={`text-[9px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 ${
-                  isActive ? "text-[#DFBE7A]" : "text-[#FAFAFA]/55"
+                  isActive ? "text-[#09090B]" : "text-[#09090B] group-hover:text-[#DFBE7A] group-focus-visible:text-[#DFBE7A]"
                 }`}
               >
                 {item.label}
