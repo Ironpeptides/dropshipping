@@ -114,7 +114,7 @@ export default async function HomeLayout({
             {children}
           </main>
           <Footer />
-            </SmoothScroll>
+          </SmoothScroll>
         </div>
       </PremiumProvider>
     </div>

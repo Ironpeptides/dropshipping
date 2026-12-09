@@ -45,6 +45,7 @@ import { getInitials } from "@/lib/generateInitials";
 import { useStore } from "@/store";
 import { quickSearchProducts } from "@/actions/products";
 import { CryptoBuyModal } from "@/components/frontend/cryptoBuyModal";
+import { FloatingNav } from "./floating-nav";
 
 /* -------------------------------------------------------------------------- */
 /*  Design tokens (Sashifit dark luxury)                                      */
@@ -769,96 +770,49 @@ export default function SiteHeader({
 
      
       {/* ── Floating bottom navigation (mobile / tablet only) ──
-    Sibling of <header> on purpose: the header's backdrop-filter would
-    otherwise become the containing block for position: fixed. */}
-<nav
-  aria-label="Quick navigation"
-  className={`fixed inset-x-0 bottom-0 z-40 px-4 transition-all duration-300 ease-out lg:hidden ${
-    searchActive
-      ? "pointer-events-none translate-y-[140%] opacity-0"
-      : "translate-y-0 opacity-100"
-  }`}
-  style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 12px)" }}
->
-  <div className="relative mx-auto max-w-md">
-    {/* Ambient gold glow beneath the dock */}
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-x-10 -bottom-2 h-6 rounded-full bg-[#DFBE7A] blur-2xl"
-    />
-
-    {/* The floating pill */}
-    <div
-      className="relative overflow-hidden rounded-full border border-[#2B2823]
-                 bg-[#DFBE7A] backdrop-blur-xl
-                 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.05),0_0_0_1px_rgba(200,164,93,0.06)]"
-    >
-      {/* Gold hairline highlight along the top edge */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#C8A45D]/60 to-transparent"
-      />
-
-      <ul className="grid grid-cols-5">
-        {bottomItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = !!item.isActive;
-
-          const inner = (
-            <span className="relative flex flex-col items-center justify-center gap-1">
-              {/* Icon capsule */}
-              <span
-                className={`relative flex h-9 w-9 items-center justify-center rounded-full transition-all duration-300 ${
-                  isActive
-                    ? "bg-[#C8A45D]/15 text-[#09090B] shadow-[inset_0_0_0_1px_rgba(200,164,93,0.3)]"
-                    : "text-[#09090B] group-hover:text-[#DFBE7A] group-focus-visible:text-[#DFBE7A]"
-                }`}
-              >
-                <Icon size={20} strokeWidth={isActive ? 2 : 1.6} />
-                {!!item.badge && item.badge > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C8A45D] px-1 text-[9px] font-bold leading-none text-[#09090B] ring-2 ring-[#0B0B0E]">
-                    {item.badge > 9 ? "9+" : item.badge}
-                  </span>
+          Sibling of <header> on purpose: the header's backdrop-filter would
+          otherwise become the containing block for position: fixed. */}
+      <nav
+        aria-label="Quick navigation"
+        className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#2B2823] bg-[#09090B]/95 backdrop-blur-md transition-transform duration-300 lg:hidden ${
+          searchActive ? "translate-y-full" : "translate-y-0"
+        }`}
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      >
+        <ul className="grid grid-cols-5">
+          {bottomItems.map((item) => {
+            const Icon = item.icon;
+            const color = item.isActive ? "text-[#C8A45D]" : "text-[#FAFAFA]/70";
+            const inner = (
+              <>
+                <span className="relative">
+                  <Icon size={22} strokeWidth={item.isActive ? 2 : 1.5} />
+                  {!!item.badge && item.badge > 0 && (
+                    <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C8A45D] px-1 text-[10px] font-bold text-[#09090B]">
+                      {item.badge}
+                    </span>
+                  )}
+                </span>
+                <span className="text-[10px] font-medium uppercase tracking-[0.14em]">{item.label}</span>
+              </>
+            );
+            const cls = `flex h-16 w-full flex-col items-center justify-center gap-1 transition-colors active:bg-[#C8A45D]/10 focus-visible:bg-[#C8A45D]/10 focus-visible:outline-none ${color}`;
+            return (
+              <li key={item.key}>
+                {item.href ? (
+                  <Link href={item.href} className={cls} aria-current={item.isActive ? "page" : undefined}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <button type="button" onClick={item.onClick} className={cls}>
+                    {inner}
+                  </button>
                 )}
-              </span>
-
-              {/* Label */}
-              <span
-                className={`text-[9px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 ${
-                  isActive ? "text-[#09090B]" : "text-[#09090B] group-hover:text-[#DFBE7A] group-focus-visible:text-[#DFBE7A]"
-                }`}
-              >
-                {item.label}
-              </span>
-            </span>
-          );
-
-          const cls =
-            "group flex h-16 w-full items-center justify-center transition-transform duration-200 " +
-            "active:scale-90 focus-visible:outline-none focus-visible:bg-[#C8A45D]/10";
-
-          return (
-            <li key={item.key}>
-              {item.href ? (
-                <Link
-                  href={item.href}
-                  className={cls}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {inner}
-                </Link>
-              ) : (
-                <button type="button" onClick={item.onClick} className={cls}>
-                  {inner}
-                </button>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  </div>
-</nav>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </>
   );
 }
