@@ -151,10 +151,10 @@ const Hero = () => {
             id="hero-heading"
             className="hero-rise mt-8 font-serif text-[2.6rem] font-normal leading-[1.06] tracking-[-0.015em] text-[#FAF9F6] [animation-delay:120ms] [text-shadow:0_1px_2px_rgba(9,9,11,0.45),0_10px_48px_rgba(9,9,11,0.65)] sm:text-6xl lg:text-7xl"
           >
-            Timeless Craft.
+            The world’s finest pieces.
             <br />
-            Authenticated{" "}
-            <span className="italic text-[#DFBE7A]">Prestige.</span>
+            Curated{" "}
+            <span className="italic text-[#DFBE7A]">Luxury.</span>
             <span className="sr-only">
               {" "}
               &mdash; Authenticated Luxury Watches, Designer Bags &amp; Couture
