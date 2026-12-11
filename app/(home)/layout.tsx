@@ -10,14 +10,15 @@ import GrandOpeningBanner from "@/components/frontend/grand-opening-banner";
 import { getProductCategories } from "@/actions/products";
 import SmoothScroll from "@/components/smooth-scroll";
 
-const categories = await getProductCategories(undefined);
-
 export default async function HomeLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  const session = await getServerSession(authOptions);
+  const [session, categories] = await Promise.all([
+    getServerSession(authOptions),
+    getProductCategories(undefined),
+  ]);
   const isSubscribed = session?.user?.subscriptionStatus === "active" || false;
 
   return (
