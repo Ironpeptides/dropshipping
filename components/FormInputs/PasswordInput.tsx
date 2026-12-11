@@ -40,15 +40,15 @@ export default function PasswordInput({
         <div className="flex items-center justify-between w-full">
           <label
             htmlFor="password"
-            className="block text-sm font-medium leading-6 text-zinc-900"
+            className="block text-[11px] font-medium uppercase tracking-[0.2em] leading-6 text-[#FAF9F6]/60"
           >
             {label}
           </label>
           {forgotPasswordLink && (
-            <div className="text-sm">
+            <div className="text-xs">
               <Link
                 href={forgotPasswordLink}
-                className="font-medium text-indigo-600 hover:text-indigo-500"
+                className="font-medium text-[#C8A45D]/80 hover:text-[#DFBE7A] transition-colors tracking-[0.05em]"
               >
                 Forgot password?
               </Link>
@@ -59,11 +59,11 @@ export default function PasswordInput({
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <button>
-                  <CircleHelp className="w-4 h-4 text-slate-500" />
+                <button type="button">
+                  <CircleHelp className="w-3.5 h-3.5 text-[#C8A45D]/70" />
                 </button>
               </TooltipTrigger>
-              <TooltipContent>
+              <TooltipContent className="border-[#C8A45D]/30 bg-[#131316] text-[#FAF9F6]">
                 <p>{toolTipText}</p>
               </TooltipContent>
             </Tooltip>
@@ -71,10 +71,10 @@ export default function PasswordInput({
         )}
       </div>
       <div className="mt-2">
-        <div className="relative rounded-md ">
+        <div className="relative">
           {icon && (
             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-              <Icon className="text-slate-300 w-4 h-4" />
+              <Icon className="text-[#C8A45D]/60 w-4 h-4" />
             </div>
           )}
           <input
@@ -88,8 +88,9 @@ export default function PasswordInput({
               },
             })}
             className={cn(
-              "block w-full rounded-md border-0 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-sm",
-              (errors[name] && "focus:ring-red-500 pl-8") || (icon && "pl-8")
+              "block w-full rounded-none border-0 bg-[#131316] py-2.5 text-[#FAF9F6] shadow-sm ring-1 ring-inset ring-[#C8A45D]/15 placeholder:text-[#FAF9F6]/25 focus:ring-1 focus:ring-inset focus:ring-[#C8A45D] sm:text-sm sm:leading-6 text-sm transition-shadow duration-300",
+              (errors[name] && "ring-red-900/60 focus:ring-red-800 pl-9") ||
+                (icon && "pl-9")
             )}
             placeholder={placeholder || label}
           />
@@ -98,17 +99,19 @@ export default function PasswordInput({
             onClick={() =>
               setPassType((prev) => (prev === "password" ? "text" : "password"))
             }
-            className="bg-white py-2 px-3 rounded-tr-md rounded-br-md absolute inset-y-0 right-1 my-[2px] flex items-center"
+            className="absolute inset-y-0 right-0 flex items-center px-3 text-[#FAF9F6]/40 hover:text-[#DFBE7A] transition-colors"
           >
             {passType === "password" ? (
-              <Eye className="w-4 h-4 text-slate-600" />
+              <Eye className="w-4 h-4" />
             ) : (
-              <EyeOff className="w-4 h-4 text-slate-600" />
+              <EyeOff className="w-4 h-4" />
             )}
           </button>
         </div>
         {errors[name] && (
-          <span className="text-xs text-red-600">{errors[name].message}</span>
+          <span className="mt-1 block text-[11px] uppercase tracking-[0.1em] text-red-400/90">
+            {errors[name].message}
+          </span>
         )}
       </div>
     </div>

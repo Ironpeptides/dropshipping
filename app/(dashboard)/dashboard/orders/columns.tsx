@@ -1,7 +1,7 @@
 "use client";
 
 import { ColumnDef } from "@tanstack/react-table";
-import { ArrowUpDown, MoreHorizontal, Eye } from "lucide-react";
+import { ArrowUpDown, MoreHorizontal, Eye, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -74,15 +74,30 @@ export const columns: ColumnDef<Order>[] = [
     ),
   },
   {
-    accessorKey: "user",
-    header: "Buyer",
-    cell: ({ row }) => (
+  accessorKey: "user",
+  header: "Buyer",
+  cell: ({ row }) => {
+    const name = row.original.user.name;
+    const email = row.original.user.email;
+    const isRedacted = name === "[redacted]" || email === "[redacted]";
+
+    if (isRedacted) {
+      return (
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground italic">
+          <Lock className="h-3 w-3" />
+          Hidden
+        </div>
+      );
+    }
+
+    return (
       <div className="flex flex-col">
-        <span className="text-sm font-medium">{row.original.user.name}</span>
-        <span className="text-xs text-muted-foreground">{row.original.user.email}</span>
+        <span className="text-sm font-medium">{name}</span>
+        <span className="text-xs text-muted-foreground">{email}</span>
       </div>
-    ),
+    );
   },
+},
   {
     accessorKey: "shippingAddress",
     header: "Ship To",
@@ -171,8 +186,9 @@ export const columns: ColumnDef<Order>[] = [
   },
   {
     id: "actions",
-    cell: ({ row }) => {
-      const order = row.original;
+     cell: ({ row }) => {
+    const order = row.original;
+    const buyerEmailRedacted = order.user.email === "[redacted]";
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -195,11 +211,14 @@ export const columns: ColumnDef<Order>[] = [
             >
               Copy order #
             </DropdownMenuItem>
+
+            {!buyerEmailRedacted && (
             <DropdownMenuItem
               onClick={() => navigator.clipboard.writeText(order.user.email)}
             >
               Copy buyer email
             </DropdownMenuItem>
+          )}
           </DropdownMenuContent>
         </DropdownMenu>
       );

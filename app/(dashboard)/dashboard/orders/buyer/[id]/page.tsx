@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { BuyerPaymentActions } from "@/components/orders/BuyerPaymentActions";
 import { OrderTimeline } from "@/components/orders/OrderTimeline";
+import { requirePermission } from "@/lib/auth/guards.server";
 import Image from "next/image";
 
 const usd = (n: number) =>
@@ -26,6 +27,8 @@ export default async function BuyerOrderDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+
+  await requirePermission("orders.read.own");
   const resolvedParams = await params;
   const order = await getMyOrderById(resolvedParams.id);
   if (!order) notFound();

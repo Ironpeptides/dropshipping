@@ -3,6 +3,7 @@
 import { MetaPros } from "@/components/dashboard/blogs/blog-edit-form";
 import { db } from "@/prisma/db";
 import { revalidatePath } from "next/cache";
+import { assertPermission, ForbiddenError } from "@/lib/auth/guards.server";
 
 export type BlogCategoryProps = {
   name: string;
@@ -33,6 +34,7 @@ export async function createBlogCategory(data: BlogCategoryProps) {
   const slug = data.slug;
 
   if (slug) {
+     await assertPermission("categories.create");
     try {
       const existingCategory = await db.blogCategory.findUnique({
         where: {
@@ -55,8 +57,9 @@ export async function createBlogCategory(data: BlogCategoryProps) {
   }
 }
 export async function createNewBlog(data: BlogProps) {
-  console.log(data);
+  
   const slug = data.slug;
+  await assertPermission("blogs.create");
   try {
     const existingBlog = await db.blog.findUnique({
       where: {
@@ -202,6 +205,7 @@ export async function getBlogCategoryBySlug(slug: string) {
   }
 }
 export async function deleteBlogById(id: string) {
+  await assertPermission("blogs.delete");
   if (id) {
     try {
       const blog = await db.blog.delete({
@@ -222,6 +226,7 @@ export async function deleteBlogById(id: string) {
 }
 
 export async function updateBlogById(id: string, data: BlogProps) {
+  await assertPermission("blogs.update");
   try {
     const updatedBlog = await db.blog.update({
       where: {
@@ -236,6 +241,7 @@ export async function updateBlogById(id: string, data: BlogProps) {
   }
 }
 export async function updateBlogContent(id: string, content: string) {
+  await assertPermission("blogs.update");
   try {
     const updatedBlog = await db.blog.update({
       where: {
@@ -253,6 +259,7 @@ export async function updateBlogContent(id: string, content: string) {
   }
 }
 export async function updateMetaData(id: string, data: MetaPros) {
+  await assertPermission("blogs.update");
   try {
     const updatedBlog = await db.blog.update({
       where: {

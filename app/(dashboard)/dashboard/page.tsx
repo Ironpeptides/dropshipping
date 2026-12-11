@@ -1,12 +1,6 @@
 import { getDashboardOverview } from "@/actions/analytics";
-import { getAllSavings } from "@/actions/savings";
-import DashboardMain from "@/components/dashboard/DashboardMain";
-import DefaultUserDashboard from "@/components/dashboard/DefaultUserDashboard";
 import UnifiedDashboard from "@/components/dashboard/UnifiedDashboard";
-import OverViewCard from "@/components/OverViewCard";
-import { DashboardWelcome } from "@/components/WelcomeBanner";
 import { getAuthenticatedUser } from "@/config/useAuth";
-import { redirect } from "next/navigation";
 
 export default async function Dashboard() {
   const analytics = (await getDashboardOverview()) || [];

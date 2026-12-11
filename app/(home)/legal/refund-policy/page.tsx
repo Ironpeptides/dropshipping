@@ -1,86 +1,97 @@
 // app/legal/refund-policy/page.tsx
-import { FileWarning, RefreshCw, Package, Clock, AlertCircle } from "lucide-react";
+import { RefreshCw, Package, Clock, ShieldCheck, Gem } from "lucide-react";
 
 export const metadata = {
-  title: "Refund & Return Policy | Sashifit",
+  title: "Returns & Refunds | Sashifit",
   description:
-    "Returns, refunds, claims, and quality assurance for research peptide products at Sashifit.",
+    "Returns, refunds and our authenticity guarantee for luxury watches, designer bags and couture at Sashifit.",
 };
 
 export default function RefundPolicyPage() {
   return (
-    <div className="min-h-screen bg-black pt-24 pb-16">
-      <div className="container max-w-4xl mx-auto px-4">
+    <div className="min-h-screen bg-[#09090B] text-[#FAF9F6] pt-24 pb-16 relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed left-[-10%] top-[-10%] h-[500px] w-[500px] rounded-full bg-[#C8A45D]/8 blur-[120px]"
+      />
+      <div className="container max-w-4xl mx-auto px-4 relative z-10">
         {/* Header */}
-        <div className="border-b border-white/10 pb-6 mb-8">
+        <div className="border-b border-[#C8A45D]/15 pb-6 mb-8">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8A45D] mb-3">
+            Client Information
+          </p>
           <div className="flex items-center gap-3 mb-4">
-            <FileWarning className="h-8 w-8 text-gray-500" />
-            <h1 className="text-3xl font-bold text-[#09090B] uppercase tracking-tight">
-              Refund & Return Policy
+            <RefreshCw className="h-7 w-7 text-[#DFBE7A]" />
+            <h1 className="font-serif text-3xl md:text-4xl text-[#FAF9F6] tracking-tight">
+              Returns & Refunds
             </h1>
           </div>
-          <p className="text-gray-400 text-sm">Effective Date: May 11, 2026</p>
+          <p className="text-[#FAF9F6]/40 text-sm">Effective Date: January 1, 2026</p>
         </div>
 
-        <div className="prose prose-invert prose-gray max-w-none">
-          {/* Research Use Only Notice */}
-          <div className="bg-white/5 border border-white/10 rounded-lg p-6 mb-8">
+        <div className="max-w-none">
+          {/* Authenticity Guarantee */}
+          <div className="bg-[#C8A45D]/5 border border-[#C8A45D]/20 p-6 mb-8">
             <div className="flex items-start gap-3">
-              <AlertCircle className="h-5 w-5 text-gray-400 shrink-0 mt-0.5" />
-              <p className="text-gray-300 text-sm">
-                All products are sold strictly for laboratory and in‑vitro research
-                purposes only. Not for human or veterinary use.
+              <ShieldCheck className="h-5 w-5 text-[#DFBE7A] shrink-0 mt-0.5" />
+              <p className="text-[#DFBE7A]/70 text-sm leading-relaxed">
+                Every piece is authenticated in-house before sale. Should a
+                piece ever be determined inauthentic by a qualified
+                independent expert, we will refund the full purchase price —
+                no time limit for the original purchaser.
               </p>
             </div>
           </div>
 
           {/* General Policy */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-[#09090B] mb-4">General Policy</h2>
-            <p className="text-gray-300 leading-relaxed">
-              Due to the sensitive, perishable, and research‑grade nature of our
-              peptide compounds, all sales are considered final once an order has
-              been fulfilled and shipped. We cannot re‑certify, retest, or restock
-              opened or used compounds once they leave our custody. However, we
-              stand behind our quality and are committed to making things right when
-              the issue is on our end.
+            <h2 className="text-xl font-serif text-[#FAF9F6] mb-4">
+              General Policy
+            </h2>
+            <p className="text-[#FAF9F6]/55 leading-relaxed">
+              We want you to be completely confident in your purchase. Unworn
+              items in their original condition — with tags, seals and
+              authentication documentation intact — may be returned within 14
+              days of delivery for a refund or exchange. Because each piece is
+              unique and removed from sale once purchased, we ask that you
+              inspect your order promptly upon arrival.
             </p>
           </section>
 
-          {/* Eligible for Refund or Reship */}
+          {/* Eligible */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
-              <RefreshCw className="h-5 w-5 text-gray-500" />
-              Eligible for Refund or Reship
+            <h2 className="text-xl font-serif text-[#FAF9F6] mb-4 flex items-center gap-2">
+              <RefreshCw className="h-5 w-5 text-[#C8A45D]" />
+              Eligible for Return or Refund
             </h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm text-gray-300 border-collapse">
+              <table className="w-full text-sm text-[#FAF9F6]/55 border-collapse">
                 <thead>
-                  <tr className="border-b border-white/10 text-left text-[#09090B]">
-                    <th className="py-2 pr-4 font-medium">Situation</th>
-                    <th className="py-2 pl-4 font-medium">Resolution</th>
+                  <tr className="border-b border-[#C8A45D]/15 text-left text-[#FAF9F6]">
+                    <th className="py-2.5 pr-4 font-medium">Situation</th>
+                    <th className="py-2.5 pl-4 font-medium">Resolution</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-[#C8A45D]/10">
                   <tr>
-                    <td className="py-2 pr-4">Wrong item received</td>
-                    <td className="py-2 pl-4">Full refund or reship at our cost</td>
+                    <td className="py-2.5 pr-4">Unworn, tags and seals intact, returned within 14 days</td>
+                    <td className="py-2.5 pl-4">Full refund or exchange</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-4">Visibly damaged in transit</td>
-                    <td className="py-2 pl-4">Full refund or reship at our cost</td>
+                    <td className="py-2.5 pr-4">Item not as described</td>
+                    <td className="py-2.5 pl-4">Full refund — we arrange return shipping</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-4">Lost in transit (confirmed by carrier)</td>
-                    <td className="py-2 pl-4">Full reship or store credit</td>
+                    <td className="py-2.5 pr-4">Damaged or lost in transit</td>
+                    <td className="py-2.5 pl-4">Full refund or replacement (insured)</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-4">Verified quality/purity issue (with documentation)</td>
-                    <td className="py-2 pl-4">Full refund or reship</td>
+                    <td className="py-2.5 pr-4">Verified authenticity concern</td>
+                    <td className="py-2.5 pl-4">Full refund under our Authenticity Guarantee</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-4">Order cancelled before shipment</td>
-                    <td className="py-2 pl-4">Full refund, no restocking fee</td>
+                    <td className="py-2.5 pr-4">Order cancelled before dispatch</td>
+                    <td className="py-2.5 pl-4">Full refund, no fee</td>
                   </tr>
                 </tbody>
               </table>
@@ -89,125 +100,89 @@ export default function RefundPolicyPage() {
 
           {/* Not Eligible */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-[#09090B] mb-4">Not Eligible for Refund</h2>
-            <ul className="list-disc pl-6 text-gray-300 space-y-2">
-              <li>Opened, reconstituted, or used products</li>
-              <li>Buyer’s remorse or change of mind after shipment</li>
-              <li>Improper storage or handling after delivery</li>
-              <li>Orders placed with incorrect shipping addresses provided by the customer</li>
-              <li>Delays caused by customs or international carriers outside our control</li>
+            <h2 className="text-xl font-serif text-[#FAF9F6] mb-4">
+              Not Eligible for Return
+            </h2>
+            <ul className="list-disc pl-6 text-[#FAF9F6]/55 space-y-2">
+              <li>Worn, altered or customized pieces</li>
+              <li>Items returned without tags, seals or documentation</li>
+              <li>Final-sale pieces, marked as such at purchase</li>
+              <li>Items damaged through improper care or storage after delivery</li>
+              <li>Orders refused at delivery for reasons other than damage</li>
             </ul>
           </section>
 
-          {/* How to File a Claim */}
+          {/* How to Return */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
-              <Clock className="h-5 w-5 text-gray-500" />
-              How to File a Claim
-              <span className="text-gray-400 text-sm font-normal ml-2">(Damaged / Wrong / Lost)</span>
+            <h2 className="text-xl font-serif text-[#FAF9F6] mb-4 flex items-center gap-2">
+              <Clock className="h-5 w-5 text-[#C8A45D]" />
+              How to Initiate a Return
             </h2>
-            <ol className="list-decimal pl-6 text-gray-300 space-y-2">
+            <ol className="list-decimal pl-6 text-[#FAF9F6]/55 space-y-2">
               <li>
-                <strong className="text-[#09090B]">Document it</strong> — Take clear
-                photos of the outer packaging, inner packaging, vials, and labels
-                upon receipt.
-              </li>
-              <li>
-                Contact us within <strong className="text-[#09090B]">48 hours</strong>{" "}
-                of the carrier’s confirmed delivery timestamp at{" "}
+                Contact us within{" "}
+                <strong className="text-[#FAF9F6]">14 days</strong> of delivery
+                at{" "}
                 <a
                   href="mailto:support@sashifit.com"
-                  className="text-gray-400 underline hover:text-[#09090B] transition-colors"
+                  className="text-[#C8A45D] hover:text-[#DFBE7A] transition-colors"
                 >
                   support@sashifit.com
-                </a>
-                .
+                </a>{" "}
+                with your order number.
               </li>
               <li>
-                Include your order number, photos, and a brief description of the
-                issue.
+                We will provide a prepaid, insured return label and
+                instructions for secure repackaging.
               </li>
               <li>
-                Our team will review and respond within{" "}
-                <strong className="text-[#09090B]">1–2 business days</strong>.
-              </li>
-              <li>
-                Approved claims will be resolved via full refund to the original
-                payment method or a priority reship — your choice.
+                Once the piece is received and passes our condition check, your
+                refund is issued within{" "}
+                <strong className="text-[#FAF9F6]">5–7 business days</strong>{" "}
+                to the original payment method.
               </li>
             </ol>
+            <p className="text-[#FAF9F6]/45 text-sm mt-3">
+              For hygiene and security, all returned pieces are re-inspected
+              before restocking.
+            </p>
           </section>
 
-          {/* Unopened / Unused Returns */}
+          {/* Exchanges & Store Credit */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
-              <Package className="h-5 w-5 text-gray-500" />
-              Unopened / Unused Returns
-              <span className="text-gray-400 text-sm font-normal ml-2">(Within 7 Days)</span>
+            <h2 className="text-xl font-serif text-[#FAF9F6] mb-4 flex items-center gap-2">
+              <Gem className="h-5 w-5 text-[#C8A45D]" />
+              Exchanges & Store Credit
             </h2>
-            <p className="text-gray-300 leading-relaxed">
-              If you ordered the wrong product and it is completely unopened and in
-              original sealed condition, we may accept a return within 7 days of
-              delivery.
+            <p className="text-[#FAF9F6]/55 leading-relaxed">
+              Prefer a different piece? Exchanges are processed as a return
+              plus a new order, so your preferred item can be reserved
+              immediately. Store credit is issued at the full purchase amount
+              and never expires — a popular choice among our collectors.
             </p>
-            <ul className="list-disc pl-6 text-gray-300 space-y-2 mt-3">
-              <li>Customer is responsible for return shipping costs.</li>
-              <li>
-                A <strong className="text-[#09090B]">15% restocking fee</strong> applies
-                to cover re‑inspection and documentation.
-              </li>
-              <li>
-                Refund is issued within 5–7 business days of confirmed receipt.
-              </li>
-            </ul>
           </section>
 
-          {/* Temperature-Sensitive Products */}
+          {/* Repairs & Servicing */}
           <section className="mb-8">
-            <h2 className="text-xl font-bold text-[#09090B] mb-4 flex items-center gap-2">
-              <AlertCircle className="h-5 w-5 text-gray-500" />
-              Temperature‑Sensitive Products
+            <h2 className="text-xl font-serif text-[#FAF9F6] mb-4 flex items-center gap-2">
+              <Package className="h-5 w-5 text-[#C8A45D]" />
+              Repairs & Servicing
             </h2>
-            <p className="text-gray-300 leading-relaxed">
-              All peptides are shipped with appropriate cold‑chain packaging. We
-              are not responsible for degradation caused by carrier delays beyond{" "}
-              <strong className="text-[#09090B]">5 business days</strong> for domestic
-              orders or <strong className="text-[#09090B]">15 days</strong> for
-              international orders. We strongly recommend selecting expedited
-              shipping and shipping insurance at checkout.
+            <p className="text-[#FAF9F6]/55 leading-relaxed">
+              Timepieces and leather goods develop character with wear — and
+              sometimes need expert attention. Our concierge can arrange
+              servicing and repair with trusted specialists. Contact us for an
+              assessment and estimate before sending any piece.
             </p>
           </section>
 
-          {/* Chargebacks */}
-          <section className="mb-8">
-            <h2 className="text-xl font-bold text-[#09090B] mb-4">Chargebacks</h2>
-            <p className="text-gray-300 leading-relaxed">
-              We take chargeback disputes seriously. If you have an issue with your
-              order, please contact us first — we almost always make it right.
-              Unjustified chargebacks will be contested with full documentation
-              including order records, shipping confirmation, and photographic
-              evidence submitted to your financial institution.
-            </p>
-          </section>
-
-          {/* Shipping Insurance */}
-          <section className="mb-8">
-            <h2 className="text-xl font-bold text-[#09090B] mb-4">Shipping Insurance</h2>
-            <p className="text-gray-300 leading-relaxed">
-              We offer optional shipping insurance at checkout (recommended for all
-              orders over $100). Insured orders that are lost, stolen, or damaged
-              in transit are eligible for immediate reship or full refund without
-              additional review delays.
-            </p>
-          </section>
-
-          {/* Footer / Contact */}
-          <div className="border-t border-white/10 pt-6 mt-8 text-xs text-gray-500">
+          {/* Footer */}
+          <div className="border-t border-[#C8A45D]/15 pt-6 mt-8 text-xs text-[#FAF9F6]/35">
             <p>
-              For any questions or concerns, contact us at{" "}
+              Questions about a return? Contact us at{" "}
               <a
                 href="mailto:support@sashifit.com"
-                className="underline hover:text-gray-300 transition-colors"
+                className="text-[#C8A45D]/80 hover:text-[#DFBE7A] transition-colors"
               >
                 support@sashifit.com
               </a>

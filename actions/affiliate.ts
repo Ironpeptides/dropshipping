@@ -4,9 +4,11 @@
 import { db } from "@/prisma/db";
 import { getAuthenticatedUser } from "@/config/useAuth";
 
+import { assertPermission, ForbiddenError } from "@/lib/auth/guards.server";
+
 export async function getMyAffiliateStats() {
   try {
-    const user = await getAuthenticatedUser();
+  const user =  await assertPermission("affilliate.read");
 
     const [coupons, commissions] = await Promise.all([
       db.coupon.findMany({
@@ -75,7 +77,7 @@ export async function getMyAffiliateStats() {
 
 export async function getMyAffiliateOrders() {
   try {
-    const user = await getAuthenticatedUser();
+    const user =  await assertPermission("affilliate.read.own");
 
     // Fetch all orders that used one of this affiliate's coupons
     const couponCodes = await db.coupon

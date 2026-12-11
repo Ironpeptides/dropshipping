@@ -70,7 +70,7 @@ const fallbackCategories: NavCategory[] = [
 
 // NOTE: /authentication is an assumed route — point it at your real page.
 const authenticationLinks = [
-  { icon: ShieldCheck, title: "Our Authentication", href: "/authentication" },
+  { icon: ShieldCheck, title: "Our Authentication", href: "/legal/authentication-guarantee" },
   { icon: Truck, title: "Shipping & Insurance", href: "/legal/shipping-policy" },
   { icon: ReceiptText, title: "Returns & Refunds", href: "/legal/refund-policy" },
   { icon: Gavel, title: "Terms of Service", href: "/legal/terms-of-service" },

@@ -7,17 +7,15 @@ import Link from "next/link";
 import { sendForm, type FormState } from "@/actions/contactUs";
 import {
   Mail,
-  Building2,
+  Gem,
   ShieldCheck,
   Clock,
   MapPin,
   Globe,
-  FileCheck,
   Truck,
-  FlaskConical,
+  Sparkles,
   AlertCircle,
   Send,
-  MessageSquare,
   CheckCircle,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -26,22 +24,11 @@ import { toast } from "sonner";
 const MapView = dynamic(() => import("./map-view"), {
   ssr: false,
   loading: () => (
-    <div className="h-[280px] rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-500">
+    <div className="h-[280px] bg-[#131316] border border-[#C8A45D]/15 flex items-center justify-center text-[#FAF9F6]/40 text-xs uppercase tracking-[0.2em]">
       Loading map…
     </div>
   ),
 });
-
-// Option B: Super-light iframe - uncomment below and remove Option A (and the dynamic import)
-// const MapView = () => (
-//   <iframe
-//     title="Location map"
-//     src="https://www.openstreetmap.org/export/embed.html?bbox=-75.55%2C39.73%2C-75.53%2C39.75&layer=mapnik&marker=39.74%2C-75.54"
-//     className="h-[280px] w-full rounded-xl border border-white/10"
-//     loading="lazy"
-//     allowFullScreen
-//   />
-// );
 
 // Type guard to check if error has field-specific errors
 function hasFieldErrors(
@@ -73,6 +60,10 @@ export function ContactClient() {
       setLastSubmissionState("success");
       setShowSuccess(true);
       formRef.current?.reset();
+
+      toast.success("Message received", {
+        description: "Our concierge team will respond within 24 hours.",
+      });
 
       // Auto-hide success message after 5 seconds
       const timer = setTimeout(() => {
@@ -109,116 +100,142 @@ export function ContactClient() {
     return undefined;
   };
 
-  if (showSuccess) {
-    toast.success(
-      "Message sent successfully! Our team will respond within 24 business hours."
-    );
-    setShowSuccess(false);
-  }
+  const fieldClass =
+    "w-full px-4 py-2.5 bg-[#131316] border border-[#C8A45D]/15 text-[#FAF9F6] placeholder:text-[#FAF9F6]/25 focus:outline-none focus:border-[#C8A45D] transition-colors text-sm";
+
+  const labelClass =
+    "block text-[11px] font-medium uppercase tracking-[0.2em] text-[#FAF9F6]/60 mb-1.5";
 
   return (
-    <div className="min-h-screen bg-black pt-24 pb-16">
-      <div className="container max-w-7xl mx-auto px-4">
+    <div className="min-h-screen bg-[#09090B] text-[#FAF9F6] pt-24 pb-16 relative overflow-hidden">
+      {/* Ambient décor — matches home layout */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed left-[-10%] top-[-10%] h-[500px] w-[500px] rounded-full bg-[#C8A45D]/8 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed bottom-[-10%] right-[-10%] h-[500px] w-[500px] rounded-full bg-[#C8A45D]/5 blur-[120px]"
+      />
+
+      <div className="container max-w-7xl mx-auto px-4 relative z-10">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 bg-white/5 rounded-full px-4 py-1.5 mb-4">
-            <MessageSquare className="h-4 w-4 text-gray-400" />
-            <span className="text-xs uppercase tracking-wider text-gray-400">
-              Get in Touch
-            </span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-[#09090B] mb-4 uppercase tracking-tight">
-            Contact <span className="text-gray-400">Our Team</span>
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8A45D] mb-4">
+            Client Care
+          </p>
+          <h1 className="font-serif text-4xl md:text-5xl font-medium tracking-tight mb-4">
+            Contact Our Concierge
           </h1>
-          <p className="text-gray-400 leading-relaxed">
-            For research inquiries, institutional accounts, or technical
-            support—our team responds within 24 business hours.
+          <div
+            aria-hidden="true"
+            className="h-px w-16 mx-auto mb-5"
+            style={{
+              background:
+                "linear-gradient(90deg, transparent, rgba(200,164,93,0.8), transparent)",
+            }}
+          />
+          <p className="text-[#FAF9F6]/50 leading-relaxed text-sm">
+            Questions about a piece, an order, or authentication — our
+            concierge team responds within 24 hours.
           </p>
         </div>
 
         {/* Contact Methods Grid */}
         <div className="grid md:grid-cols-3 gap-6 mb-16">
-          <div className="border border-white/10 rounded-xl p-6 bg-white/5 text-center hover:border-white/20 transition-colors">
-            <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
-              <Mail className="h-6 w-6 text-gray-300" />
+          <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50 text-center hover:border-[#C8A45D]/40 transition-colors">
+            <div className="w-12 h-12 flex items-center justify-center mx-auto mb-4 border border-[#C8A45D]/30">
+              <Mail className="h-5 w-5 text-[#DFBE7A]" />
             </div>
-            <h3 className="text-lg font-bold text-[#09090B] mb-2">Email Us</h3>
-            <p className="text-gray-400 text-sm mb-3">
-              For general and research inquiries
+            <h3 className="font-serif text-lg text-[#FAF9F6] mb-2">Client Care</h3>
+            <p className="text-[#FAF9F6]/45 text-sm mb-3">
+              For orders, sizing and general inquiries
             </p>
             <a
               href="mailto:support@sashifit.com"
-              className="text-gray-300 text-sm hover:text-[#09090B] transition-colors"
+              className="text-[#C8A45D] text-sm hover:text-[#DFBE7A] transition-colors"
             >
               support@sashifit.com
             </a>
-            <p className="text-gray-500 text-xs mt-3">Response within 24 hours</p>
+            <p className="text-[#FAF9F6]/30 text-xs mt-3 uppercase tracking-[0.15em]">
+              Response within 24 hours
+            </p>
           </div>
 
-          <div className="border border-white/10 rounded-xl p-6 bg-white/5 text-center hover:border-white/20 transition-colors">
-            <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
-              <Building2 className="h-6 w-6 text-gray-300" />
+          <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50 text-center hover:border-[#C8A45D]/40 transition-colors">
+            <div className="w-12 h-12 flex items-center justify-center mx-auto mb-4 border border-[#C8A45D]/30">
+              <Gem className="h-5 w-5 text-[#DFBE7A]" />
             </div>
-            <h3 className="text-lg font-bold text-[#09090B] mb-2">
-              Bulk & Institutional
+            <h3 className="font-serif text-lg text-[#FAF9F6] mb-2">
+              Private Clients
             </h3>
-            <p className="text-gray-400 text-sm mb-3">
-              For universities and pharmaceutical R&D
+            <p className="text-[#FAF9F6]/45 text-sm mb-3">
+              Sourcing, corporate gifting and collection advisory
             </p>
             <a
               href="mailto:support@sashifit.com"
-              className="text-gray-300 text-sm hover:text-[#09090B] transition-colors"
+              className="text-[#C8A45D] text-sm hover:text-[#DFBE7A] transition-colors"
             >
               support@sashifit.com
             </a>
-            <p className="text-gray-500 text-xs mt-3">Volume pricing available</p>
+            <p className="text-[#FAF9F6]/30 text-xs mt-3 uppercase tracking-[0.15em]">
+              By appointment
+            </p>
           </div>
 
-          <div className="border border-white/10 rounded-xl p-6 bg-white/5 text-center hover:border-white/20 transition-colors">
-            <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
-              <ShieldCheck className="h-6 w-6 text-gray-300" />
+          <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50 text-center hover:border-[#C8A45D]/40 transition-colors">
+            <div className="w-12 h-12 flex items-center justify-center mx-auto mb-4 border border-[#C8A45D]/30">
+              <ShieldCheck className="h-5 w-5 text-[#DFBE7A]" />
             </div>
-            <h3 className="text-lg font-bold text-[#09090B] mb-2">
-              Compliance & Legal
+            <h3 className="font-serif text-lg text-[#FAF9F6] mb-2">
+              Authentication
             </h3>
-            <p className="text-gray-400 text-sm mb-3">
-              For regulatory and legal inquiries
+            <p className="text-[#FAF9F6]/45 text-sm mb-3">
+              Verification, provenance and repair inquiries
             </p>
             <a
               href="mailto:support@sashifit.com"
-              className="text-gray-300 text-sm hover:text-[#09090B] transition-colors"
+              className="text-[#C8A45D] text-sm hover:text-[#DFBE7A] transition-colors"
             >
               support@sashifit.com
             </a>
-            <p className="text-gray-500 text-xs mt-3">
-              Confidential communication
+            <p className="text-[#FAF9F6]/30 text-xs mt-3 uppercase tracking-[0.15em]">
+              Confidential handling
             </p>
           </div>
         </div>
 
         {/* Two Column Layout: Form + Info */}
         <div className="grid lg:grid-cols-3 gap-12">
-          {/* Contact Form (unchanged) */}
+          {/* Contact Form */}
           <div className="lg:col-span-2">
-            {/* ... exact same form code as before, no changes needed ... */}
-            <div className="border border-white/10 rounded-xl bg-white/5 p-6 md:p-8">
-              <h2 className="text-2xl font-bold text-[#09090B] mb-2">
+            <div className="border border-[#C8A45D]/15 bg-[#131316]/50 p-6 md:p-8">
+              <h2 className="font-serif text-2xl text-[#FAF9F6] mb-2">
                 Send an Inquiry
               </h2>
-              <p className="text-gray-400 text-sm mb-6">
-                Please complete the form below. All fields are required.
+              <p className="text-[#FAF9F6]/45 text-sm mb-6">
+                Please complete the form below. All fields marked * are
+                required.
               </p>
 
               {/* Success Message */}
               {showSuccess && (
-                <div className="mb-6 p-4 bg-green-500/10 border border-green-500/20 rounded-lg flex items-center gap-3">
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                <div className="mb-6 p-4 bg-emerald-500/10 border border-emerald-500/25 flex items-center gap-3">
+                  <CheckCircle className="h-5 w-5 text-emerald-400 shrink-0" />
                   <div>
-                    <p className="text-green-500 font-medium">
-                      Message sent successfully!
+                    <p className="text-emerald-400 font-medium text-sm">
+                      Message sent successfully
                     </p>
-                    <p className="text-green-400/70 text-sm">
-                      Our team will respond within 24 business hours.
+                    <p className="text-emerald-400/60 text-xs">
+                      Our concierge team will respond within 24 hours.
                     </p>
                   </div>
                 </div>
@@ -226,51 +243,45 @@ export function ContactClient() {
 
               {/* Global Error Message */}
               {getFormError() && (
-                <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-lg">
-                  <p className="text-red-500 text-sm">{getFormError()}</p>
+                <div className="mb-6 p-4 bg-red-500/10 border border-red-500/25">
+                  <p className="text-red-400 text-sm">{getFormError()}</p>
                 </div>
               )}
 
               <form ref={formRef} action={formAction} className="space-y-5">
                 <div className="grid md:grid-cols-2 gap-5">
                   <div>
-                    <label
-                      htmlFor="name"
-                      className="block text-sm font-medium text-gray-300 mb-1"
-                    >
-                      Full Name <span className="text-gray-500">*</span>
+                    <label htmlFor="name" className={labelClass}>
+                      Full Name <span className="text-[#C8A45D]">*</span>
                     </label>
                     <input
                       type="text"
                       id="name"
                       name="name"
                       required
-                      className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-[#09090B] placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
-                      placeholder="Dr. Jane Smith"
+                      className={fieldClass}
+                      placeholder="Your full name"
                     />
                     {getFieldError("name") && (
-                      <p className="text-red-500 text-xs mt-1">
+                      <p className="text-red-400/90 text-xs mt-1">
                         {getFieldError("name")}
                       </p>
                     )}
                   </div>
                   <div>
-                    <label
-                      htmlFor="email"
-                      className="block text-sm font-medium text-gray-300 mb-1"
-                    >
-                      Email Address <span className="text-gray-500">*</span>
+                    <label htmlFor="email" className={labelClass}>
+                      Email Address <span className="text-[#C8A45D]">*</span>
                     </label>
                     <input
                       type="email"
                       id="email"
                       name="email"
                       required
-                      className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-[#09090B] placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
-                      placeholder="jane.smith@university.edu"
+                      className={fieldClass}
+                      placeholder="you@example.com"
                     />
                     {getFieldError("email") && (
-                      <p className="text-red-500 text-xs mt-1">
+                      <p className="text-red-400/90 text-xs mt-1">
                         {getFieldError("email")}
                       </p>
                     )}
@@ -279,52 +290,44 @@ export function ContactClient() {
 
                 <div className="grid md:grid-cols-2 gap-5">
                   <div>
-                    <label
-                      htmlFor="institution"
-                      className="block text-sm font-medium text-gray-300 mb-1"
-                    >
-                      Institution / Laboratory
+                    <label htmlFor="institution" className={labelClass}>
+                      Company (optional)
                     </label>
                     <input
                       type="text"
                       id="institution"
                       name="institution"
-                      className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-[#09090B] placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
-                      placeholder="University of Example"
+                      className={fieldClass}
+                      placeholder="For business or gifting inquiries"
                     />
                     {getFieldError("institution") && (
-                      <p className="text-red-500 text-xs mt-1">
+                      <p className="text-red-400/90 text-xs mt-1">
                         {getFieldError("institution")}
                       </p>
                     )}
                   </div>
                   <div>
-                    <label
-                      htmlFor="inquiryType"
-                      className="block text-sm font-medium text-gray-300 mb-1"
-                    >
-                      Inquiry Type <span className="text-gray-500">*</span>
+                    <label htmlFor="inquiryType" className={labelClass}>
+                      Inquiry Type <span className="text-[#C8A45D]">*</span>
                     </label>
                     <select
                       id="inquiryType"
                       name="inquiryType"
                       required
                       defaultValue=""
-                      className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-[#09090B] focus:outline-none focus:border-gray-500 transition-colors"
+                      className={fieldClass}
                     >
                       <option value="" disabled>
                         Select inquiry type
                       </option>
-                      <option value="general">General Research Inquiry</option>
-                      <option value="bulk">Bulk / Wholesale Order</option>
-                      <option value="technical">Technical Support</option>
-                      <option value="compliance">Compliance Question</option>
-                      <option value="institutional">
-                        Institutional Account
-                      </option>
+                      <option value="general">General Inquiry</option>
+                      <option value="bulk">Sourcing & Private Clients</option>
+                      <option value="technical">Order Support</option>
+                      <option value="compliance">Authentication & Provenance</option>
+                      <option value="institutional">Press & Partnerships</option>
                     </select>
                     {getFieldError("inquiryType") && (
-                      <p className="text-red-500 text-xs mt-1">
+                      <p className="text-red-400/90 text-xs mt-1">
                         {getFieldError("inquiryType")}
                       </p>
                     )}
@@ -332,61 +335,59 @@ export function ContactClient() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="subject"
-                    className="block text-sm font-medium text-gray-300 mb-1"
-                  >
-                    Subject <span className="text-gray-500">*</span>
+                  <label htmlFor="subject" className={labelClass}>
+                    Subject <span className="text-[#C8A45D]">*</span>
                   </label>
                   <input
                     type="text"
                     id="subject"
                     name="subject"
                     required
-                    className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-[#09090B] placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
-                    placeholder="Inquiry regarding peptide purity specifications"
+                    className={fieldClass}
+                    placeholder="e.g. Question about a reference number"
                   />
                   {getFieldError("subject") && (
-                    <p className="text-red-500 text-xs mt-1">
+                    <p className="text-red-400/90 text-xs mt-1">
                       {getFieldError("subject")}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-sm font-medium text-gray-300 mb-1"
-                  >
-                    Message <span className="text-gray-500">*</span>
+                  <label htmlFor="message" className={labelClass}>
+                    Message <span className="text-[#C8A45D]">*</span>
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     required
                     rows={5}
-                    className="w-full px-4 py-2 bg-black border border-white/10 rounded-md text-[#09090B] placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors resize-none"
-                    placeholder="Please provide details about your research needs, including compound names, quantities, and any specific purity requirements..."
+                    className={fieldClass + " resize-none"}
+                    placeholder="Tell us about the piece, your order number, or how we can help…"
                   />
                   {getFieldError("message") && (
-                    <p className="text-red-500 text-xs mt-1">
+                    <p className="text-red-400/90 text-xs mt-1">
                       {getFieldError("message")}
                     </p>
                   )}
                 </div>
 
-                <div className="bg-amber-500/5 border border-amber-500/20 rounded-lg p-3 flex items-start gap-2">
-                  <AlertCircle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                  <p className="text-amber-400/70 text-xs">
-                    By submitting this form, you confirm that all products will
-                    be used for legitimate laboratory research purposes only.
+                <div className="bg-[#C8A45D]/5 border border-[#C8A45D]/20 p-3 flex items-start gap-2">
+                  <AlertCircle className="h-4 w-4 text-[#DFBE7A] shrink-0 mt-0.5" />
+                  <p className="text-[#DFBE7A]/70 text-xs leading-relaxed">
+                    Your details are handled confidentially and used only to
+                    respond to your inquiry.
                   </p>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full md:w-auto px-8 py-2.5 bg-white text-black font-medium rounded-md hover:bg-gray-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="group relative w-full md:w-auto px-10 py-3 bg-[#C8A45D] text-[#09090B] text-xs font-semibold uppercase tracking-[0.2em] overflow-hidden transition-all duration-300 hover:bg-[#DFBE7A] hover:shadow-[0_0_30px_rgba(200,164,93,0.25)] flex items-center justify-center gap-2"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                  />
                   <Send className="h-4 w-4" /> Send Message
                 </button>
               </form>
@@ -395,88 +396,91 @@ export function ContactClient() {
 
           {/* Information Sidebar */}
           <div className="space-y-6">
-            {/* Business Hours (unchanged) */}
-            <div className="border border-white/10 rounded-xl p-6 bg-white/5">
+            {/* Client Care Hours */}
+            <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50">
               <div className="flex items-center gap-3 mb-4">
-                <Clock className="h-5 w-5 text-gray-400" />
-                <h3 className="font-bold text-[#09090B]">Business Hours</h3>
+                <Clock className="h-5 w-5 text-[#DFBE7A]" />
+                <h3 className="font-serif text-[#FAF9F6]">Client Care Hours</h3>
               </div>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-gray-400">Monday - Friday</span>
-                  <span className="text-[#09090B]">09:00 - 18:00 EST</span>
+                  <span className="text-[#FAF9F6]/45">Monday – Friday</span>
+                  <span className="text-[#FAF9F6]">09:00 – 18:00 EST</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-400">Saturday</span>
-                  <span className="text-[#09090B]">10:00 - 15:00 EST</span>
+                  <span className="text-[#FAF9F6]/45">Saturday</span>
+                  <span className="text-[#FAF9F6]">10:00 – 15:00 EST</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-400">Sunday</span>
-                  <span className="text-gray-500">Closed</span>
+                  <span className="text-[#FAF9F6]/45">Sunday</span>
+                  <span className="text-[#FAF9F6]/30">Closed</span>
                 </div>
               </div>
-              <div className="border-t border-white/10 mt-4 pt-4 text-xs text-gray-500">
-                <p>Support available 24/7 for urgent shipping inquiries.</p>
+              <div className="border-t border-[#C8A45D]/15 mt-4 pt-4 text-xs text-[#FAF9F6]/35">
+                <p>Priority assistance for in-transit shipments.</p>
               </div>
             </div>
 
-            {/* Warehouse / HQ */}
-            <div className="border border-white/10 rounded-xl p-6 bg-white/5">
+            {/* Operations Center */}
+            <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50">
               <div className="flex items-center gap-3 mb-4">
-                <MapPin className="h-5 w-5 text-gray-400" />
-                <h3 className="font-bold text-[#09090B]">Operations Center</h3>
+                <MapPin className="h-5 w-5 text-[#DFBE7A]" />
+                <h3 className="font-serif text-[#FAF9F6]">Atelier & Fulfillment</h3>
               </div>
-              <p className="text-gray-300 text-sm mb-1">Sashifit LLC</p>
-              <p className="text-gray-400 text-sm">123 Research Drive</p>
-              <p className="text-gray-400 text-sm">Wilmington, DE 19801</p>
-              <p className="text-gray-500 text-xs mt-3">
+              <p className="text-[#FAF9F6]/70 text-sm mb-1">Sashifit LLC</p>
+              <p className="text-[#FAF9F6]/45 text-sm">123 Atelier Row</p>
+              <p className="text-[#FAF9F6]/45 text-sm">Wilmington, DE 19801</p>
+              <p className="text-[#FAF9F6]/30 text-xs mt-3">
                 By appointment only. No public retail.
               </p>
             </div>
 
-            {/* Quick Links (unchanged) */}
-            <div className="border border-white/10 rounded-xl p-6 bg-white/5">
+            {/* Quick Resources */}
+            <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50">
               <div className="flex items-center gap-3 mb-4">
-                <Globe className="h-5 w-5 text-gray-400" />
-                <h3 className="font-bold text-[#09090B]">Quick Resources</h3>
+                <Globe className="h-5 w-5 text-[#DFBE7A]" />
+                <h3 className="font-serif text-[#FAF9F6]">Client Resources</h3>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <Link
-                  href="/legal/research-use-policy"
-                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#09090B] transition-colors"
+                  href="/legal/authentication-guarantee"
+                  className="flex items-center gap-2 text-sm text-[#FAF9F6]/45 hover:text-[#DFBE7A] transition-colors"
                 >
-                  <FileCheck className="h-3.5 w-3.5" /> Research Use Policy
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#C8A45D]" />
+                  Authentication Guarantee
                 </Link>
                 <Link
                   href="/legal/shipping-policy"
-                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#09090B] transition-colors"
+                  className="flex items-center gap-2 text-sm text-[#FAF9F6]/45 hover:text-[#DFBE7A] transition-colors"
                 >
-                  <Truck className="h-3.5 w-3.5" /> Shipping & Import
+                  <Truck className="h-3.5 w-3.5 text-[#C8A45D]" />
+                  Shipping & Returns
                 </Link>
                 <Link
-                  href="/legal/quality-assurance"
-                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#09090B] transition-colors"
+                  href="/legal/care-and-repair"
+                  className="flex items-center gap-2 text-sm text-[#FAF9F6]/45 hover:text-[#DFBE7A] transition-colors"
                 >
-                  <FlaskConical className="h-3.5 w-3.5" /> Quality Assurance
+                  <Sparkles className="h-3.5 w-3.5 text-[#C8A45D]" />
+                  Care & Repair
                 </Link>
               </div>
             </div>
 
-            {/* Emergency - now email only, phone removed */}
-            <div className="border border-red-500/20 rounded-xl p-6 bg-red-500/5">
+            {/* Urgent in-transit orders */}
+            <div className="border border-red-900/40 p-6 bg-red-950/20">
               <div className="flex items-center gap-3 mb-2">
                 <AlertCircle className="h-5 w-5 text-red-400" />
-                <h3 className="font-bold text-red-400 text-sm uppercase tracking-wider">
-                  Laboratory Emergency
+                <h3 className="text-red-400 text-[11px] font-medium uppercase tracking-[0.2em]">
+                  Urgent Order Issue
                 </h3>
               </div>
-              <p className="text-gray-300 text-xs">
-                For safety data sheets (SDS) or chemical exposure protocols,
-                contact our 24/7 safety team by email:
+              <p className="text-[#FAF9F6]/50 text-xs leading-relaxed">
+                For time-sensitive concerns about a shipment in transit,
+                contact our client care team:
               </p>
               <a
                 href="mailto:support@sashifit.com"
-                className="text-[#09090B] text-sm font-mono mt-2 inline-block hover:underline"
+                className="text-[#FAF9F6] text-sm mt-2 inline-block hover:text-[#DFBE7A] transition-colors"
               >
                 support@sashifit.com
               </a>
@@ -484,29 +488,34 @@ export function ContactClient() {
           </div>
         </div>
 
-        {/* Map Section - now interactive */}
+        {/* Map Section */}
         <div className="mt-16">
-          <div className="relative rounded-xl overflow-hidden border border-white/10">
+          <div className="relative border border-[#C8A45D]/15 overflow-hidden">
             <MapView />
-            <div className="absolute bottom-4 left-4 bg-black/80 backdrop-blur-sm rounded-md px-3 py-1.5 z-10">
-              <p className="text-gray-300 text-xs">
-                📍 Main Distribution Center • Wilmington, DE
+            <div className="absolute bottom-4 left-4 bg-[#09090B]/85 backdrop-blur-sm border border-[#C8A45D]/25 px-3 py-1.5 z-10">
+              <p className="text-[#FAF9F6]/70 text-xs tracking-[0.1em]">
+                Main Fulfillment Center · Wilmington, DE
               </p>
             </div>
           </div>
         </div>
 
         {/* Footer Note */}
-        <div className="border-t border-white/10 mt-12 pt-8 text-center text-xs text-gray-500">
+        <div className="border-t border-[#C8A45D]/15 mt-12 pt-8 text-center text-xs text-[#FAF9F6]/35">
           <p>
-            For media inquiries or partnership opportunities, please
-            contact support@sashifit.com
+            For press and partnership inquiries, please contact{" "}
+            <a
+              href="mailto:support@sashifit.com"
+              className="text-[#C8A45D]/80 hover:text-[#DFBE7A] transition-colors"
+            >
+              support@sashifit.com
+            </a>
           </p>
           <p className="mt-2">
             All communication is subject to our{" "}
             <Link
               href="/legal/privacy-policy"
-              className="underline hover:text-[#09090B]"
+              className="underline underline-offset-2 hover:text-[#DFBE7A] transition-colors"
             >
               Privacy Policy
             </Link>

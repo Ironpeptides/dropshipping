@@ -15,8 +15,8 @@ const carouselItems = [
   },
   {
     image: "/images/slide-3.jpg",
-    title: "Sashifit for research",
-    subtitle: "Order your batch today",
+    title: "Sashifit for fashion",
+    subtitle: "Order your style today",
   },
 ];
 

@@ -3,6 +3,7 @@
 
 import { db } from "@/prisma/db";
 import { revalidatePath } from "next/cache";
+import { assertPermission, ForbiddenError } from "@/lib/auth/guards.server";
 
 
 interface GetProductBySlugResponse {
@@ -191,7 +192,7 @@ export async function getProductWithDefaults(slug: string) {
 export async function prefetchProducts(slugs: string[]) {
   try {
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 
-                    (process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : 'https://yourdomain.com');
+                    (process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : 'https://sashifit.com');
     
     const promises = slugs.map(slug => 
       fetch(`${baseUrl}/api/products/slug/${slug}`, {
@@ -235,6 +236,7 @@ export async function createProduct(data: {
   categoryId?: string;
   orgId?: string;  // Make it optional
 }) {
+  await assertPermission("products.create");
   try {
     const { categoryId, orgId, ...rest } = data;  
     
@@ -275,6 +277,7 @@ export type UpdateProductInput = Partial<{
 }>;
 
 export async function updateProduct(id: string, data: UpdateProductInput) {
+  await assertPermission("products.update");
   try {
     const product = await db.product.update({ where: { id }, data });
     revalidateProductPaths(product.slug, product.id);
@@ -291,6 +294,7 @@ export async function updateProductField(
   field: string,
   value: string | number | boolean
 ) {
+  await assertPermission("products.update");
   try {
     const product = await db.product.update({
       where: { id: productId },
@@ -305,6 +309,7 @@ export async function updateProductField(
 }
 
 export async function deleteProduct(id: string) {
+  await assertPermission("products.delete");
   try {
     await db.product.delete({ where: { id } });
     revalidatePath("/dashboard/products");
@@ -326,6 +331,7 @@ export async function addProductImage(
   order: number,
   alt?: string
 ) {
+  await assertPermission("products.update");
   try {
     // If this is the first image, make it primary automatically
     const existingCount = await db.productImage.count({ where: { productId } });
@@ -350,6 +356,7 @@ export async function setPrimaryProductImage(
   productId: string,
   imageId: string
 ) {
+  await assertPermission("products.update");
   try {
     // Unset all, then set the chosen one — do it in a transaction
     await db.$transaction([
@@ -371,6 +378,7 @@ export async function setPrimaryProductImage(
 }
 
 export async function deleteProductImage(imageId: string) {
+  await assertPermission("products.delete");
   try {
     const deleted = await db.productImage.delete({ where: { id: imageId } });
 
@@ -401,6 +409,7 @@ export async function deleteProductImage(imageId: string) {
 // ============================================================
 
  export async function setProductCertificate(productId: string, url: string) {
+  await assertPermission("products.update");
   try {
     // One certificate per product — upsert pattern: delete existing, create new
     await db.productCertificate.deleteMany({ where: { productId } });
@@ -416,6 +425,7 @@ export async function deleteProductImage(imageId: string) {
 }
 
 export async function deleteProductCertificate(certificateId: string) {
+  await assertPermission("products.delete");
   try {
     await db.productCertificate.delete({ where: { id: certificateId } });
     revalidatePath("/dashboard/products");
@@ -431,6 +441,7 @@ export async function deleteProductCertificate(certificateId: string) {
 // ============================================================
 
 export async function getProductVariants(orgId?: string) {
+  await assertPermission("products.read");
   try {
     return await db.productVariant.findMany({
       include: {
@@ -445,6 +456,7 @@ export async function getProductVariants(orgId?: string) {
 }
 
 export async function getVariantsByProductId(productId: string) {
+  await assertPermission("products.read");
   try {
     return await db.productVariant.findMany({
       where: { productId },
@@ -471,6 +483,7 @@ export async function addProductVariant(
   productId: string,
   data: AddVariantInput
 ) {
+  await assertPermission("products.create");
   try {
     const variant = await db.productVariant.create({
       data: { ...data, productId },
@@ -489,6 +502,7 @@ export async function updateProductVariant(
   variantId: string,
   data: Partial<AddVariantInput>
 ) {
+  await assertPermission("products.update");
   try {
     const variant = await db.productVariant.update({
       where: { id: variantId },
@@ -503,6 +517,7 @@ export async function updateProductVariant(
 }
 
 export async function deleteProductVariant(variantId: string) {
+  await assertPermission("products.delete");
   try {
     await db.productVariant.delete({ where: { id: variantId } });
     revalidatePath("/dashboard/products");
@@ -518,6 +533,7 @@ export async function deleteProductVariant(variantId: string) {
 // ============================================================
 
 export async function getProductBatches(orgId?: string) {
+  await assertPermission("products.read");
   try {
     return await db.batch.findMany({
       include: {
@@ -532,6 +548,7 @@ export async function getProductBatches(orgId?: string) {
 }
 
 export async function getBatchesByProductId(productId: string) {
+  await assertPermission("products.read");
   try {
     return await db.batch.findMany({
       where: { productId },
@@ -554,6 +571,7 @@ export type AddBatchInput = {
 
 // Used by BatchesTab — returns the full batch record directly
 export async function addProductBatch(productId: string, data: AddBatchInput) {
+  await assertPermission("products.create");
   try {
     const batch = await db.batch.create({
       data: { ...data, productId },
@@ -570,6 +588,7 @@ export async function updateProductBatch(
   batchId: string,
   data: Partial<AddBatchInput>
 ) {
+  await assertPermission("products.update");
   try {
     const batch = await db.batch.update({
       where: { id: batchId },
@@ -584,6 +603,7 @@ export async function updateProductBatch(
 }
 
 export async function deleteProductBatch(batchId: string) {
+  await assertPermission("products.delete");
   try {
     await db.batch.delete({ where: { id: batchId } });
     revalidatePath("/dashboard/products");
@@ -606,6 +626,7 @@ function normalizeCategory(c: any) {
 }
 
 export async function getProductCategories(orgId?: string) {
+   await assertPermission("products.read");
   try {
     const categories = await db.category.findMany({
       include: {
@@ -622,6 +643,7 @@ export async function getProductCategories(orgId?: string) {
 }
 
 export async function getCategoryById(id: string) {
+  await assertPermission("products.read");
   try {
     return await db.category.findUnique({
       where: { id },
@@ -640,6 +662,7 @@ export type CategoryInput = {
 };
 
 export async function createCategory(data: CategoryInput) {
+  await assertPermission("categories.create");
   try {
     const slug =
       data.slug ?? data.title.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
@@ -653,6 +676,7 @@ export async function createCategory(data: CategoryInput) {
 }
 
 export async function updateCategory(id: string, data: Partial<CategoryInput>) {
+  await assertPermission("categories.update");
   try {
     const category = await db.category.update({ where: { id }, data });
     revalidatePath("/dashboard/products");
@@ -664,6 +688,7 @@ export async function updateCategory(id: string, data: Partial<CategoryInput>) {
 }
 
 export async function deleteCategory(id: string) {
+  await assertPermission("categories.delete");
   try {
     const category = await db.category.findUnique({
       where: { id },

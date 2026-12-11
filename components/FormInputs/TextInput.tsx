@@ -39,7 +39,7 @@ export default function TextInput({
       <div className="flex space-x-2 items-center">
         <label
           htmlFor={name}
-          className="block text-sm font-medium leading-6 text-[#09090B]"
+          className="block text-[11px] font-medium uppercase tracking-[0.2em] leading-6 text-[#FAF9F6]/60"
         >
           {label}
         </label>
@@ -47,11 +47,11 @@ export default function TextInput({
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <button>
-                  <CircleHelp className="w-4 h-4 text-slate-500" />
+                <button type="button">
+                  <CircleHelp className="w-3.5 h-3.5 text-[#C8A45D]/70" />
                 </button>
               </TooltipTrigger>
-              <TooltipContent>
+              <TooltipContent className="border-[#C8A45D]/30 bg-[#131316] text-[#FAF9F6]">
                 <p>{toolTipText}</p>
               </TooltipContent>
             </Tooltip>
@@ -59,10 +59,10 @@ export default function TextInput({
         )}
       </div>
       <div className="mt-2">
-        <div className="relative rounded-md ">
+        <div className="relative">
           {icon && (
             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-              <Icon className="text-slate-300 w-4 h-4" />
+              <Icon className="text-[#C8A45D]/60 w-4 h-4" />
             </div>
           )}
           <input
@@ -70,20 +70,22 @@ export default function TextInput({
             type={type}
             {...register(`${name}`, { required: isRequired })}
             className={cn(
-              "block w-full rounded-md border-0 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-sm",
-              (errors[`${name}`] && "focus:ring-red-500 pl-8") ||
-                (icon && "pl-8")
+              "block w-full rounded-none border-0 bg-[#131316] py-2.5 text-[#FAF9F6] shadow-sm ring-1 ring-inset ring-[#C8A45D]/15 placeholder:text-[#FAF9F6]/25 focus:ring-1 focus:ring-inset focus:ring-[#C8A45D] sm:text-sm sm:leading-6 text-sm transition-shadow duration-300",
+              (errors[`${name}`] && "ring-red-900/60 focus:ring-red-800") ||
+                (icon && "pl-9")
             )}
             placeholder={placeholder || label}
           />
           {unit && (
-            <p className="bg-white py-2 px-3 rounded-tr-md rounded-br-md absolute inset-y-0 right-1 my-[2px] flex items-center">
+            <p className="bg-[#1a1a1e] py-2.5 px-3 absolute inset-y-0 right-0 my-0 flex items-center text-[11px] uppercase tracking-[0.15em] text-[#C8A45D]/80 border-l border-[#C8A45D]/15">
               {unit}
             </p>
           )}
         </div>
         {errors[`${name}`] && (
-          <span className="text-xs text-red-600">{label} is required</span>
+          <span className="mt-1 block text-[11px] uppercase tracking-[0.1em] text-red-400/90">
+            {label} is required
+          </span>
         )}
       </div>
     </div>

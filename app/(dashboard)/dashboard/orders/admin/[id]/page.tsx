@@ -7,7 +7,13 @@ import { Separator } from "@/components/ui/separator";
 import { AdminOrderActions } from "@/components/orders/AdminOrderActions";
 import { OrderTimeline } from "@/components/orders/OrderTimeline";
 import { ShipmentPanel } from "@/components/orders/ShipmentPanel";
+import { requirePermission } from "@/lib/auth/guards.server";
 import Image from "next/image";
+import { hasPermission } from "@/config/permissions";
+
+const user = await requirePermission("orders.read");
+const canUpdateOrder = hasPermission(user.permissions, "orders.update");
+const canSeePii = hasPermission(user.permissions, "orders.read.pii");
 
 const ORDER_STATUS_STYLES: Record<string, string> = {
   PENDING:    "bg-yellow-500/10 text-yellow-600 border-yellow-500/30",
@@ -27,6 +33,7 @@ export default async function AdminOrderDetailPage({
 }: {
   params: Promise<{ id: string }>; // 1. Update the type to a Promise
 }) {
+  await requirePermission("orders.read");
   const resolvedParams = await params; // 2. Await the params
   const id = resolvedParams.id;
 
@@ -174,7 +181,8 @@ export default async function AdminOrderDetailPage({
         <div className="space-y-6">
 
           {/* Admin actions */}
-          <AdminOrderActions order={order} />
+          {/* Admin actions */}
+           {canUpdateOrder && <AdminOrderActions order={order} />}
 
           {/* Buyer info */}
           <div className="rounded-xl border bg-card overflow-hidden">

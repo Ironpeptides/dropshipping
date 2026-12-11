@@ -48,14 +48,14 @@ export default function LoginForm() {
 
       if (result?.error) {
         setLoading(false);
-        toast.error("Sign-in failed", {
-          description: "Check your credentials or verify your email.",
+        toast.error("Access denied", {
+          description: "Please verify your credentials or confirm your email.",
         });
-        setPassErr("Wrong credentials or unverified account — check and try again.");
+        setPassErr("Incorrect credentials or unverified account — please review and try again.");
       } else {
         reset();
-        toast.success("Welcome back!");
-        router.push(redirectTo); // lands on /dashboard/billing if that's where they came from
+        toast.success("Welcome back to Sashifit");
+        router.push(redirectTo);
       }
     } catch (error) {
       setLoading(false);
@@ -67,11 +67,38 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="w-full lg:grid min-h-screen lg:grid-cols-2 relative">
+    <div className="w-full lg:grid min-h-screen lg:grid-cols-2 relative bg-[#09090B] text-[#FAF9F6] overflow-hidden">
+
+      {/* ── Ambient décor (matches home layout) ── */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed left-[-10%] top-[-10%] h-[500px] w-[500px] rounded-full bg-[#C8A45D]/8 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed bottom-[-10%] right-[-10%] h-[500px] w-[500px] rounded-full bg-[#C8A45D]/5 blur-[120px]"
+      />
+      {/* Gold hairline — top edge, as on the homepage */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 right-0 top-0 z-[9998] h-px"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent 0%, rgba(200,164,93,0.6) 30%, rgba(223,190,122,0.6) 70%, transparent 100%)",
+        }}
+      />
 
       {/* ── Left — form ── */}
-      <div className="flex items-center justify-center px-6 py-16 sm:px-10">
-        <div className="w-full max-w-[400px] space-y-7">
+      <div className="relative z-10 flex items-center justify-center px-6 py-16 sm:px-10">
+        <div className="w-full max-w-[400px] space-y-8">
 
           {/* Logo */}
           <div className="flex justify-center lg:justify-start">
@@ -79,18 +106,31 @@ export default function LoginForm() {
           </div>
 
           {/* Heading */}
-          <div className="space-y-1 text-center lg:text-left">
-            <h1 className="text-3xl font-bold tracking-tight">
-              Sign in to your account
-            </h1>
-            <p className="text-muted-foreground text-sm">
-              Welcome back to{" "}
-              <span className="text-blue-600 font-medium">Sashifit</span>
+          <div className="space-y-3 text-center lg:text-left">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8A45D]">
+              Members Area
             </p>
+            <h1 className="font-serif text-4xl font-medium tracking-tight text-[#FAF9F6]">
+              Welcome Back
+            </h1>
+            <p className="text-sm leading-relaxed text-[#FAF9F6]/50">
+              Sign in to access your private collection, orders and
+              concierge services.
+            </p>
+            <div className="pt-2 lg:pt-3">
+              <div
+                aria-hidden="true"
+                className="h-px w-16 mx-auto lg:mx-0"
+                style={{
+                  background:
+                    "linear-gradient(90deg, rgba(200,164,93,0.8), transparent)",
+                }}
+              />
+            </div>
           </div>
 
           {/* Credentials form */}
-          <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
+          <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
             <TextInput
               register={register}
               errors={errors}
@@ -109,11 +149,16 @@ export default function LoginForm() {
               forgotPasswordLink="/forgot-password"
             />
             {passErr && (
-              <p className="text-red-500 text-xs leading-relaxed">{passErr}</p>
+              <div className="flex items-start gap-2 border border-red-900/50 bg-red-950/20 px-3 py-2.5">
+                <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-red-500" />
+                <p className="text-red-400/90 text-xs leading-relaxed">
+                  {passErr}
+                </p>
+              </div>
             )}
             <SubmitButton
               title="Sign In"
-              loadingTitle="Signing in..."
+              loadingTitle="Signing in…"
               loading={loading}
               className="w-full"
               loaderIcon={Loader2}
@@ -122,10 +167,12 @@ export default function LoginForm() {
           </form>
 
           {/* Divider */}
-          <div className="flex items-center gap-3 text-sm text-muted-foreground">
-            <div className="h-px flex-1 bg-border" />
-            <span className="uppercase text-xs tracking-widest">or</span>
-            <div className="h-px flex-1 bg-border" />
+          <div className="flex items-center gap-4">
+            <div className="h-px flex-1 bg-[#C8A45D]/15" />
+            <span className="uppercase text-[10px] tracking-[0.3em] text-[#FAF9F6]/40">
+              or
+            </span>
+            <div className="h-px flex-1 bg-[#C8A45D]/15" />
           </div>
 
           {/* Google OAuth — passes redirectTo as callbackUrl so NextAuth
@@ -133,29 +180,38 @@ export default function LoginForm() {
           <Button
             type="button"
             variant="outline"
-            className="w-full gap-2"
+            className="w-full gap-2 border-[#C8A45D]/30 bg-transparent text-[#FAF9F6]/80 hover:bg-[#C8A45D]/10 hover:border-[#C8A45D]/50 hover:text-[#FAF9F6] transition-colors"
             onClick={() => signIn("google", { callbackUrl: redirectTo })}
           >
-            <FaGoogle className="h-4 w-4 text-red-500" />
+            <FaGoogle className="h-4 w-4 text-[#DFBE7A]" />
             Continue with Google
           </Button>
 
           {/* Register link */}
-          <p className="text-center text-sm text-muted-foreground">
-            Don't have an account?{" "}
+          <p className="text-center text-sm text-[#FAF9F6]/50">
+            New to Sashifit?{" "}
             <Link
               href="/register"
-              className="font-semibold text-blue-600 hover:text-blue-500 transition-colors"
+              className="font-medium text-[#C8A45D] hover:text-[#DFBE7A] transition-colors"
             >
-              Create one
+              Create an account
             </Link>
+          </p>
+
+          {/* Quiet reassurance line */}
+          <p className="text-center text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/30">
+            Secure · Private · Insured Delivery
           </p>
         </div>
       </div>
 
       {/* ── Right — carousel (hidden on mobile) ── */}
-      <div className="hidden lg:block relative bg-muted">
+      <div className="hidden lg:block relative border-l border-[#C8A45D]/15">
         <CustomCarousel />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/60 via-transparent to-[#09090B]/30"
+        />
       </div>
     </div>
   );

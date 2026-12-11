@@ -3,237 +3,364 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ShieldCheck,
-  FlaskConical,
-  Dna,
-  Microscope,
+  Gem,
+  BadgeCheck,
   Award,
   Truck,
-  Clock,
-  BadgeDollarSign,
   HeartHandshake,
   Scale,
-  FileCheck,
   Globe,
+  Sparkles,
+  Eye,
 } from "lucide-react";
 
 export const metadata = {
-  title: "About Us  - Every Batch. Uncompromising Quality.",
-  description: "Quality isn’t a claim — it’s our standard. Every product is manufactured with precision and held to the highest benchmarks for purity, consistency, and performance.",
+  title: "About Us | Sashifit — Authenticated Luxury, Without Compromise",
+  description:
+    "Sashifit curates authenticated luxury watches, designer bags and couture. Every piece inspected in-house, delivered with full provenance and insured worldwide shipping.",
 };
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-black pt-24 pb-16">
-      {/* Hero Section with Image */}
-      <div className="relative h-[400px] w-full mb-16 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10" />
-        <Image
-          src="/images/lab-hero.jpg"
-          alt="Research laboratory with analytical equipment"
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover object-center"
-          priority
-        />
-        <div className="relative z-20 container max-w-7xl mx-auto px-4 h-full flex flex-col justify-center">
-          <div className="max-w-2xl">
-            <h1 className="text-5xl md:text-6xl font-bold text-[#09090B] mb-4 uppercase tracking-tight">
-              About {/* <span className="text-gray-400">Sashifit</span> */}
-            </h1>
-            <p className="text-xl text-gray-300 leading-relaxed">
-              Analytical-grade research compounds delivered with integrity, transparency, and scientific rigor.
-            </p>
-          </div>
-        </div>
-      </div>
+    <div className="min-h-screen bg-[#09090B] text-[#FAF9F6] pt-24 pb-16 relative overflow-hidden">
+      {/* Ambient décor */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed left-[-10%] top-[-10%] h-[500px] w-[500px] rounded-full bg-[#C8A45D]/8 blur-[120px]"
+      />
 
-      <div className="container max-w-7xl mx-auto px-4">
-        {/* Mission Statement - Ethical Pricing */}
-        <div className="grid md:grid-cols-2 gap-12 mb-20 items-center">
-          <div className="order-2 md:order-1">
-            <div className="inline-flex items-center gap-2 bg-white/5 rounded-full px-4 py-1.5 mb-6">
-              <BadgeDollarSign className="h-4 w-4 text-gray-400" />
-              <span className="text-xs uppercase tracking-wider text-gray-400">Fair Pricing Commitment</span>
+      <div className="relative z-10">
+        {/* Hero Section with Image */}
+        <div className="relative h-[420px] w-full mb-16 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/80 to-transparent z-10" />
+          <Image
+            src="/images/lab-hero.jpg"
+            alt="Curated luxury timepieces and leather goods"
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+            priority
+          />
+          <div className="relative z-20 container max-w-7xl mx-auto px-4 h-full flex flex-col justify-center">
+            <div className="max-w-2xl">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8A45D] mb-4">
+                The House of Sashifit
+              </p>
+              <h1 className="font-serif text-5xl md:text-6xl font-medium tracking-tight mb-4">
+                About Sashifit
+              </h1>
+              <div
+                aria-hidden="true"
+                className="h-px w-16 mb-5"
+                style={{
+                  background:
+                    "linear-gradient(90deg, rgba(200,164,93,0.8), transparent)",
+                }}
+              />
+              <p className="text-lg text-[#FAF9F6]/60 leading-relaxed">
+                Authenticated luxury watches, designer bags and couture —
+                curated with discretion, delivered with provenance.
+              </p>
             </div>
-            <h2 className="text-3xl font-bold text-[#09090B] mb-6">Ethical Pricing. Premium Quality. No Exceptions.</h2>
-            <p className="text-gray-300 leading-relaxed mb-4">
-              We price our products fairly and ethically—not trying to gouge our customers. In an industry where
-              markup often exceeds 500-1000%, we maintain transparent, research-friendly pricing that respects your
-              laboratory's budget constraints.
-            </p>
-            <p className="text-gray-300 leading-relaxed mb-6">
-              <span className="text-[#09090B] font-bold">We have the highest quality products for the lowest prices.</span>{" "}
-              This isn't a marketing slogan—it's our operating principle. Every compound undergoes rigorous HPLC/MS
-              testing, and we pass the savings of our efficient supply chain directly to you.
-            </p>
-            <div className="flex gap-6 mt-8">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-[#09090B]">40%+</div>
-                <div className="text-xs text-gray-500 uppercase">Below Market Average</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-[#09090B]">99.2%</div>
-                <div className="text-xs text-gray-500 uppercase">Average Purity</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-[#09090B]">2,500+</div>
-                <div className="text-xs text-gray-500 uppercase">Research Institutions</div>
-              </div>
-            </div>
-          </div>
-          <div className="order-1 md:order-2 relative h-[400px] rounded-xl overflow-hidden border border-white/10">
-            <Image
-              src="/images/slide-2.jpg"
-              alt="Transparent pricing commitment"
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           </div>
         </div>
 
-        {/* Quality Assurance Section */}
-        <div className="grid md:grid-cols-2 gap-12 mb-20">
-          <div className="relative h-[380px] rounded-xl overflow-hidden border border-white/10">
+        <div className="container max-w-7xl mx-auto px-4">
+          {/* Mission — Authentication First */}
+          <div className="grid md:grid-cols-2 gap-12 mb-20 items-center">
+            <div className="order-2 md:order-1">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8A45D] mb-4">
+                Our Promise
+              </p>
+              <h2 className="font-serif text-3xl text-[#FAF9F6] mb-6">
+                Authenticity Is Not a Claim. It Is Our Standard.
+              </h2>
+              <p className="text-[#FAF9F6]/55 leading-relaxed mb-4">
+                The luxury resale market is flooded with reproductions. Sashifit
+                exists for one reason: so that every timepiece, handbag and
+                garment we sell is unconditionally genuine. Each piece is
+                inspected in-house by specialists before it ever reaches our
+                shelves.
+              </p>
+              <p className="text-[#FAF9F6]/55 leading-relaxed mb-6">
+                <span className="text-[#DFBE7A]">
+                  If we would not wear it ourselves, we do not sell it.
+                </span>{" "}
+                That principle governs our sourcing, our pricing and our
+                relationship with every client.
+              </p>
+              <div className="flex gap-8 mt-8">
+                <div className="text-center">
+                  <div className="font-serif text-2xl text-[#DFBE7A]">100%</div>
+                  <div className="text-[10px] uppercase tracking-[0.15em] text-[#FAF9F6]/35 mt-1">
+                    Authenticated
+                  </div>
+                </div>
+                <div className="text-center">
+                  <div className="font-serif text-2xl text-[#DFBE7A]">2–3</div>
+                  <div className="text-[10px] uppercase tracking-[0.15em] text-[#FAF9F6]/35 mt-1">
+                    Day US Dispatch
+                  </div>
+                </div>
+                <div className="text-center">
+                  <div className="font-serif text-2xl text-[#DFBE7A]">$200+</div>
+                  <div className="text-[10px] uppercase tracking-[0.15em] text-[#FAF9F6]/35 mt-1">
+                    Complimentary Shipping
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="order-1 md:order-2 relative h-[400px] overflow-hidden border border-[#C8A45D]/15">
+              <Image
+                src="/images/slide-2.jpg"
+                alt="Authenticated luxury pieces"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/60 via-transparent to-transparent" />
+            </div>
+          </div>
+
+          {/* In-House Authentication */}
+          <div className="grid md:grid-cols-2 gap-12 mb-20">
+            <div className="relative h-[380px] overflow-hidden border border-[#C8A45D]/15">
+              <Image
+                src="/images/slide-3.jpg"
+                alt="In-house authentication inspection"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="flex flex-col justify-center">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8A45D] mb-4">
+                The Sashifit Standard
+              </p>
+              <h2 className="font-serif text-2xl text-[#FAF9F6] mb-4">
+                Inspected In-House. Every Piece. Every Time.
+              </h2>
+              <p className="text-[#FAF9F6]/55 leading-relaxed mb-4">
+                Our specialists examine movement and reference numbers on
+                timepieces, stitching and hardware on leather goods, and
+                construction and labeling on garments — against manufacturer
+                specifications and our own archive of reference pieces.
+              </p>
+              <ul className="space-y-2.5 text-[#FAF9F6]/55 text-sm">
+                <li className="flex items-center gap-2.5">
+                  <BadgeCheck className="h-4 w-4 text-[#C8A45D] shrink-0" />
+                  Multi-point physical inspection by category specialists
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <BadgeCheck className="h-4 w-4 text-[#C8A45D] shrink-0" />
+                  Serial, reference and date-code verification
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <BadgeCheck className="h-4 w-4 text-[#C8A45D] shrink-0" />
+                  Ships with documentation of authenticity
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Our Story */}
+          <div className="border-t border-[#C8A45D]/15 pt-16 mb-16">
+            <div className="text-center max-w-3xl mx-auto mb-12">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8A45D] mb-3">
+                Our Story
+              </p>
+              <h2 className="font-serif text-3xl text-[#FAF9F6] mb-4">
+                Founded by Collectors, for Collectors
+              </h2>
+              <div
+                aria-hidden="true"
+                className="h-px w-16 mx-auto mb-5"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent, rgba(200,164,93,0.8), transparent)",
+                }}
+              />
+              <p className="text-[#FAF9F6]/50">
+                We began as collectors frustrated by opaque pricing and
+                uncertain authenticity. So we built the boutique we always
+                wished existed.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-8">
+              <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50">
+                <div className="font-serif text-3xl mb-4 text-[#DFBE7A]">2018</div>
+                <h3 className="font-serif text-lg text-[#FAF9F6] mb-2">Founded</h3>
+                <p className="text-[#FAF9F6]/45 text-sm">
+                  Established by watch and fashion collectors with a single
+                  rule: nothing unauthenticated, ever.
+                </p>
+              </div>
+              <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50">
+                <div className="font-serif text-3xl mb-4 text-[#DFBE7A]">10,000+</div>
+                <h3 className="font-serif text-lg text-[#FAF9F6] mb-2">Pieces Delivered</h3>
+                <p className="text-[#FAF9F6]/45 text-sm">
+                  Timepieces, handbags and couture placed with collectors
+                  across the United States and beyond.
+                </p>
+              </div>
+              <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50">
+                <div className="font-serif text-3xl mb-4 text-[#DFBE7A]">0</div>
+                <h3 className="font-serif text-lg text-[#FAF9F6] mb-2">Replicas Sold</h3>
+                <p className="text-[#FAF9F6]/45 text-sm">
+                  A record we protect with every inspection, every order, and
+                  every piece that passes through our hands.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Core Values */}
+          <div className="border-t border-[#C8A45D]/15 pt-16 mb-16">
+            <div className="text-center max-w-3xl mx-auto mb-12">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8A45D] mb-3">
+                Our Principles
+              </p>
+              <h2 className="font-serif text-3xl text-[#FAF9F6] mb-4">
+                What Guides Every Decision
+              </h2>
+              <div
+                aria-hidden="true"
+                className="h-px w-16 mx-auto mb-5"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent, rgba(200,164,93,0.8), transparent)",
+                }}
+              />
+              <p className="text-[#FAF9F6]/50">
+                From sourcing to delivery, these are the values we refuse to
+                compromise on.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50 hover:border-[#C8A45D]/40 transition-colors">
+                <ShieldCheck className="h-6 w-6 text-[#DFBE7A] mb-4" />
+                <h3 className="font-serif text-lg text-[#FAF9F6] mb-2">
+                  Authentication First
+                </h3>
+                <p className="text-[#FAF9F6]/45 text-sm">
+                  No piece is listed until it has passed our in-house
+                  inspection. No exceptions.
+                </p>
+              </div>
+              <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50 hover:border-[#C8A45D]/40 transition-colors">
+                <Gem className="h-6 w-6 text-[#DFBE7A] mb-4" />
+                <h3 className="font-serif text-lg text-[#FAF9F6] mb-2">
+                  Curated, Not Endless
+                </h3>
+                <p className="text-[#FAF9F6]/45 text-sm">
+                  We stock pieces we believe in — investment-grade
+                  timepieces, rare leather goods and runway pieces.
+                </p>
+              </div>
+              <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50 hover:border-[#C8A45D]/40 transition-colors">
+                <HeartHandshake className="h-6 w-6 text-[#DFBE7A] mb-4" />
+                <h3 className="font-serif text-lg text-[#FAF9F6] mb-2">
+                  Discreet Service
+                </h3>
+                <p className="text-[#FAF9F6]/45 text-sm">
+                  Plain packaging, confidential records, and a concierge team
+                  that treats every order with privacy.
+                </p>
+              </div>
+              <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50 hover:border-[#C8A45D]/40 transition-colors">
+                <Globe className="h-6 w-6 text-[#DFBE7A] mb-4" />
+                <h3 className="font-serif text-lg text-[#FAF9F6] mb-2">
+                  Insured Worldwide
+                </h3>
+                <p className="text-[#FAF9F6]/45 text-sm">
+                  Fully insured shipping with tracking on every order,
+                  signature required on all high-value pieces.
+                </p>
+              </div>
+              <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50 hover:border-[#C8A45D]/40 transition-colors">
+                <Eye className="h-6 w-6 text-[#DFBE7A] mb-4" />
+                <h3 className="font-serif text-lg text-[#FAF9F6] mb-2">
+                  Radical Transparency
+                </h3>
+                <p className="text-[#FAF9F6]/45 text-sm">
+                  Honest condition reports, clear photographs and fair pricing
+                  — what you see is exactly what arrives.
+                </p>
+              </div>
+              <div className="border border-[#C8A45D]/15 p-6 bg-[#131316]/50 hover:border-[#C8A45D]/40 transition-colors">
+                <Sparkles className="h-6 w-6 text-[#DFBE7A] mb-4" />
+                <h3 className="font-serif text-lg text-[#FAF9F6] mb-2">
+                  Care After Sale
+                </h3>
+                <p className="text-[#FAF9F6]/45 text-sm">
+                  Guidance on care, storage and servicing — long after your
+                  piece has arrived.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Banner */}
+          <div className="relative h-[300px] overflow-hidden mb-16 border border-[#C8A45D]/15">
             <Image
               src="/images/slide-3.jpg"
-              alt="HPLC analysis in progress"
+              alt="The Sashifit atelier"
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              sizes="100vw"
               className="object-cover"
             />
-          </div>
-          <div className="flex flex-col justify-center">
-            <div className="inline-flex items-center gap-2 bg-white/5 rounded-full px-4 py-1.5 mb-6 w-fit">
-              <FlaskConical className="h-4 w-4 text-gray-400" />
-              <span className="text-xs uppercase tracking-wider text-gray-400">Every Batch. Uncompromising Quality.</span>
+            <div className="absolute inset-0 bg-[#09090B]/60 flex items-center justify-center">
+              <div className="text-center px-4">
+                <p className="font-serif text-[#FAF9F6] text-xl mb-2">
+                  Dedicated to the pieces worth keeping.
+                </p>
+                <p className="text-[#FAF9F6]/50 text-sm">
+                  Every order leaves our hands inspected, documented and insured.
+                </p>
+              </div>
             </div>
-            <h2 className="text-2xl font-bold text-[#09090B] mb-4">Every Batch. Uncompromising Quality.</h2>
-            <p className="text-gray-300 leading-relaxed mb-4">
-              Quality isn’t a claim — it’s our standard. Every product is manufactured with precision and held to the highest benchmarks for purity, consistency, and performance.
+          </div>
+
+          {/* CTA Section */}
+          <div className="border border-[#C8A45D]/15 p-8 md:p-12 text-center bg-[#131316]/50">
+            <h2 className="font-serif text-2xl text-[#FAF9F6] mb-3">
+              Discover the Collection
+            </h2>
+            <p className="text-[#FAF9F6]/45 mb-6 max-w-2xl mx-auto text-sm">
+              Join collectors who choose Sashifit for authenticated luxury and
+              service that respects both the piece and the client.
             </p>
-            <ul className="space-y-2 text-gray-300">
-              <li className="flex items-center gap-2"><FileCheck className="h-4 w-4 text-gray-500" /> Consistent excellence across every batch</li>
-              <li className="flex items-center gap-2"><FileCheck className="h-4 w-4 text-gray-500" /> Produced under strict quality controls</li>
-              <li className="flex items-center gap-2"><FileCheck className="h-4 w-4 text-gray-500" /> Engineered for consistent analytical performance</li>
-            </ul>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                href="/products"
+                className="inline-flex items-center justify-center px-8 py-3 bg-[#C8A45D] text-[#09090B] text-xs font-semibold uppercase tracking-[0.2em] hover:bg-[#DFBE7A] transition-colors"
+              >
+                Browse the Collection
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center px-8 py-3 border border-[#C8A45D]/40 text-[#FAF9F6]/80 text-xs font-semibold uppercase tracking-[0.2em] hover:bg-[#C8A45D]/10 hover:border-[#C8A45D]/60 transition-colors"
+              >
+                Contact Concierge
+              </Link>
+            </div>
           </div>
-        </div>
 
-        {/* Our Story */}
-        <div className="border-t border-white/10 pt-16 mb-16">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl font-bold text-[#09090B] mb-4">Our Story</h2>
-            <p className="text-gray-400">
-              Founded by researchers, for researchers. We saw an industry plagued by predatory pricing and inconsistent quality.
-              So we built a better way.
+          {/* Footer */}
+          <div className="border-t border-[#C8A45D]/15 mt-16 pt-8 text-center text-xs text-[#FAF9F6]/30">
+            <p>
+              Sashifit — Authenticated luxury watches, designer bags and
+              couture. Inspected in-house. Shipped insured.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white/5 border border-white/10 rounded-xl p-6">
-              <div className="text-4xl mb-4 text-gray-500">2018</div>
-              <h3 className="text-lg font-bold text-[#09090B] mb-2">Founded</h3>
-              <p className="text-gray-400 text-sm">Established by PhD researchers to serve the academic research community with integrity.</p>
-            </div>
-            <div className="bg-white/5 border border-white/10 rounded-xl p-6">
-              <div className="text-4xl mb-4 text-gray-500">2,500+</div>
-              <h3 className="text-lg font-bold text-[#09090B] mb-2">Global Clients</h3>
-              <p className="text-gray-400 text-sm">From university labs to pharmaceutical R&D centers across 47 countries.</p>
-            </div>
-            <div className="bg-white/5 border border-white/10 rounded-xl p-6">
-              <div className="text-4xl mb-4 text-gray-500">0</div>
-              <h3 className="text-lg font-bold text-[#09090B] mb-2">Price Gouging</h3>
-              <p className="text-gray-400 text-sm">We've never raised prices beyond COGS increases—and we never will.</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Core Values with Icons */}
-        <div className="border-t border-white/10 pt-16 mb-16">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl font-bold text-[#09090B] mb-4">Our Core Principles</h2>
-            <p className="text-gray-400">The values that guide every decision, from sourcing to shipping.</p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="border border-white/10 rounded-xl p-6 bg-white/5">
-              <HeartHandshake className="h-8 w-8 text-gray-400 mb-4" />
-              <h3 className="text-lg font-bold text-[#09090B] mb-2">Fair & Ethical Pricing</h3>
-              <p className="text-gray-400 text-sm">No opportunistic markups. No artificial scarcity pricing. Just honest, sustainable margins.</p>
-            </div>
-            <div className="border border-white/10 rounded-xl p-6 bg-white/5">
-              <Award className="h-8 w-8 text-gray-400 mb-4" />
-              <h3 className="text-lg font-bold text-[#09090B] mb-2">Uncompromising Quality</h3>
-              <p className="text-gray-400 text-sm">Below 95% purity? We don't sell it. Above 99%? That's our standard for every batch.</p>
-            </div>
-            <div className="border border-white/10 rounded-xl p-6 bg-white/5">
-              <ShieldCheck className="h-8 w-8 text-gray-400 mb-4" />
-              <h3 className="text-lg font-bold text-[#09090B] mb-2">Regulatory Compliance</h3>
-              <p className="text-gray-400 text-sm">Full adherence to research chemical regulations and international shipping laws.</p>
-            </div>
-            <div className="border border-white/10 rounded-xl p-6 bg-white/5">
-              <Globe className="h-8 w-8 text-gray-400 mb-4" />
-              <h3 className="text-lg font-bold text-[#09090B] mb-2">Global Accessibility</h3>
-              <p className="text-gray-400 text-sm">Serving research institutions worldwide with reliable, documented shipping.</p>
-            </div>
-            <div className="border border-white/10 rounded-xl p-6 bg-white/5">
-              <Scale className="h-8 w-8 text-gray-400 mb-4" />
-              <h3 className="text-lg font-bold text-[#09090B] mb-2">Scientific Integrity</h3>
-              <p className="text-gray-400 text-sm">We don't overpromise. Every product is labeled accurately for legitimate research only.</p>
-            </div>
-            <div className="border border-white/10 rounded-xl p-6 bg-white/5">
-              <Truck className="h-8 w-8 text-gray-400 mb-4" />
-              <h3 className="text-lg font-bold text-[#09090B] mb-2">Reliable Fulfillment</h3>
-              <p className="text-gray-400 text-sm">Temperature-controlled shipping, discreet documentation, and tracking for every order.</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Team / Facility Image Banner */}
-        <div className="relative h-[300px] rounded-xl overflow-hidden mb-16">
-          <Image
-            src="/images/slide-3.jpg"
-            alt="Research team in laboratory setting"
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-            <div className="text-center">
-              <p className="text-[#09090B] text-lg font-medium mb-2">Dedicated to advancing research.</p>
-              <p className="text-gray-300 text-sm">Our partners include ISO 17025 certified testing facilities worldwide.</p>
-            </div>
-          </div>
-        </div>
-
-        {/* CTA Section */}
-        <div className="border border-white/10 rounded-xl p-8 md:p-12 text-center bg-white/5">
-          <h2 className="text-2xl font-bold text-[#09090B] mb-3">Ready to start your research?</h2>
-          <p className="text-gray-400 mb-6 max-w-2xl mx-auto">
-            Join thousands of researchers who choose us for uncompromising quality and fair pricing.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/"
-              className="inline-flex items-center justify-center px-6 py-2.5 border border-white/20 text-[#09090B] text-sm font-medium rounded-md hover:bg-white/10 transition-colors"
-            >
-              Browse Products
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-6 py-2.5 bg-white text-black text-sm font-medium rounded-md hover:bg-gray-200 transition-colors"
-            >
-              Contact Our Team
-            </Link>
-          </div>
-        </div>
-
-        {/* Footer Legal Disclaimer */}
-        <div className="border-t border-white/10 mt-16 pt-8 text-center text-xs text-gray-500">
-          <p>
-            Sashifit supplies research compounds exclusively for in-vitro laboratory applications.
-            Not for human consumption or clinical use.
-          </p>
         </div>
       </div>
     </div>

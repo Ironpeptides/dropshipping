@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import { ContactClient } from "./contact-client";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Sashifit - Research Peptide Supplier",
-  description: "Contact our research support team for inquiries about peptides, SARMs, research chemicals, bulk orders, and institutional accounts.",
+  title: "Contact Us | Sashifit — Luxury Watches, Designer Bags & Couture",
+  description:
+    "Contact the Sashifit concierge for inquiries about authenticated luxury watches, designer bags and couture, order support, sourcing and repairs.",
 };
 
 export default function ContactPage() {
