@@ -1,4 +1,7 @@
-import { adminPermissions, buyerPermissions } from "../config/permissions";
+//import { adminPermissions, buyerPermissions } from "../config/permissions"; 
+// We deleted the import of adminPermissions and buyerPermissions because they are permissions.ts file was updated
+
+// So to use this file for initial seeding, we will define the permissions here directly.
 import { db } from "./db";
 import bcrypt from "bcryptjs";
 
@@ -50,7 +53,7 @@ const userPermissions = [
   }
 } */
 
-async function seedDatabase() {
+/* async function seedDatabase() {
   try {
     console.log("Starting to seed new data...");
 
@@ -173,4 +176,4 @@ main()
   })
   .finally(async () => {
     await db.$disconnect();
-  });
+  }); */
