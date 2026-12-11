@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 
 import { requirePermission } from "@/lib/auth/guards.server";
 import React, { ReactNode } from "react";

@@ -11,10 +11,6 @@ import { requirePermission } from "@/lib/auth/guards.server";
 import Image from "next/image";
 import { hasPermission } from "@/config/permissions";
 
-const user = await requirePermission("orders.read");
-const canUpdateOrder = hasPermission(user.permissions, "orders.update");
-const canSeePii = hasPermission(user.permissions, "orders.read.pii");
-
 const ORDER_STATUS_STYLES: Record<string, string> = {
   PENDING:    "bg-yellow-500/10 text-yellow-600 border-yellow-500/30",
   CONFIRMED:  "bg-blue-500/10 text-blue-600 border-blue-500/30",
@@ -33,7 +29,10 @@ export default async function AdminOrderDetailPage({
 }: {
   params: Promise<{ id: string }>; // 1. Update the type to a Promise
 }) {
-  await requirePermission("orders.read");
+  const user = await requirePermission("orders.read");
+  const canUpdateOrder = hasPermission(user.permissions, "orders.update");
+  const canSeePii = hasPermission(user.permissions, "orders.read.pii");
+
   const resolvedParams = await params; // 2. Await the params
   const id = resolvedParams.id;
 
